@@ -5291,7 +5291,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const HR={
     'iv-en':{overall:7.3,cefr:'B2',report:true,parts:[
       {n:'Speaking',s:7.4,c:'B2',sub:[['Grammar',7.2,'B2'],['Vocabulary',7.5,'B2'],['Coherence',7.1,'B1'],['Fluency',7.8,'B2'],['Pronunciation',7.3,'B2']],extra:['ACTFL: Advanced Low','Alt. CEFR: B2.0 – B2.1'],qa:[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.',1],['What do you usually do on weekends?','On weekends I spend time with family and read books.',1]],tips:['Vary sentence openings to sound more natural.']},
-      {n:'Writing',s:7.0,c:'B2',sub:[['Grammar',7.0],['Vocabulary',7.2],['Coherence',6.9],['Organization',7.0],['Content length',6.8]],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
+      {n:'Writing',s:7.0,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',6.9,'B2'],['Organization',7.0,'B2'],['Typing speed',8.9,'C1']],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
       {n:'Reading',s:8.1,c:'B2'},{n:'Listening',s:7.8,c:'B2'},{n:'English typing',wpm:58}],
       tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.'],
       integrity:{left:3,fs:1,shots:0,flagged:false}},
@@ -5306,8 +5306,8 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     'iv-code':{video:true},
     'iv-full':{overall:7.3,cefr:'B2',parts:[
       {n:'Speaking',s:7.4,c:'B2',sub:[['Grammar',7.2,'B2'],['Vocabulary',7.5,'B2'],['Coherence',7.1,'B1'],['Fluency',7.8,'B2'],['Pronunciation',7.3,'B2']],extra:['ACTFL: Advanced Low','Alt. CEFR: B2.0 – B2.1'],qa:[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.',1],['What do you usually do on weekends?','On weekends I spend time with family and read books.',1]],tips:['Vary sentence openings to sound more natural.']},
-      {n:'Writing',s:7.0,c:'B2',sub:[['Grammar',7.0],['Vocabulary',7.2],['Coherence',6.9],['Organization',7.0],['Content length',6.8]],extra:['ACTFL: Advanced Low'],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
-      {n:'English writing',s:7.5,c:'B2',sub:[['Grammar',7.4],['Vocabulary',7.6],['Coherence',7.3],['Organization',7.2],['Content length',7.0]],qa:[['Write a short message confirming a meeting time.','Hi team, I confirm our meeting for Tuesday at 10:00 AM.',0]]},
+      {n:'Writing',s:7.0,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',6.9,'B2'],['Organization',7.0,'B2'],['Typing speed',8.9,'C1']],extra:['ACTFL: Advanced Low'],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
+      {n:'English writing',s:7.5,c:'B2',sub:[['Vocabulary',7.6,'B2'],['Grammar',7.4,'B2'],['Coherence',7.3,'B2'],['Organization',7.2,'B2'],['Typing speed',8.6,'C1']],qa:[['Write a short message confirming a meeting time.','Hi team, I confirm our meeting for Tuesday at 10:00 AM.',0]]},
       {n:'Reading',s:8.1,c:'B2',extra:['ACTFL: Advanced Mid']},{n:'Listening',s:7.8,c:'B2',extra:['ACTFL: Advanced Low']},
       {n:'Chat',s:7.5,c:'B2',sub:[['Clarity',7.5],['Empathy',7.8],['Solution quality',7.2],['Multitasking',7.0],['Resolution time',8.0]],tips:['Acknowledge the issue before asking for the order number.','Use a warmer apology at the start of the conversation.']},
       {n:'Roleplay',s:7.5,c:'B2',sub:[['Clarity',7.6],['Fluency',7.4],['Versatility',7.2],['Call control',7.5],['Empathy',8.0],['Confidence',7.3],['Resilience',7.7]],tips:['Confirm the refund timeline explicitly.']},
@@ -5335,10 +5335,10 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     const CEFRM={A1:'Beginner: understands and uses everyday expressions.',A2:'Elementary: handles simple, routine tasks.',B1:'Intermediate: deals with most familiar situations.',B2:'Upper intermediate: talks about work topics with some fluency.',C1:'Advanced: uses the language flexibly at work.',C2:'Proficient: understands virtually everything.'};
     const val=x=>x.wpm!=null?x.wpm+' WPM':sc(x.s);
     const item=(x,k)=>'<button type="button" class="ivr-item'+(k===i?' sel':'')+'" aria-pressed="'+(k===i)+'" onclick="IV.selPart(\''+iv.id+'\','+k+')"><span>'+esc(x.n)+'</span><b>'+val(x)+'</b></button>';
-    const detail='<div class="ivr-detail"><div class="ivr-big"><b>'+(p.wpm!=null?p.wpm+' WPM':sc(p.s)+'/10')+'</b>'+(p.c?'<i class="ivr-cefr">CEFR '+p.c+'</i>':'')+(p.extra||[]).map(t=>'<i class="ivr-cefr">'+esc(t)+'</i>').join('')+'</div>'+(p.c&&CEFRM[p.c]?'<p class="ivr-sub">'+CEFRM[p.c]+'</p>':p.wpm!=null?'<p class="ivr-sub">Words per minute.</p>':'')+
-      (p.sub&&p.sub.length?'<div class="ivr-subs">'+p.sub.map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><b>'+sc(s[1])+'</b><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>':'')+
+    const detail='<div class="ivr-detail"><div class="ivr-big"><span class="ivr-sc"><b>'+(p.wpm!=null?p.wpm+' WPM':sc(p.s)+'/10')+'</b>'+(p.c?IVR_CEFR_INFO:'')+'</span>'+(p.c?'<i class="ivr-cefr">CEFR '+p.c+'</i>':'')+(p.extra||[]).map(t=>'<i class="ivr-cefr">'+esc(t)+'</i>').join('')+'</div>'+(p.c&&CEFRM[p.c]?'<p class="ivr-sub">'+CEFRM[p.c]+'</p>':p.wpm!=null?'<p class="ivr-sub">Words per minute.</p>':'')+
+      (p.sub&&p.sub.length?ivrCritHead(p)+'<div class="ivr-subs">'+p.sub.map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><span class="v"><b>'+sc(s[1])+'</b>'+(s[2]?'<i class="ivr-cefr">'+s[2]+'</i>':'')+'</span><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>':'')+
       (p.tips&&p.tips.length?p.tips.map(t=>'<div class="ivr-alert ivr-tipbox">'+lc('lightbulb',16)+'<div><b>Tip from Hallo</b><p>'+esc(t)+'</p></div></div>').join(''):'')+
-      (p.qa&&p.qa.length?'<div class="ivr-ans"><h4>Your answers ('+p.qa.length+')</h4><div class="ivr-qa">'+p.qa.map((q,qi)=>'<div'+(qi>1?' class="more"':'')+'><b>'+esc(q[0])+'</b><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ivr-audio"><button type="button" aria-label="Play recording" onclick="IV.playRec(this)">'+lc('play',14)+'</button><span class="t">0:00 / 1:02</span><div class="trk"><i></i></div></div>':'')+'</div>').join('')+'</div>'+(p.qa.length>2?'<button type="button" class="tbtn ivr-more" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show all '+p.qa.length+' answers</button>':'')+'</div>':'')+'</div>';
+      (p.qa&&p.qa.length?'<div class="ivr-ans"><h4>Your answers ('+p.qa.length+')</h4><div class="ivr-qa">'+p.qa.map((q,qi)=>'<div'+(qi>1?' class="more"':'')+'><b>'+esc(q[0])+'</b><p>'+esc(q[1])+'</p>'+(q[2]?'':'<small class="ivr-wc">'+String(q[1]).trim().split(/\s+/).length+' words</small>')+(q[2]?'<div class="ivr-audio"><button type="button" aria-label="Play recording" onclick="IV.playRec(this)">'+lc('play',14)+'</button><span class="t">0:00 / 1:02</span><div class="trk"><i></i></div></div>':'')+'</div>').join('')+'</div>'+(p.qa.length>2?'<button type="button" class="tbtn ivr-more" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show all '+p.qa.length+' answers</button>':'')+'</div>':'')+'</div>';
     let h='<section class="wcard ivr-card"><h3>Skills breakdown</h3><div class="ivr-md"><div class="ivr-list" role="list">'+parts.map(item).join('')+'</div>'+detail+'</div></section>';
     const tips=[].concat(r.tips||[]);   /* part tips now live in the detail panel */
     const inf=r.integrity;
@@ -5348,6 +5348,13 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
         h+='<section class="wcard ivr-card"><h3>Integrity check</h3><p class="ivr-sub">What Hallo noticed while you took the test.</p><div class="ivr-chips">'+ch.map(c=>'<span class="ivr-chip '+c[1]+'">'+esc(c[0])+'</span>').join('')+'</div></section>'; }
       h+='</div>'; }
     return h; };
+
+  /* 30 Nov: "Evaluated criteria" (Hallo dashboard ⓘ). Grammar/Vocabulary/Coherence/Organization/Typing speed = Hallo's wording (confirm reuse); others drafted by us — confirm with Hallo. Not in the API. */
+  const CRIT={'Grammar':'Assesses the correctness and accuracy of the language structure, including sentence formation, verb conjugation, tense usage, and agreement.','Vocabulary':'Encompasses the range and richness of words and phrases a person can use accurately and appropriately.','Coherence':'Measures how well ideas are organized and connected. It includes logical sequencing of thoughts, cohesion, and clarity of expression.','Organization':'Evaluates the overall structure of the ideas and arguments presented, including flow, persuasiveness, and order.','Typing speed':'Represents the speed and fluidity with which you create your paragraphs and type your responses.','Fluency':'Measures how smoothly and naturally a person can speak in the language without frequent pauses or hesitations.','Pronunciation':'Evaluates the correctness of pronunciation and assesses the use of appropriate intonation, rhythm, and stress.','Interpersonal':'How you build rapport and handle people well.','Operational':'How well you follow processes and prioritize tasks.','Competency':'Your knowledge of the role and its tools.','Sales cycle':'How well you move a customer from interest to decision.','Openness to experience':'Curiosity and openness to new ideas.','Conscientiousness':'Being organized, careful and reliable.','Extraversion':'Energy and comfort in social situations.','Agreeableness':'Being cooperative, kind and easy to work with.','Emotional stability':'Staying calm under pressure.','Resilience':'Bouncing back from setbacks.','Clarity':'Getting your point across simply and clearly.','Empathy':'Showing you understand the other person’s feelings.','Solution quality':'How well your answer actually solves the problem.','Multitasking':'Handling several conversations or tasks at once.','Resolution time':'How quickly you reach a solution.','Versatility':'Adapting your style to different situations.','Call control':'Keeping the conversation on track.','Confidence':'Speaking with assurance.','Culture fit':'How well you match the team’s ways of working.','Communication':'How clearly you express yourself.','Problem solving':'How you break down and solve problems.','Teamwork':'How you work with others.','Leadership':'How you guide and motivate others.','Conceptual':'Understanding of the underlying ideas.','Experiential':'Relevant examples from past experience.','Practical':'Applying knowledge to real tasks.','Numerical':'Working with numbers and data.','Abstract':'Spotting patterns and rules.','Image':'Reasoning with pictures and shapes.','Attention':'Staying focused on details.','Working memory':'Holding and using information in your head.','Visual spatial':'Picturing and moving shapes in your mind.','Fluid reasoning':'Solving new problems logically.','Verbal reasoning':'Understanding and reasoning with words.'};
+  /* 30 Nov: ⓘ next to the part CEFR → DS Info popover Type=CEFR scale (same as admin AI Interview file) */
+  const IVR_CEFR_INFO='<span class="ivr-crit"><button type="button" class="ivr-info" aria-label="CEFR scale" aria-expanded="false" onclick="IV.toggleCrit(this,event)">'+lc('info',16)+'</button><span class="ivr-pop ivr-pop-cefr" role="tooltip"><b>CEFR scale</b><span class="r h"><em>CEFR</em><em>Score</em></span>'+[['A1','0 – 2.6'],['A2','2.7 – 4.4'],['B1','4.5 – 7.1'],['B2','7.2 – 8.6'],['C1','8.7 – 9.3'],['C2','9.4 – 10']].map(r=>'<span class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></span>').join('')+'</span></span>';
+  const ivrCritHead=p=>{ const items=p.sub.filter(x=>CRIT[x[0]]); const intro=(p.c?'To evaluate '+p.n.toLowerCase()+' proficiency accurately, Hallo scores these '+items.length+' key criteria.':'Hallo scores '+p.n.toLowerCase()+' on these '+items.length+' criteria.');
+    return '<div class="ivr-dsk"><h4>Detailed skills</h4>'+(items.length?'<button type="button" class="ivr-info" aria-label="What these skills mean" aria-haspopup="dialog" onclick="IV.openCrit(this)">'+lc('info',16)+'</button><template class="ivr-crit-tpl"><h3>Evaluated criteria</h3><p class="intro">'+esc(intro)+'</p>'+items.map(x=>'<div class="it"><b>'+esc(x[0])+'</b><p>'+esc(CRIT[x[0]])+'</p></div>').join('')+'</template>':'')+'</div>'; };   /* 30 Nov (Mai): ⓘ opens a dialog like Hallo / admin AI Interview dialog Type=Evaluated criteria */
   window.IV={
     mode:'tabs',   /* PO (Pia) 27 Nov: separate tab for AI interviews; mixed layout dropped */
     tab:'tests', fmt:'all', lang:'', langQ:'', types:[], typeQ:'',
@@ -5406,6 +5413,10 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       if(pend && window.lottie && window.AO_LOADING_ANIM){ try{ lottie.loadAnimation({container:document.getElementById('iv-pend-anim'), renderer:'svg', loop:true, autoplay:true, animationData:window.AO_LOADING_ANIM, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }catch(e){} }   /* loading mascot (paper plane) while Hallo scores */
     },
     selPart:function(id,k){ const iv=ivById(id); const el=document.getElementById('ivr-secs'); if(iv&&el){ el.innerHTML=ivrSections(iv,k); } },
+    openCrit:function(btn){ const tpl=btn.parentNode.querySelector('.ivr-crit-tpl'); const ov=document.createElement('div'); ov.className='ivr-mdl-ov'; ov.innerHTML='<div class="ivr-mdl" role="dialog" aria-modal="true" aria-label="Evaluated criteria"><button type="button" class="x" aria-label="Close">'+lc('x',18)+'</button>'+tpl.innerHTML+'<button type="button" class="close">Close</button></div>';
+      const close=()=>{ ov.remove(); document.removeEventListener('keydown',esc_); btn.focus(); }; const esc_=e=>{ if(e.key==='Escape') close(); };
+      ov.addEventListener('click',e=>{ if(e.target===ov) close(); }); ov.querySelector('.x').onclick=close; ov.querySelector('.close').onclick=close; document.addEventListener('keydown',esc_); document.body.appendChild(ov); ov.querySelector('.close').focus(); },
+    toggleCrit:function(btn,e){ if(e) e.stopPropagation(); const w=btn.parentNode, on=!w.classList.contains('open'); document.querySelectorAll('.ivr-crit.open').forEach(x=>x.classList.remove('open')); w.classList.toggle('open',on); btn.setAttribute('aria-expanded',on); },
     playRec:function(btn){   /* 30 Nov: DS Audio player states — Idle → Playing (filled button, pause icon, time + fill move) → Paused */
       const a=btn.parentNode, DUR=62, fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
       document.querySelectorAll('.ivr-audio.playing').forEach(o=>{ if(o!==a){ clearInterval(o._t); o.classList.remove('playing'); o.classList.add('paused'); o.querySelector('button').innerHTML=lc('play',14); o.querySelector('button').setAttribute('aria-label','Play recording'); } });
@@ -5677,4 +5688,38 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 </style>
 <style id="ivr-spacing2-css">/* 30 Nov: Part result wrapper = 24px between score summary and sub-scores; 40px before Your answers */
 .ivr-detail .ivr-subs{margin-top:24px}
+</style>
+<style id="ivr-ans-h4">.ivr-ans h4{font-size:16px;line-height:22px;font-weight:700}</style>
+
+<style id="ivr-crit-css">
+/* 30 Nov: Hallo detail parity — "Detailed skills" + criteria popover, CEFR on sub-scores, word count */
+.ivr-dsk{display:flex;align-items:center;gap:6px;margin-top:24px}
+.ivr-dsk h4{margin:0;font-size:14px;font-weight:700;color:#111827}
+.ivr-detail .ivr-dsk + .ivr-subs{margin-top:12px}
+.ivr-crit{position:relative;display:inline-flex}
+.ivr-info{border:0;background:none;padding:2px;color:#6B7280;cursor:pointer;display:grid;place-items:center;border-radius:99px}
+.ivr-info:hover,.ivr-crit.open .ivr-info{color:#111827}
+.ivr-pop{display:none;position:absolute;left:-12px;top:calc(100% + 8px);z-index:30;width:360px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.14);padding:12px 14px;flex-direction:column;gap:8px;font-size:13px;line-height:18px;color:#4B5563}
+.ivr-pop b{font-size:14px;color:#111827}
+.ivr-pop em{font-style:normal;font-weight:700;color:#111827}
+.ivr-crit.open .ivr-pop{display:flex}
+.ivr-crit:hover .ivr-pop{display:flex}
+.ivr-st .v{display:flex;align-items:center;gap:8px}
+.ivr-st .v .ivr-cefr{font-size:11px;padding:1px 8px}
+.ivr-wc{display:block;margin-top:4px;font-size:12px;color:#6B7280}
+</style>
+<script>document.addEventListener("click",function(e){ if(!e.target.closest(".ivr-crit")) document.querySelectorAll(".ivr-crit.open").forEach(function(x){x.classList.remove("open");}); });</script>
+<style id="ivr-cefr-pop">.ivr-pop-cefr{width:200px;gap:6px}.ivr-pop-cefr .r{display:flex;justify-content:space-between;color:#111827}.ivr-pop-cefr .r.h em{font-weight:400;color:#6B7280}.ivr-big .ivr-crit{align-self:center}</style>
+<style id="ivr-sc-css">.ivr-sc{display:inline-flex;align-items:center;gap:4px}</style>
+<style id="ivr-mdl-css">
+/* Evaluated criteria dialog — mirrors DS AI Interview dialog Type=Evaluated criteria */
+.ivr-mdl-ov{position:fixed;inset:0;z-index:1000;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ivr-mdl{position:relative;width:520px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 48px rgba(16,24,40,.24);padding:24px;display:flex;flex-direction:column;gap:12px}
+.ivr-mdl h3{margin:0;font-size:18px;line-height:28px;font-weight:600;color:#111827}
+.ivr-mdl .intro{margin:-8px 0 4px;font-size:14px;color:#4B5563}
+.ivr-mdl .it b{display:block;font-size:14px;color:#111827}
+.ivr-mdl .it p{margin:2px 0 0;font-size:14px;line-height:20px;color:#4B5563}
+.ivr-mdl .x{position:absolute;top:16px;right:16px;border:0;background:none;color:#6B7280;cursor:pointer;padding:4px;display:grid;place-items:center}
+.ivr-mdl .close{margin-top:12px;height:44px;border-radius:999px;border:1px solid #D0D5DD;background:#fff;font-family:inherit;font-size:16px;font-weight:500;color:#111827;cursor:pointer}
+.ivr-mdl .close:hover{background:#F9FAFB}
 </style>
