@@ -5220,9 +5220,9 @@ body.iv-on #iv-proto{display:block}
 <div class="sm-proto iv-proto" id="iv-proto">
   <div class="sm-proto-menu" role="menu">
     <div class="h">AI interviews</div>
-    <button type="button" role="menuitem" id="iv-cat-btn" onclick="IV.setShowCat(!IV.showCat)"><i class="lc" data-lc="clipboard-list" data-s="15"></i> Show Category<span class="tg"></span></button>
     <button type="button" role="menuitem" onclick="IV.demoDone()"><i class="lc" data-lc="circle-check" data-s="15"></i> Complete an available interview</button>
     <button type="button" role="menuitem" onclick="IV.scoreNow()"><i class="lc" data-lc="hourglass" data-s="15"></i> Finish pending scoring now</button>
+    <button type="button" role="menuitem" id="iv-none-btn" onclick="IV.setNone(!IV.none)"><i class="lc" data-lc="inbox" data-s="15"></i> No AI interviews assigned<span class="tg"></span></button>
     <button type="button" role="menuitem" onclick="IV.reset()"><i class="lc" data-lc="rotate-ccw" data-s="15"></i> Reset interviews</button>
   </div>
   <button class="sm-proto-btn" type="button" onclick="event.stopPropagation();document.getElementById('iv-proto').classList.toggle('open')"><i class="lc" data-lc="settings" data-s="14"></i> Prototype</button>
@@ -5250,22 +5250,29 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       desc:'Explain how you would label tricky examples and follow annotation guidelines with an AI interviewer.' },
     { id:'iv-code', name:'Coding Interview', category:'Coding', duration:30, kind:'ai', type:'Coding', lang:'English (India)',
       desc:'Walk an AI interviewer through how you would solve short coding problems and explain your thinking.' },
+    { id:'iv-full', name:'Full Assessment (all result data)', category:'General', duration:60, kind:'ai', type:'Speaking, Writing, Chat, Roleplay, Coding', lang:'Spanish (Mexico)',
+      desc:'Sample result with every part Hallo can return, so you can see how a long result looks.' },
     { id:'iv-safety', name:'Work Safety Quiz', category:'General', duration:10, kind:'quiz', type:'Personality', lang:'Filipino',
       desc:'Answer short statements about how you work safely, from “Strongly disagree” to “Strongly agree”.' }
   ];
   const LANGS=[['English (US)','English (US)','🇺🇸'],['English (UK)','English (UK)','🇬🇧'],['English (India)','English (India)','🇮🇳'],['Filipino','Filipino','🇵🇭'],['Spanish (Mexico)','Spanish (Mexico)','🇲🇽'],['Spanish (Spain)','Spanish (Spain)','🇪🇸']];
   const TYPES=[];   /* filled from the interviews below: only types that exist */   /* Hallo Assessment Types used by our interviews */
   INTERVIEWS.forEach(function(iv){ String(iv.type).split(', ').forEach(function(t){ if(TYPES.indexOf(t)<0) TYPES.push(t); }); }); TYPES.sort();
-  const SEED={ 'iv-cs':[ {date:'11/20/2026', score:8.1, rating:'Good', kind:'ai', time:'13:42'} ] };
+  const SEED={ 'iv-cs':[ {date:'11/20/2026', score:8.0, kind:'ai', time:'41:00'} ],   /* 30 Nov: Pia's 4 result types — Customer Support */
+    'iv-en':[ {date:'11/21/2026', score:7.3, kind:'lang', time:'30:50'} ],          /* English Proficiency (language parts + CEFR) */
+    'iv-code':[ {date:'11/22/2026', score:0, kind:'ai', time:'—'} ],               /* Coding: status video_interview_requested */
+    'iv-full':[ {date:'11/23/2026', score:7.3, kind:'ai', time:'30:50'} ] };       /* Full example (all data) */
   const FORMAT='AI voice roleplay';
   const fmtOf=iv=>iv.kind==='quiz'?'Questionnaire':FORMAT;
   const icOf=iv=>iv.kind==='quiz'?'circle-help':'mic';
   /* PO 27 Nov: tile/result meta = Estimated time, Type (Hallo Assessment Type), Language, Category — data Hallo can give us */
-  const metaOf=iv=>'<div>'+lc('circle-help',16)+' Type: <b>'+esc(iv.type)+'</b></div><div>'+lc('languages',16)+' Language: <b>'+esc(iv.lang)+'</b></div>'+(IV.showCat?'<div>'+lc('clipboard-list',16)+' Category: <b>'+esc(iv.category)+'</b></div>':'');   /* Category only with the PO option on (Mai 27 Nov) */
+  const metaOf=iv=>'<div>'+lc('circle-help',16)+' Type: <b>'+esc(iv.type)+'</b></div><div>'+lc('languages',16)+' Language: <b>'+esc(iv.lang)+'</b></div>'+'<div>'+lc('clipboard-list',16)+' Category: <b>'+esc(iv.category)+'</b></div>';   /* Pia 27 Nov: Category back on the tile (Talent Pool filters); not a filter on this tab */
   const rateOf=s=>s<=2.9?'Bad':s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent';
-  const scoreLine=(iv,b)=>iv.kind==='quiz'?(sc(b.score)+'/5 · '+(b.pts||Math.round(b.score*12))+'/'+(b.max||60)):iv.kind==='ai'?(sc(b.score)+'/10 · '+(b.rating||rateOf(b.score))):(sc(b.score)+'/10'+(b.cefr?' · '+b.cefr:''));
-  const tilesOf=(iv,b)=>[['Completion Time',b.time||(iv.duration-2)+':14'],['Overall Score',iv.kind==='quiz'?sc(b.score)+'/5':sc(b.score)+'/10'],iv.kind==='quiz'?['Points',(b.pts||Math.round(b.score*12))+'/'+(b.max||60)]:iv.kind==='ai'?['Rating',b.rating||rateOf(b.score)]:['CEFR Level',b.cefr||'B2']];
-  const load=function(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); return v||JSON.parse(JSON.stringify(SEED)); }catch(e){ return JSON.parse(JSON.stringify(SEED)); } };
+  const scoreLine0=(iv,b)=>iv.kind==='quiz'?(sc(b.score)+'/5 · '+(b.pts||Math.round(b.score*12))+'/'+(b.max||60)):iv.kind==='ai'?(sc(b.score)+'/10 · '+(b.rating||rateOf(b.score))):(sc(b.score)+'/10'+(b.cefr?' · '+b.cefr:''));
+  const scoreLine=(iv,b)=>{ const r=HR[iv.id]; if(r&&r.overall!=null) return sc(r.overall)+'/10'+(r.cefr?' · '+r.cefr:''); return scoreLine0(iv,b); };   /* 30 Nov: x.x/10 (+ CEFR), Hallo overall score */
+  const tilesOf0=(iv,b)=>[['Completion Time',b.time||(iv.duration-2)+':14'],['Overall Score',iv.kind==='quiz'?sc(b.score)+'/5':sc(b.score)+'/10'],iv.kind==='quiz'?['Points',(b.pts||Math.round(b.score*12))+'/'+(b.max||60)]:iv.kind==='ai'?['Rating',b.rating||rateOf(b.score)]:['CEFR Level',b.cefr||'B2']];
+  const tilesOf=(iv,b)=>{ const r=HR[iv.id]; if(!r||r.overall==null) return tilesOf0(iv,b); return [['Completion Time',b.time||(iv.duration-2)+':14'],['Overall Score',sc(r.overall)+'/10']].concat(r.cefr?[['CEFR Level',r.cefr]]:[]); };
+  const load=function(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v){ if(!v._seed4){ Object.keys(SEED).forEach(function(k){ if(!(v[k]&&v[k].length)) v[k]=JSON.parse(JSON.stringify(SEED[k])); }); v._seed4=1; } return v; } return JSON.parse(JSON.stringify(SEED)); }catch(e){ return JSON.parse(JSON.stringify(SEED)); } };
   const save=function(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} };
   let D=load();
   const ivById=function(id){ return INTERVIEWS.find(function(x){ return x.id===id; }); };
@@ -5276,11 +5283,76 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   /* Pia 27 Nov: Hallo's AI may still be scoring when the agent exits → result pending until Hallo sends it */
   const isPend=function(b){ return !!(b && b.pending && (!b.readyAt || Date.now()<b.readyAt)); };
 
+
+  /* 30 Nov: agent result view from Hallo getAssessments (Miro "Hallo Assessment Results") + Pia's result.html.
+     Hidden from agents: hireStatus/threshold, dashboardUrl, sentBy/interviewMode, cheating, snapshots, deviceInfo, probabilities. */
+  if(!LUCIDE['external-link']) LUCIDE['external-link']='<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>';
+  if(!LUCIDE['pause']) LUCIDE['pause']='<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>';
+  const HR={
+    'iv-en':{overall:7.3,cefr:'B2',report:true,parts:[
+      {n:'Speaking',s:7.4,c:'B2',sub:[['Grammar',7.2,'B2'],['Vocabulary',7.5,'B2'],['Coherence',7.1,'B1'],['Fluency',7.8,'B2'],['Pronunciation',7.3,'B2']],extra:['ACTFL: Advanced Low','Alt. CEFR: B2.0 – B2.1'],qa:[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.',1],['What do you usually do on weekends?','On weekends I spend time with family and read books.',1]],tips:['Vary sentence openings to sound more natural.']},
+      {n:'Writing',s:7.0,c:'B2',sub:[['Grammar',7.0],['Vocabulary',7.2],['Coherence',6.9],['Organization',7.0],['Content length',6.8]],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
+      {n:'Reading',s:8.1,c:'B2'},{n:'Listening',s:7.8,c:'B2'},{n:'English typing',wpm:58}],
+      tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.'],
+      integrity:{left:3,fs:1,shots:0,flagged:false}},
+    'iv-cs':{overall:8.0,parts:[
+      {n:'Hard skills',s:7.8,sub:[['Interpersonal',8.2],['Operational',7.4],['Competency',8.0],['Sales cycle',8.0]]},
+      {n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]]},
+      {n:'Resilience',s:8.1,sub:[['Resilience',8.4]]}]},
+    'iv-dl':{overall:7.5,report:true,parts:[
+      {n:'Hard skills',s:7.6,sub:[['Interpersonal',7.2],['Operational',7.9],['Competency',7.7]],extra:['Correct: 16.5/20'],tips:['Double-check edge cases against the guideline before you label.']},
+      {n:'Interview',s:7.4,c:'B2',sub:[['Culture fit',7.8],['Communication',7.6],['Problem solving',7.2],['Teamwork',7.4],['Leadership',7.0]],qa:[['How would you label an image that fits two categories?','I would check the guideline priority order and pick the higher-priority label, then flag it.',1]],tips:['Provide more structured answers with a clear beginning and end.']}],
+      integrity:{left:1,fs:0,shots:0,flagged:false}},
+    'iv-code':{video:true},
+    'iv-full':{overall:7.3,cefr:'B2',parts:[
+      {n:'Speaking',s:7.4,c:'B2',sub:[['Grammar',7.2,'B2'],['Vocabulary',7.5,'B2'],['Coherence',7.1,'B1'],['Fluency',7.8,'B2'],['Pronunciation',7.3,'B2']],extra:['ACTFL: Advanced Low','Alt. CEFR: B2.0 – B2.1'],qa:[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.',1],['What do you usually do on weekends?','On weekends I spend time with family and read books.',1]],tips:['Vary sentence openings to sound more natural.']},
+      {n:'Writing',s:7.0,c:'B2',sub:[['Grammar',7.0],['Vocabulary',7.2],['Coherence',6.9],['Organization',7.0],['Content length',6.8]],extra:['ACTFL: Advanced Low'],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
+      {n:'English writing',s:7.5,c:'B2',sub:[['Grammar',7.4],['Vocabulary',7.6],['Coherence',7.3],['Organization',7.2],['Content length',7.0]],qa:[['Write a short message confirming a meeting time.','Hi team, I confirm our meeting for Tuesday at 10:00 AM.',0]]},
+      {n:'Reading',s:8.1,c:'B2',extra:['ACTFL: Advanced Mid']},{n:'Listening',s:7.8,c:'B2',extra:['ACTFL: Advanced Low']},
+      {n:'Chat',s:7.5,c:'B2',sub:[['Clarity',7.5],['Empathy',7.8],['Solution quality',7.2],['Multitasking',7.0],['Resolution time',8.0]],tips:['Acknowledge the issue before asking for the order number.','Use a warmer apology at the start of the conversation.']},
+      {n:'Roleplay',s:7.5,c:'B2',sub:[['Clarity',7.6],['Fluency',7.4],['Versatility',7.2],['Call control',7.5],['Empathy',8.0],['Confidence',7.3],['Resilience',7.7]],tips:['Confirm the refund timeline explicitly.']},
+      {n:'Interview',s:7.6,c:'B2',sub:[['Culture fit',7.8],['Communication',7.8],['Problem solving',7.4],['Teamwork',7.4],['Leadership',7.4]],qa:[['Tell me about a time you handled a difficult customer.','I listened carefully, apologized, and offered a concrete solution within company policy.',1]],tips:['Provide more structured answers with a clear beginning and end.']},
+      {n:'Targeted interview',s:7.8,sub:[['Conceptual',7.8],['Experiential',7.9],['Practical',7.6]],qa:[['Describe a project where you improved a process.','I redesigned our ticket triage workflow and reduced response time by 18%.',1]],tips:['Add more metrics when describing past results.']},
+      {n:'Coding interview',s:7.2,sub:[['Conceptual',7.0],['Practical',7.4]],qa:[['Design a rate limiter for an API.','I would use a token bucket per client with Redis for shared state.',1]],tips:['Walk through edge cases before finalizing the solution.']},
+      {n:'Typing',wpm:52},{n:'English typing',wpm:58},
+      {n:'Cognitive',s:7.8,sub:[['Numerical',8.0],['Abstract',7.5]],extra:['Correct: 22/28']},
+      {n:'Image reasoning',s:7.8,sub:[['Image',8.0]],extra:['Correct: 22/28']},
+      {n:'Cognitive battery',s:7.8,sub:[['Attention',8.0],['Working memory',8.0],['Visual spatial',8.0],['Fluid reasoning',8.0],['Verbal reasoning',8.0]]},
+      {n:'Hard skills',s:7.8,sub:[['Interpersonal',8.2],['Operational',7.4],['Competency',8.0],['Sales cycle',8.0]],extra:['Correct: 16.5/20','Skill: Sales'],tips:['Strong customer service judgment, with room to improve operational prioritization.']},
+      {n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']},
+      {n:'Computer literacy',s:9.0,extra:['Correct: 9 of 10']},
+      {n:'Resilience',s:8.1,sub:[['Resilience',8.4]]}],
+      tips:['Use more varied connectors when comparing two ideas.'],
+      integrity:{left:3,fs:1,shots:1,flagged:false}},
+    'iv-safety':{overall:8.0,parts:[{n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']}]}
+  };
+  const hrOf=id=>HR[id]||null;
+  const isVideo=(iv,b)=>!!(b && !b.ended && hrOf(iv.id) && hrOf(iv.id).video);
+  const pct=v=>Math.max(0,Math.min(100,Math.round(v*10)));
+  const ivrSections=function(iv,sel){
+    const r=hrOf(iv.id); if(!r||!r.parts||!r.parts.length) return '';
+    const parts=r.parts, i=Math.min(sel||0,parts.length-1), p=parts[i];
+    const CEFRM={A1:'Beginner: understands and uses everyday expressions.',A2:'Elementary: handles simple, routine tasks.',B1:'Intermediate: deals with most familiar situations.',B2:'Upper intermediate: talks about work topics with some fluency.',C1:'Advanced: uses the language flexibly at work.',C2:'Proficient: understands virtually everything.'};
+    const val=x=>x.wpm!=null?x.wpm+' WPM':sc(x.s);
+    const item=(x,k)=>'<button type="button" class="ivr-item'+(k===i?' sel':'')+'" aria-pressed="'+(k===i)+'" onclick="IV.selPart(\''+iv.id+'\','+k+')"><span>'+esc(x.n)+'</span><b>'+val(x)+'</b></button>';
+    const detail='<div class="ivr-detail"><div class="ivr-big"><b>'+(p.wpm!=null?p.wpm+' WPM':sc(p.s)+'/10')+'</b>'+(p.c?'<i class="ivr-cefr">CEFR '+p.c+'</i>':'')+(p.extra||[]).map(t=>'<i class="ivr-cefr">'+esc(t)+'</i>').join('')+'</div>'+(p.c&&CEFRM[p.c]?'<p class="ivr-sub">'+CEFRM[p.c]+'</p>':p.wpm!=null?'<p class="ivr-sub">Words per minute.</p>':'')+
+      (p.sub&&p.sub.length?'<div class="ivr-subs">'+p.sub.map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><b>'+sc(s[1])+'</b><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>':'')+
+      (p.tips&&p.tips.length?p.tips.map(t=>'<div class="ivr-alert ivr-tipbox">'+lc('lightbulb',16)+'<div><b>Tip from Hallo</b><p>'+esc(t)+'</p></div></div>').join(''):'')+
+      (p.qa&&p.qa.length?'<div class="ivr-ans"><h4>Your answers ('+p.qa.length+')</h4><div class="ivr-qa">'+p.qa.map((q,qi)=>'<div'+(qi>1?' class="more"':'')+'><b>'+esc(q[0])+'</b><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ivr-audio"><button type="button" aria-label="Play recording" onclick="IV.playRec(this)">'+lc('play',14)+'</button><span class="t">0:00 / 1:02</span><div class="trk"><i></i></div></div>':'')+'</div>').join('')+'</div>'+(p.qa.length>2?'<button type="button" class="tbtn ivr-more" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show all '+p.qa.length+' answers</button>':'')+'</div>':'')+'</div>';
+    let h='<section class="wcard ivr-card"><h3>Skills breakdown</h3><div class="ivr-md"><div class="ivr-list" role="list">'+parts.map(item).join('')+'</div>'+detail+'</div></section>';
+    const tips=[].concat(r.tips||[]);   /* part tips now live in the detail panel */
+    const inf=r.integrity;
+    if(tips.length||inf){ h+='<div class="ivr-two">';
+      if(tips.length) h+='<section class="wcard ivr-card"><h3>Feedback</h3><p class="ivr-sub">Tips from Hallo to help you improve.</p><ul class="ivr-tips">'+tips.map(t=>'<li>'+lc('lightbulb',16)+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section>';
+      if(inf){ const ch=[]; if(inf.left) ch.push(['Left the page '+inf.left+'×','w']); if(inf.fs) ch.push(['Exited full screen '+inf.fs+'×','w']); if(inf.shots) ch.push(['Screenshot attempts '+inf.shots+'×','w']); ch.push(inf.flagged?['Flagged','d']:['Not flagged','ok']);
+        h+='<section class="wcard ivr-card"><h3>Integrity check</h3><p class="ivr-sub">What Hallo noticed while you took the test.</p><div class="ivr-chips">'+ch.map(c=>'<span class="ivr-chip '+c[1]+'">'+esc(c[0])+'</span>').join('')+'</div></section>'; }
+      h+='</div>'; }
+    return h; };
   window.IV={
     mode:'tabs',   /* PO (Pia) 27 Nov: separate tab for AI interviews; mixed layout dropped */
     tab:'tests', fmt:'all', lang:'', langQ:'', types:[], typeQ:'',
     /* Prototype option for the PO (27 Nov): Category on AI interview cards + Category filter instead of Type */
-    showCat:(function(){ try{ return localStorage.getItem('aoIvShowCat')==='1'; }catch(e){ return false; } })(),
+    showCat:false,   /* Category filter stays off on the AI interviews tab (Pia 27 Nov: Language + Type filters) */
     setShowCat:function(v){ IV.showCat=!!v; try{ localStorage.setItem('aoIvShowCat', v?'1':'0'); }catch(e){} S.cats=[]; IV.types=[]; S.page=1; IV.syncProto(); document.getElementById('iv-proto').classList.remove('open'); App.renderSkills(); },   /* Type filter (AI interviews tab): multi-select with search, replaces Category */
     toggleTypeDD:function(e){ if(e) e.stopPropagation(); const l=document.getElementById('sc-lang-dd'); if(l) l.classList.remove('open'); const d=document.getElementById('sc-type-dd'); if(!d) return; const open=!d.classList.contains('open'); d.classList.toggle('open',open); if(open){ IV.typeQ=''; const i=d.querySelector('input'); if(i){ i.value=''; i.focus(); } IV.drawTypes(); } },
     toggleType:function(t,e){ if(e) e.stopPropagation(); const i=IV.types.indexOf(t); if(i>-1) IV.types.splice(i,1); else IV.types.push(t); S.page=1; App.renderSkills(true); },
@@ -5305,7 +5377,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       const b=best(iv.id);
       const top = b ? '<span class="tc-stat" title="Completed">'+lc('circle-check',16)+'</span>' : '<span class="badge-av">Available</span>';
       const first = b
-        ? (b.ended ? '<div>'+lc('badge-check',16)+' Score: <b>Ended</b></div>' : isPend(b) ? '<div>'+lc('hourglass',16)+' Score: <b>Pending</b></div>' : '<div>'+lc('badge-check',16)+' Score: <b>'+scoreLine(iv,b)+'</b></div>')
+        ? (b.ended ? '<div>'+lc('badge-check',16)+' Score: <b>Ended</b></div>' : (isPend(b)||isVideo(iv,b)) ? '<div>'+lc('hourglass',16)+' Score: <b>Pending</b></div>' : '<div>'+lc('badge-check',16)+' Score: <b>'+scoreLine(iv,b)+'</b></div>')
         : '<div>'+lc('alarm-clock',16)+' Estimated time: <b>'+iv.duration+' mins</b></div>';
       const act = b ? 'IV.view(\''+iv.id+'\')' : 'IV.start(\''+iv.id+'\')';
       const cta = '<span class="tc-cta">'+(b?'View results':'Start interview')+' '+lc('arrow-right',16)+'</span>';
@@ -5319,9 +5391,9 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     /* result page = same layout as other skills tests (illustration, Completion Time + Overall Score tiles, meta), no Passed badge, no pass mark (Mai 27 Nov) */
     view:function(id){ const iv=ivById(id); if(!iv) return; const b=best(id); if(!b){ IV.start(id); return; }
       const crumb='<div class="crumb" style="margin-top:20px"><a onclick="App.nav(\'skills\')">Skills Center</a>'+lc('chevron-right',14)+'<span>'+esc(iv.name)+'</span></div>';
-      const pend=isPend(b); const tl=(b.ended||pend) ? [['Completion Time',b.time||'—']] : tilesOf(iv,b);
+      const vid=isVideo(iv,b); const pend=isPend(b)||vid; const tl=vid ? [] : (b.ended||isPend(b)) ? [['Completion Time',b.time||'—']] : tilesOf(iv,b); const R=hrOf(iv.id)||{};
       const tiles='<div class="gl-tiles">'+tl.map(x=>'<div class="gl-tile"><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join('')+(pend?'<div class="gl-tile pend" role="status"><small>Result pending…</small>'+lc('loader',28)+'</div>':'')+'</div>'+(b.ended?'<span class="rd-status term">'+lc('octagon-x',16)+'Ended</span>':'');
-      const endNote=pend ? '<p class="iv-end-note">Your interview is complete. Our AI is still scoring your answers — your score will appear here once it’s ready, usually within a few minutes.</p>' : b.ended ? '<p class="iv-end-note">This interview ended automatically after repeated proctoring warnings, and the administrator was notified. There’s no score, and the interview can’t be retaken.</p>' : '';
+      const endNote=vid ? '<div class="ivr-alert">'+lc('video',16)+'<div><b>Video interview requested</b><p>Hallo needs a short live video interview to finish your assessment. Join it when you’re ready, and your score will show here afterwards.</p></div></div>' : pend ? '<p class="iv-end-note">Your interview is complete. Our AI is still scoring your answers — your score will appear here once it’s ready, usually within a few minutes.</p>' : b.ended ? '<p class="iv-end-note">This interview ended automatically after repeated proctoring warnings, and the administrator was notified. There’s no score, and the interview can’t be retaken.</p>' : '';
       $('rd-body').innerHTML = crumb+'<div class="wcard rd rd-sim">'+(pend?'<div class="rd-ill iv-pend-ill" id="iv-pend-anim" aria-label="Scoring in progress"></div>':'<div class="rd-ill"><img src="'+IMG.balloon+'" alt=""></div>')+'<div>'+
         '<h2 class="rd-h">'+esc(iv.name)+'</h2><p>'+esc(iv.desc)+'</p>'+
         '<div class="rd-tiles">'+tiles+'</div>'+endNote+
@@ -5329,10 +5401,21 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
           '<div>'+lc('alarm-clock',16)+' Estimated time: <b>'+iv.duration+' mins</b></div>'+
           metaOf(iv)+
           '<div>'+lc('check',16)+' Taken on: <b>'+esc(b.date)+'</b></div>'+
-        '</div></div></div>';
+        '</div>'+(vid?'<div class="ivr-act"><button type="button" class="btn next" onclick="void 0">Join video interview</button></div>':''   /* 30 Nov (Mai): no Hallo report link for agents — may move to admin agent profile */)+'</div></div>'+((b.ended||pend)?'':'<div id="ivr-secs">'+ivrSections(iv,0)+'</div>');
       App.nav('result-detail');
       if(pend && window.lottie && window.AO_LOADING_ANIM){ try{ lottie.loadAnimation({container:document.getElementById('iv-pend-anim'), renderer:'svg', loop:true, autoplay:true, animationData:window.AO_LOADING_ANIM, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }catch(e){} }   /* loading mascot (paper plane) while Hallo scores */
     },
+    selPart:function(id,k){ const iv=ivById(id); const el=document.getElementById('ivr-secs'); if(iv&&el){ el.innerHTML=ivrSections(iv,k); } },
+    playRec:function(btn){   /* 30 Nov: DS Audio player states — Idle → Playing (filled button, pause icon, time + fill move) → Paused */
+      const a=btn.parentNode, DUR=62, fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+      document.querySelectorAll('.ivr-audio.playing').forEach(o=>{ if(o!==a){ clearInterval(o._t); o.classList.remove('playing'); o.classList.add('paused'); o.querySelector('button').innerHTML=lc('play',14); o.querySelector('button').setAttribute('aria-label','Play recording'); } });
+      if(a.classList.contains('playing')){ clearInterval(a._t); a.classList.remove('playing'); a.classList.add('paused'); btn.innerHTML=lc('play',14); btn.setAttribute('aria-label','Play recording'); return; }
+      a._p=(a._p>=DUR?0:(a._p||0)); a.classList.remove('paused'); a.classList.add('playing'); btn.innerHTML=lc('pause',14); btn.setAttribute('aria-label','Pause recording');
+      const tick=()=>{ a.querySelector('.t').textContent=fmt(a._p)+' / '+fmt(DUR); a.querySelector('.trk i').style.width=(a._p/DUR*100)+'%'; };
+      tick(); a._t=setInterval(()=>{ a._p+=0.25; if(a._p>=DUR){ a._p=DUR; tick(); clearInterval(a._t); a.classList.remove('playing'); btn.innerHTML=lc('play',14); btn.setAttribute('aria-label','Play recording'); return; } tick(); },250);
+    },
+    none:false,
+    setNone:function(v){ IV.none=!!v; S.filter='all'; S.page=1; IV.lang=''; IV.types=[]; const c=document.getElementById('iv-none-btn'); if(c) c.classList.toggle('on',IV.none); document.getElementById('iv-proto').classList.remove('open'); App.renderSkills(); },
     record:function(id, x){ if(!(D[id]||[]).length){ D[id]=[x]; save(D); } },
     demoDone:function(){ const iv=INTERVIEWS.find(function(x){ return !att(x.id).length; }); document.getElementById('iv-proto').classList.remove('open');
       if(!iv) return;
@@ -5355,7 +5438,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     const items=[];
     if (fmt!=='interviews') TESTS.forEach(function(t){ items.push({k:'t', o:t, st:App.statusOf(t), cat:t.category}); });
     /* mixed: interviews sit among the tests (every 3rd tile) so both formats show on page 1 */
-    if (fmt!=='tests') INTERVIEWS.forEach(function(iv,i){ const x={k:'i', o:iv, st:ivStatus(iv), cat:iv.category}; if (fmt==='all') items.splice(Math.min(items.length, 1+i*3), 0, x); else items.push(x); });
+    if (fmt!=='tests' && !IV.none) INTERVIEWS.forEach(function(iv,i){ const x={k:'i', o:iv, st:ivStatus(iv), cat:iv.category}; if (fmt==='all') items.splice(Math.min(items.length, 1+i*3), 0, x); else items.push(x); });
     const cnt=function(st){ return items.filter(function(x){ return x.st===st; }).length; };
     let list=items.filter(function(x){ return S.filter==='all' || x.st===S.filter; });
     if ((fmt!=='interviews' || IV.showCat) && S.cats.length) list=list.filter(function(x){ return S.cats.indexOf(x.cat)>-1; });
@@ -5375,10 +5458,12 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       '<div class="sc-cat-pan" role="listbox" aria-multiselectable="true" onclick="event.stopPropagation()">'+catOpts+(S.cats.length?'<div class="sc-cat-foot"><button type="button" onclick="App.clearCats(event)">Clear selection</button></div>':'')+'</div></div></div>';
     const fmtDD = IV.mode==='tabs' ? '' : '<div class="sc-fmt"><div class="sc-fmt-dd" id="sc-fmt-dd"><div class="sc-fmt-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.toggleFmt(event)"><span>'+fmtLabel[IV.fmt]+'</span>'+lc('chevron-down',18)+'</div>'+
       '<div class="sc-fmt-pan" role="listbox">'+['all','tests','interviews'].map(function(k){ return '<div class="sc-fmt-opt'+(IV.fmt===k?' sel':'')+'" role="option" aria-selected="'+(IV.fmt===k)+'" onclick="IV.setFmt(\''+k+'\',event)">'+fmtLabel[k]+(IV.fmt===k?lc('check',14):'')+'</div>'; }).join('')+'</div></div></div>';
-    const all = TESTS.map(function(t){ return App.statusOf(t); }).concat(INTERVIEWS.map(ivStatus));   /* Mai 27 Nov: stats = skills tests + AI interviews combined, same on both tabs. Completed = passed + not passed + completed interviews */
+    const all = TESTS.map(function(t){ return App.statusOf(t); }).concat(IV.none?[]:INTERVIEWS.map(ivStatus));   /* Mai 27 Nov: stats = skills tests + AI interviews combined, same on both tabs. Completed = passed + not passed + completed interviews */
     const stats = '<div class="sc-stats"><div class="sc-stat"><span>Completed</span><b>'+all.filter(function(x){ return x!=='available'; }).length+'</b></div><div class="sc-stat"><span>Available</span><b>'+all.filter(function(x){ return x==='available'; }).length+'</b></div></div>';
     let grid;
     if (!shown.length){
+      const IVE={all:['No AI interviews available yet','Check back soon — new AI interviews open as projects come online.'],available:['No available AI interviews','You’ve completed all available AI interviews. Check back later for new ones.'],passed:['No completed AI interviews yet','Once you complete an AI interview, it will appear here.']};   /* 30 Nov: same pattern + wording as skills tests (Figma 2144:9311) */
+      if (ivOnly && !IV.lang && !IV.types.length && IVE[S.filter]) grid='<div class="sc-empty"><img src="'+(S.filter==='all'?IMG.emptybox:IMG.emptysm)+'" alt=""'+(S.filter==='all'?' style="width:170px"':'')+'><h4>'+IVE[S.filter][0]+'</h4><p>'+IVE[S.filter][1]+'</p></div>'; else
       grid='<div class="sc-empty"><img src="'+IMG.emptysm+'" alt=""><h4>'+(ivOnly&&IV.lang?'No AI interviews in '+esc(IV.lang)+' yet':'Nothing here yet')+'</h4><p>'+(ivOnly&&IV.lang?'Try another language, or <a href="#" onclick="event.preventDefault();IV.setLang(\'\')">show all languages</a>.':'')+(ivOnly&&IV.lang?'':(S.cats.length?'Try another category, or clear your selection.':'Try another filter.'))+'</p>'+(S.cats.length?'<p style="margin-top:12px"><button class="tbtn" type="button" onclick="App.clearCats()">Clear category selection</button></p>':'')+'</div>';
     } else grid='<div class="sc-grid">'+shown.map(function(x){ return x.k==='t' ? App.cardHTML(x.o) : IV.cardHTML(x.o); }).join('')+'</div>';
     let pager='';
@@ -5394,7 +5479,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     const LF=LANGS.find(function(l){ return l[0]===IV.lang; });
     const langDD = ivOnly ? '<div class="sc-lang"><div class="sc-lang-dd" id="sc-lang-dd"><div class="sc-lang-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.toggleLang(event)"><span>'+(LF?'<span class="fl">'+LF[2]+'</span>'+esc(LF[1]):'All languages')+'</span>'+lc('chevron-down',18)+'</div><div class="sc-lang-pan" onclick="event.stopPropagation()"><div class="sc-lang-s">'+lc('search',16)+'<input type="text" placeholder="Search languages..." oninput="IV.searchLang(this.value)" aria-label="Search languages"></div><div class="sc-lang-list" id="sc-lang-list" role="listbox"></div></div></div></div>' : '';
     const note = ivOnly ? '<div class="iv-note" role="note">'+lc('info',20)+'<p><b>Important</b>Use your Marketplace account email address when starting an AI interview so your results can be linked to your profile.</p></div>' : '';   /* PO 27 Nov: Hallo asks for name + email every time */
-    body.innerHTML = stats+tabs+note+'<div class="sc-filters"><div class="sc-chips" role="tablist">'+chips+'</div><div class="sc-right">'+langDD+(ivOnly?typeDD+(IV.showCat?catDD:''):catDD)+'</div></div>'+grid+pager;
+    body.innerHTML = stats+tabs+note+'<div class="sc-filters"><div class="sc-chips" role="tablist">'+chips+'</div><div class="sc-right">'+(ivOnly&&IV.none?'':langDD+(ivOnly?typeDD+(IV.showCat?catDD:''):catDD))+'</div></div>'+grid+pager;
   }
   document.addEventListener('click', function(e){
     if(!e.target.closest('#sc-type-dd')){ const t=document.getElementById('sc-type-dd'); if(t) t.classList.remove('open'); }
@@ -5406,7 +5491,9 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const catDD=App.toggleCatDD; App.toggleCatDD=function(e){ const f=document.getElementById('sc-fmt-dd'); if(f) f.classList.remove('open'); const lg=document.getElementById('sc-lang-dd'); if(lg) lg.classList.remove('open'); return catDD.apply(this, arguments); };
   const reset=App.resetDemo; App.resetDemo=function(){ D=JSON.parse(JSON.stringify(SEED)); save(D); return reset.apply(this, arguments); };
   /* back from Hallo: #iv=ID → Skills Center + that interview's result */
-  const back=function(){ const h=(location.hash||'').slice(1); if(h.indexOf('iv=')!==0) return; const id=decodeURIComponent(h.slice(3));
+  const back=function(){ const h=(location.hash||'').slice(1);
+    if(h==='interviews'){ try{ history.replaceState(null,'',location.pathname+location.search+'#skills'); }catch(e){} App.nav('skills'); IV.tab='interviews'; S.filter='all'; S.page=1; App.renderSkills(); return; }   /* 30 Nov: Exit test (Hallo, before start) → AI interviews tab */
+    if(h.indexOf('iv=')!==0) return; const id=decodeURIComponent(h.slice(3));
     try{ history.replaceState(null,'',location.pathname+location.search+'#skills'); }catch(e){}
     D=load(); App.nav('skills'); IV.tab='interviews'; App.renderSkills();
     if(ivById(id) && att(id).length){ if(isPend(att(id)[0])) App.toast('Interview completed. Your score will appear here once it’s ready','circle-check'); else { IV.view(id); App.toast('Interview completed'); } } };
@@ -5499,4 +5586,95 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .sc-cat-opt .cb .lci{width:16px;height:16px;color:#007460}
 .sc-cat-opt:hover{background:#f3f4f6}
 .sc-cat-foot button{width:100%;text-align:center;color:#007460;font-weight:500}
+</style>
+
+<style id="ivr-css">
+/* 30 Nov: AI interview result view (Hallo API) — Score tile grid + sub-scores + feedback/integrity/details/responses */
+#ivr-secs{display:flex;flex-direction:column;gap:32px;margin-top:32px}
+.ivr-card{padding:24px}
+.ivr-card h3{margin:0;font-size:18px;line-height:28px;font-weight:500;color:#111827}
+.ivr-sub{margin:4px 0 0;font-size:14px;color:#4B5563}
+.ivr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ivr-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;font-family:inherit;cursor:pointer}
+.ivr-tile:hover{border-color:#5FD3B5}
+.ivr-tile.sel{background:#E9FEF9;border-color:#5FD3B5}
+.ivr-tile small{font-size:14px;color:#6B7280}
+.ivr-tile span{display:flex;align-items:center;gap:8px}
+.ivr-tile b{font-size:24px;line-height:32px;font-weight:700;color:#111827}
+.ivr-tile.sel b{color:#007460}
+.ivr-cefr{font-style:normal;font-size:12px;font-weight:500;background:#F3F4F6;color:#374151;border-radius:999px;padding:2px 10px}
+.ivr-cefr.ph{visibility:hidden}
+.ivr-bars{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.ivr-bar{display:grid;grid-template-columns:200px 1fr 40px 44px;align-items:center;gap:16px;font-size:14px;color:#374151}
+.ivr-bar b{text-align:right;color:#111827}
+.ivr-bar .trk,.ivr-audio .trk{height:8px;border-radius:99px;background:#F3F4F6;overflow:hidden}
+.ivr-bar .trk i{display:block;height:100%;border-radius:99px;background:#5046E6}
+.ivr-two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ivr-tips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ivr-tips li{display:flex;gap:12px;font-size:14px;color:#374151}
+.ivr-tips li svg{flex:none;margin-top:2px;color:#6B7280}
+.ivr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ivr-chip{font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;background:#F3F4F6;color:#374151}
+.ivr-chip.w{background:#FFFAEB;color:#B54708}
+.ivr-chip.d{background:#FEF3F2;color:#B42318}
+.ivr-chip.ok{background:#E9FEF9;color:#007460}
+.ivr-qa{display:flex;flex-direction:column;gap:24px;margin-top:16px}
+.ivr-qa b{font-size:14px;color:#111827}
+.ivr-qa p{margin:4px 0 0;font-size:14px;color:#4B5563}
+.ivr-audio{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ivr-audio button{width:32px;height:32px;border-radius:99px;border:1px solid #D0D5DD;background:#fff;color:#007460;display:grid;place-items:center;cursor:pointer}
+.ivr-audio .t{font-size:12px;color:#6B7280}
+.ivr-audio .trk{flex:1}
+.ivr-audio .trk i{display:block;height:100%;width:0;background:#00B081;border-radius:99px}
+.ivr-audio.playing button{background:#007460;border-color:#007460;color:#fff}
+.ivr-audio.paused button{border-color:#007460}
+.ivr-act{margin-top:24px}
+.ivr-act .btn{border-radius:999px}   /* Mai 30 Nov: rounded (pill) Join video interview */
+.ivr-link{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid #D0D5DD;border-radius:8px;font-size:14px;font-weight:500;color:#344054;text-decoration:none;background:#fff}
+.ivr-alert{display:flex;gap:12px;align-items:flex-start;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px 16px;margin-top:16px;mix-blend-mode:multiply}
+.ivr-alert b{font-size:14px;font-weight:500;color:#111827}
+.ivr-alert p{margin:2px 0 0;font-size:14px;color:#4B5563}
+@media (max-width:900px){.ivr-tiles{grid-template-columns:1fr 1fr}.ivr-two{grid-template-columns:1fr}.ivr-bar{grid-template-columns:120px 1fr 36px 40px}}
+</style>
+
+<style id="ivr-md-css">
+/* 30 Nov: Skills breakdown = one card, part list (left) + selected part detail (right) — Mai approved */
+.ivr-md{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin-top:16px}
+.ivr-list{display:flex;flex-direction:column;gap:4px}
+.ivr-item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:8px 12px;border:1px solid transparent;border-radius:8px;background:none;font-family:inherit;font-size:14px;color:#111827;cursor:pointer;text-align:left}
+.ivr-item:hover{background:#F9FAFB}
+.ivr-item.sel{background:#E9FEF9;border-color:#5FD3B5;color:#007460}
+.ivr-item b{font-weight:700}
+.ivr-detail{border-left:1px solid #E5E7EB;padding-left:24px;min-width:0}
+.ivr-big{display:flex;align-items:center;gap:10px}
+.ivr-big b{font-size:30px;line-height:36px;font-weight:700;color:#111827}
+.ivr-subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.ivr-st{background:#F9FAFB;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.ivr-st small{font-size:12px;color:#6B7280}
+.ivr-st b{font-size:16px;color:#111827}
+.ivr-st .trk{height:8px;border-radius:99px;background:#F3F4F6;overflow:hidden}
+.ivr-st .trk i{display:block;height:100%;border-radius:99px;background:#5046E6}
+.ivr-ptip{display:flex;gap:8px;margin:16px 0 0;font-size:14px;color:#374151}
+.ivr-ptip svg{flex:none;margin-top:2px;color:#6B7280}
+@media (max-width:900px){.ivr-md{grid-template-columns:1fr}.ivr-list{flex-direction:row;flex-wrap:wrap}.ivr-item{width:auto}.ivr-detail{border-left:0;padding-left:0}.ivr-subs{grid-template-columns:1fr 1fr}}
+</style>
+
+<style id="ivr-ans-css">
+/* 30 Nov: part details + answers live inside the Skills breakdown detail panel */
+.ivr-big{flex-wrap:wrap}
+.ivr-ans{margin-top:24px}
+.ivr-ans h4{margin:0;font-size:14px;font-weight:700;color:#111827}
+.ivr-ans .ivr-qa{margin-top:12px}
+.ivr-ans .more{display:none}
+.ivr-ans.all .more{display:block}
+.ivr-more{margin-top:12px}
+</style>
+
+<style id="ivr-tipbox-css">.ivr-tipbox{margin-top:16px}.ivr-tipbox svg{flex:none;margin-top:2px;color:#6B7280}</style>
+
+<style id="ivr-spacing-css">/* 30 Nov: match Figma Detail spacing — 40px between Score summary / Sub-scores + tip / Your answers, 16px inside */
+.ivr-detail .ivr-subs{margin-top:40px}.ivr-detail .ivr-ans{margin-top:40px}.ivr-detail .ivr-tipbox{margin-top:16px}.ivr-detail > .ivr-sub{margin-top:16px}
+</style>
+<style id="ivr-spacing2-css">/* 30 Nov: Part result wrapper = 24px between score summary and sub-scores; 40px before Your answers */
+.ivr-detail .ivr-subs{margin-top:24px}
 </style>
