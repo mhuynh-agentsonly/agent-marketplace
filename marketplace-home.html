@@ -8,7 +8,7 @@
   :root{
     --green:#00B081; --green-d:#007460; --green-txt:#007460; --indigo:#4F46E5; --navy:#1f2a5a; --ring:#c5fbed; --ring-bd:#5fceb1;
     --ink:#030712; --muted:#6B7280; --line:#e5e7eb; --bg:#f9fafb; --card:#fff;
-    --new:#c0392b; --new-bg:#fbe9e7; --ren:#b06a00; --ren-bg:#fcefd6; --par:#1d6fb8; --par-bg:#e6f1fb;
+    --new:#c0392b; --new-bg:#fbe9e7;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5}
@@ -25,9 +25,6 @@
   .hero{text-align:center;margin-bottom:6px}
   .hero h1{color:#3730a3;font-size:26px;font-weight:700;margin:0 0 6px}
   .hero p{color:var(--muted);margin:0;font-size:14px}
-  .legend{display:none;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0 0;font-size:11.5px;color:var(--muted)}
-  body.tags .legend{display:flex}
-  .legend span{display:inline-flex;align-items:center;gap:5px}
   .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
   .stepper{position:relative;padding:12px 60px 0;margin:0 0 8px}
   .st-track{position:relative;height:2px;background:#D1D5DB;border-radius:99px}
@@ -61,9 +58,6 @@
   .chk input,.rad input{margin-top:2px;accent-color:var(--green)}
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
   .note{background:#f6f8fb;border:1px solid var(--line);border-left:3px solid #cfd5e1;border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:8px 0}
-  .tag{display:none;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
-  body.tags .tag{display:inline-block}
-  .tag.NEW{color:var(--new);background:var(--new-bg)} .tag.RENAME,.tag.RESTRUCTURE{color:var(--ren);background:var(--ren-bg)} .tag.PARITY{color:var(--par);background:var(--par-bg)}
   .combo{position:relative}
   .combo-ctl{display:flex;align-items:center;justify-content:space-between;border:1px solid #d6dae3;border-radius:8px;padding:9px 11px;font-size:16px;font-weight:400;background:#fff;cursor:pointer}
   .combo.open .combo-ctl{border-color:var(--ring-bd);box-shadow:0 0 0 3px var(--ring)}
@@ -185,9 +179,6 @@
   .scards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 60px}
     @media(max-width:760px){.scards{grid-template-columns:1fr}}
 
-  .tagctl{display:flex;align-items:center;gap:8px;font-size:13px;color:#374151;cursor:pointer;user-select:none;margin:0 0 10px}
-  .tagctl input{width:15px;height:15px;accent-color:#007460;cursor:pointer}
-  body.tags .legend{display:flex;justify-content:flex-start}
   .btn.ghost{background:none;border:none;color:#374151;font-weight:600}
   .btn.ghost:hover{color:#111}
   .rrow .rv{font-size:13px;color:#111;font-weight:500}
@@ -221,6 +212,10 @@
   .st-page button{border:1px solid #e5e7eb;background:#fff;border-radius:7px;min-width:32px;height:32px;font-size:13px;color:#374151;cursor:pointer;font-family:inherit}
   .st-page button.active{border-color:#007460;color:#007460;background:#e9fef9;font-weight:600}
   .st-page span{color:#9ca3af;padding:0 2px}
+  .st-page button:disabled{opacity:.45;cursor:not-allowed}
+  .st-page button{display:inline-flex;align-items:center;justify-content:center}
+  .st-page .st-page-n{color:#6b7280;font-size:13px;margin-left:8px;white-space:nowrap}
+  #pf-sc .st-page select{width:auto;flex:none;height:32px;padding:0 28px 0 10px}
   .st-page select{border:1px solid #e5e7eb;border-radius:7px;padding:6px 10px;font-family:inherit;font-size:13px}
   .cefr-row .combo{width:100%}
   .charcount{font-size:12px;color:#ef4444;margin-top:4px}
@@ -650,22 +645,20 @@
     <div class="tabbody">
       <div class="tabpanel" id="tp-personal">
         <div class="ro-head"><h3>Personal info</h3><button class="ro-edit">Edit ✎</button></div>
-        <label class="tagctl"><input type="checkbox" class="tagchk" onchange="toggleTags(this.checked)"> <span>Show internal field tags</span></label>
-        <div class="legend"><span><span class="tag NEW">NEW</span> new field</span></div>
         
         <div class="avatar-lg">OR</div>
         <div class="ro-grid">
           <div class="ro"><div class="k">First name</div><div class="v">Olivia</div></div>
           <div class="ro"><div class="k">Last name</div><div class="v">Rhye</div></div>
-          <div class="ro"><div class="k">Date of birth <span class="tag NEW">NEW</span></div><div class="v">12/03/1996</div></div>
+          <div class="ro"><div class="k">Date of birth</div><div class="v">12/03/1996</div></div>
           <div class="ro"></div>
           <div class="ro"><div class="k">Email</div><div class="v"><a class="lnk">example@gmail.com</a> ⧉</div></div>
           <div class="ro"><div class="k">Mobile phone</div><div class="v">+16043333333</div></div>
           <div class="ro"><div class="k">Country</div><div class="v">🇨🇦 Canada</div></div>
           <div class="ro"><div class="k">Province/State/Region</div><div class="v">British Columbia</div></div>
           <div class="ro"><div class="k">City</div><div class="v">Vancouver</div></div>
-          <div class="ro"><div class="k">Street <span class="tag NEW">NEW</span></div><div class="v">17th Avenue SW</div></div>
-          <div class="ro"><div class="k">Postal code <span class="tag NEW">NEW</span></div><div class="v">A1A 1A1</div></div>
+          <div class="ro"><div class="k">Street</div><div class="v">17th Avenue SW</div></div>
+          <div class="ro"><div class="k">Postal code</div><div class="v">A1A 1A1</div></div>
           <div class="ro"></div>
           <div class="ro"><div class="k">Availability (Hours/Week)</div><div class="v">10–20 hours/week</div></div>
           <div class="ro"><div class="k">Teleperformance employment</div><div class="v"><img src="data:image/jpeg;base64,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" alt="Teleperformance" style="height:16px;width:auto;vertical-align:-3px;margin-right:4px"> Current employee</div></div>
@@ -688,24 +681,21 @@
       </div>
       
       <div class="tabpanel" id="tp-skills" hidden>
-        <div class="ro-head"><h3>Skills</h3><button class="ro-edit">Edit ✎</button></div>
+        <div class="ro-head"><h3>Skills</h3><button class="ro-edit" onclick="skillsEdit(true)">Edit ✎</button></div>
         <div class="xp-sec"><div class="xp-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7M6 3v2c0 4-2 7-5 9" opacity=".4"/><path d="M3 11c2 2 4 3 7 3"/><path d="M14 21l4-9 4 9M15.5 17h5"/></svg><span>Languages</span></div><div class="xp-f"><div class="xp-k">Languages you are fluent in speaking (able to handle professional conversations with ease)</div><ul class="bl"><li>Arabic</li><li>Chinese (Mandarin)</li><li>Dutch</li><li>English</li><li><b>Other:</b> Latin</li></ul></div><div class="xp-f"><div class="xp-k">Languages you are fluent in writing (able to write clearly and professionally with correct grammar)</div><ul class="bl"><li>Arabic</li><li>Chinese (Mandarin)</li><li>Dutch</li><li>English</li><li><b>Other:</b> Latin</li></ul></div></div>
         <div class="xp-sec"><div class="xp-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" opacity=".4"/></svg><span>Industry experience</span></div><div class="xp-f"><ul class="bl"><li>Technology &amp; Software</li><li>Travel &amp; Hospitality</li></ul></div></div>
         <div class="xp-sec"><div class="xp-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="3"/><circle cx="18" cy="15" r="3"/><path d="M9 15h6M3 12l2-4h3M21 12l-2-4h-3" opacity=".5"/></svg><span>Subject matter expertise</span></div><div class="xp-f"><ul class="bl"><li>Translation &amp; Localization</li><li>UX/UI Design</li><li><b>Other:</b> Logistic supply chain</li></ul></div></div>
-        <div class="xp-sec"><div class="xp-h" style="margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z" opacity=".4"/><path d="M9 12l2 2 4-4"/></svg><span>Skills tests</span></div><div class="st-bar"><div class="st-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Search by test name" readonly></div></div><div class="st-filters"><div class="st-chips"><span class="chip active">All</span><span class="chip">Passed</span><span class="chip">Not passed</span></div><div class="st-cat"><span>Category</span><select disabled><option>All</option></select></div></div><table class="stbl"><thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Result</th><th>Date taken ▾</th></tr></thead><tbody><tr><td>Content Moderation</td><td>Data Labeling</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>05/22/2026</td></tr><tr><td>Image Segmentation</td><td>Data Labeling</td><td><span class="badge-fail">Not passed</span></td><td>80%</td><td>05/15/2026</td></tr><tr><td>Advanced Excel</td><td>Technical support</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>04/30/2026</td></tr><tr><td>Customer Onboarding</td><td>Customer Service</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>04/01/2026</td></tr><tr><td>Customer Retention</td><td>Customer Service</td><td><span class="badge-fail">Not passed</span></td><td>80%</td><td>03/15/2026</td></tr><tr><td>Network Security</td><td>Technical support</td><td><span class="badge-fail">Not passed</span></td><td>80%</td><td>02/28/2026</td></tr><tr><td>Data Visualization</td><td>Customer Service</td><td><span class="badge-fail">Not passed</span></td><td>80%</td><td>01/31/2026</td></tr><tr><td>Machine Learning</td><td>Data Labeling</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>12/25/2025</td></tr><tr><td>Cold Calling</td><td>Customer Service</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>11/15/2025</td></tr><tr><td>Email Marketing</td><td>Technical support</td><td><span class="badge-pass">Passed</span></td><td>80%</td><td>10/01/2025</td></tr></tbody></table><div class="st-page"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><span>…</span><button>9</button><button>10</button><button>›</button><select disabled style="margin-left:auto"><option>10/page</option></select></div></div>
+        <div class="xp-sec" id="pf-sc"><div class="xp-h" style="margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z" opacity=".4"/><path d="M9 12l2 2 4-4"/></svg><span>Skills Center</span></div><div class="sc-tabs pf-tabs" role="tablist"><button type="button" role="tab" class="sc-tab active" data-pf="tests" aria-selected="true" onclick="PFSC.sub('tests')">Skills tests</button><button type="button" role="tab" class="sc-tab" data-pf="interviews" aria-selected="false" onclick="PFSC.sub('interviews')">AI interviews</button></div><div id="pf-tests"></div><div id="pf-ivs" hidden></div></div>
+        <div class="nav" id="sk-edit-nav" hidden><button class="btn ghost" type="button" onclick="skillsEdit(false)">Cancel</button><button class="btn next" type="button" onclick="skillsEdit(false)">Save changes</button></div>
       </div>
       
       <div class="tabpanel" id="tp-jmp" hidden>
         <div id="jmp-view">
         <div class="ro-head"><h3>Job Matching Profile</h3><button class="ro-edit" onclick="jmpEdit(true)">Edit ✎</button></div>
-        <label class="tagctl"><input type="checkbox" class="tagchk" onchange="toggleTags(this.checked)"> <span>Show internal field tags</span></label>
-        <div class="legend"><span><span class="tag NEW">NEW</span> new field</span><span><span class="tag PARITY">PARITY</span> already in Agent Portal</span></div>
         <div id="jmp-view-body"></div>
       </div>
       <div id="jmp-edit" hidden>
           <div class="ro-head"><h3>Edit Job Matching Profile</h3></div>
-          <label class="tagctl"><input type="checkbox" class="tagchk" onchange="toggleTags(this.checked)"> <span>Show internal field tags</span></label>
-          <div class="legend"><span><span class="tag NEW">NEW</span> new field</span><span><span class="tag PARITY">PARITY</span> already in Agent Portal</span></div>
           <div class="stepper" id="stepper" style="display:none"></div>
           <div class="card" id="card"></div>
           <div class="nav">
@@ -719,7 +709,6 @@
 </div>
 
 <script>
-const T = (s)=> s? `<span class="tag ${s.split(' ')[0]}">${s}</span>` : "";
 const reqMark = (r)=> ``;
 const EXP = ["None — new","<6 months","6 months – 1 year","1–2 years","2–4 years","4–6 years","6+ years"];
 const CEFR_LVLS = ["A1 - Beginner","A2 - Elementary","B1 - Intermediate","B2 - Upper-Intermediate","C1 - Advanced","C2 - Mastery","Native"];
@@ -747,38 +736,38 @@ const TASKS = [
 const STEPS = [
  { name:"", groups:[
    {title:"Availability", sec:1, fields:[
-     {l:"Current work status",t:"select",r:1,tag:"PARITY",otherspec:"work",full:1,iw:"360px",ph:"Select status",o:["Employed full-time","Employed part-time","Self-employed / Freelance","Student","Unemployed / Seeking work","Retired","Other (Please specify)"]},
+     {l:"Current work status",t:"select",r:1,otherspec:"work",full:1,iw:"360px",ph:"Select status",o:["Employed full-time","Employed part-time","Self-employed / Freelance","Student","Unemployed / Seeking work","Retired","Other (Please specify)"]},
      {l:"Specify other work status",t:"specify",specid:"work",full:1},
-     {l:"Days available",t:"combo",r:0,tag:"PARITY",full:1,nosort:1,ph:"Select days",o:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]},
-     {l:"Time-of-day availability (local time)",t:"combo",r:1,tag:"NEW",full:1,nosort:1,ph:"Select time blocks",o:["Early Morning (12am-6am)","Morning (6am-12pm)","Afternoon (12pm-6pm)","Evening (6pm-12am)","Flexible / Any time"]} ]},
+     {l:"Days available",t:"combo",r:0,full:1,nosort:1,ph:"Select days",o:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]},
+     {l:"Time-of-day availability (local time)",t:"combo",r:1,full:1,nosort:1,ph:"Select time blocks",o:["Early Morning (12am-6am)","Morning (6am-12pm)","Afternoon (12pm-6pm)","Evening (6pm-12am)","Flexible / Any time"]} ]},
    {title:"Contact preferences", sec:1, fields:[
-     {l:"Preferred communication channel",t:"combo",r:1,tag:"NEW",full:1,ph:"Select channels",o:["Email","SMS / Phone Call","WhatsApp","Discord","Telegram"]} ]},
+     {l:"Preferred communication channel",t:"combo",r:1,full:1,ph:"Select channels",o:["Email","SMS / Phone Call","WhatsApp","Discord","Telegram"]} ]},
    {title:"Languages & education", sec:1, fields:[
-     {l:"Native language(s)",t:"combo",r:1,tag:"NEW",full:1,ph:"Select language(s)",o:LANGS.concat(["Other (Please specify)"])},
+     {l:"Native language(s)",t:"combo",r:1,full:1,ph:"Select language(s)",o:LANGS.concat(["Other (Please specify)"])},
      {l:"Specify other native language",t:"specify",full:1},
-     {l:"Language proficiency (CEFR levels)",t:"cefr",r:1,tag:"NEW",full:1},
-     {l:"School / university name(s)",t:"text",r:0,tag:"NEW",full:1,ph:"Separate with commas"},
-     {l:"Field of study / major",t:"text",r:0,tag:"NEW"} ]},
+     {l:"Language proficiency (CEFR levels)",t:"cefr",r:1,full:1},
+     {l:"School / university name(s)",t:"text",r:0,full:1,ph:"Separate with commas"},
+     {l:"Field of study / major",t:"text",r:0} ]},
 {title:"Data labeling profile", sec:1, fields:[
-     {l:"Text & NLP tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["Text classification","Sentiment analysis","NER (Named Entity Recognition)","POS tagging","Intent classification","Entity linking","Relation extraction","Summarization labeling","Translation alignment","Translation QA (LQA/MQM)","Transcription","Rewriting/paraphrasing","OCR correction","Search query intent","Search relevance rating","Ad/content moderation","None","Other (Please specify)"]},
+     {l:"Text & NLP tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["Text classification","Sentiment analysis","NER (Named Entity Recognition)","POS tagging","Intent classification","Entity linking","Relation extraction","Summarization labeling","Translation alignment","Translation QA (LQA/MQM)","Transcription","Rewriting/paraphrasing","OCR correction","Search query intent","Search relevance rating","Ad/content moderation","None","Other (Please specify)"]},
      {l:"Specify other Text & NLP tasks",t:"specify",full:1},
-     {l:"Image & computer vision tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["Image classification","Bounding boxes","Polygons","Semantic segmentation","Instance segmentation","Keypoint/landmark","Pose annotation","Facial attribute/emotion","Medical imaging","Satellite/aerial","Agricultural","Document/form/receipt","OCR","None","Other (Please specify)"]},
+     {l:"Image & computer vision tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["Image classification","Bounding boxes","Polygons","Semantic segmentation","Instance segmentation","Keypoint/landmark","Pose annotation","Facial attribute/emotion","Medical imaging","Satellite/aerial","Agricultural","Document/form/receipt","OCR","None","Other (Please specify)"]},
      {l:"Specify other image & computer vision tasks",t:"specify",full:1},
-     {l:"Video annotation tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["Frame-by-frame tracking","Action recognition","Video classification","Object tracking","Scene segmentation","Temporal event labeling","Video annotation","None","Other (Please specify)"]},
+     {l:"Video annotation tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["Frame-by-frame tracking","Action recognition","Video classification","Object tracking","Scene segmentation","Temporal event labeling","Video annotation","None","Other (Please specify)"]},
      {l:"Specify other video annotation tasks",t:"specify",full:1},
-     {l:"Audio & speech tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["Transcription","Voice/accent identification","Audio data collection","Speaker diarization","Emotion/sentiment in speech","Audio quality rating","Music tagging","Audio classification","None","Other (Please specify)"]},
+     {l:"Audio & speech tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["Transcription","Voice/accent identification","Audio data collection","Speaker diarization","Emotion/sentiment in speech","Audio quality rating","Music tagging","Audio classification","None","Other (Please specify)"]},
      {l:"Specify other audio & speech tasks",t:"specify",full:1},
-     {l:"Sensor / 3D / autonomous tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["LiDAR point cloud","3D bounding boxes","HD map annotation","Radar annotation","Sensor fusion","SLAM labeling","None","Other (Please specify)"]},
+     {l:"Sensor / 3D / autonomous tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["LiDAR point cloud","3D bounding boxes","HD map annotation","Radar annotation","Sensor fusion","SLAM labeling","None","Other (Please specify)"]},
      {l:"Specify other sensor / 3D / autonomous tasks",t:"specify",full:1},
-     {l:"Generative AI / LLM / RLHF tasks",t:"combo",r:0,tag:"NEW",full:1,ph:"Select tasks",o:["Prompt writing","Response rating (Likert)","Response ranking","RLHF (helpfulness/harm/honesty)","Hallucination/factuality check","Reference response writing","Tool use evaluation","Image gen eval","Video gen eval","Search/web eval","Code evaluation","Model evaluation/rating","Red teaming / adversarial testing","Task/guideline design","None","Other (Please specify)"]},
+     {l:"Generative AI / LLM / RLHF tasks",t:"combo",r:0,full:1,ph:"Select tasks",o:["Prompt writing","Response rating (Likert)","Response ranking","RLHF (helpfulness/harm/honesty)","Hallucination/factuality check","Reference response writing","Tool use evaluation","Image gen eval","Video gen eval","Search/web eval","Code evaluation","Model evaluation/rating","Red teaming / adversarial testing","Task/guideline design","None","Other (Please specify)"]},
      {l:"Specify other generative AI / LLM / RLHF tasks",t:"specify",full:1},
-     {l:"AI models evaluated / trained on",t:"combo",r:0,tag:"NEW",full:1,ph:"Select models",o:["GPT series","Claude","Gemini","LLaMA","Mistral","Stable Diffusion","DALL-E","Midjourney","Whisper","Sora","Other (Please specify)"]},
+     {l:"AI models evaluated / trained on",t:"combo",r:0,full:1,ph:"Select models",o:["GPT series","Claude","Gemini","LLaMA","Mistral","Stable Diffusion","DALL-E","Midjourney","Whisper","Sora","Other (Please specify)"]},
      {l:"Specify other AI models",t:"specify",full:1},
-     {l:"Domain / subject-matter expertise",t:"combo",r:0,tag:"NEW",full:1,ph:"Select domains",o:["Medicine / Healthcare","Law / Legal","Finance / Accounting","Engineering / Technology","Science / Research","Education","Marketing / Advertising","E-commerce / Retail","Agriculture","Government / Policy","Arts / Creative","Sports","Gaming","Translation & Localization","UX / UI Design","Data Analysis","General / No specific domain","Other (Please specify)"]},
+     {l:"Domain / subject-matter expertise",t:"combo",r:0,full:1,ph:"Select domains",o:["Medicine / Healthcare","Law / Legal","Finance / Accounting","Engineering / Technology","Science / Research","Education","Marketing / Advertising","E-commerce / Retail","Agriculture","Government / Policy","Arts / Creative","Sports","Gaming","Translation & Localization","UX / UI Design","Data Analysis","General / No specific domain","Other (Please specify)"]},
      {l:"Specify other domain",t:"specify",full:1},
-     {l:"Describe your data labeling experience",t:"textarea",r:0,tag:"NEW",full:1},
-     {l:"Preferred project types",t:"textarea",r:0,tag:"NEW",full:1},
-     {l:"Task types you prefer not to work on",t:"combo",r:0,tag:"NEW",full:1,ph:"Select task types",o:["Adult / NSFW content","Graphic violence","Political content","Religious content","Medical imagery","None"]} ]},
+     {l:"Describe your data labeling experience",t:"textarea",r:0,full:1},
+     {l:"Preferred project types",t:"textarea",r:0,full:1},
+     {l:"Task types you prefer not to work on",t:"combo",r:0,full:1,ph:"Select task types",o:["Adult / NSFW content","Graphic violence","Political content","Religious content","Medical imagery","None"]} ]},
    {title:"Quality", sec:1, rate:["Poor","Fair","Good","Very Good","Excellent"], items:["Written English","Reading comprehension","Following guidelines","Attention to detail","Handling ambiguity"]},
    {title:"Speed", sec:1, rate:["Very Slow","Slow","Average","Fast","Very Fast"], items:["Annotation speed"]},
    {title:"Proficiency", sec:1, rate:["None","Basic","Intermediate","Advanced","Expert"], items:["Annotation tools","Coding / programming","LLM evaluation","Image annotation tools","Audio annotation tools"]}
@@ -787,7 +776,7 @@ const STEPS = [
 
 let cur = 0;
 
-function optRow(x,tg){return `<div class="combo-opt" data-l="${x.toLowerCase().replace(/"/g,'')}" onclick="toggleOpt(this)"><span class="ol">${x}</span>${T(tg)}<i class="ck">✓</i></div>`;}
+function optRow(x,tg){return `<div class="combo-opt" data-l="${x.toLowerCase().replace(/"/g,'')}" onclick="toggleOpt(this)"><span class="ol">${x}</span><i class="ck">✓</i></div>`;}
 function comboHTML(f){
   let list="";
   if(f.tasks){ const ca=x=>/^none$/i.test(x); const gC=(a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base'}); const iC=(a,b)=>{const pa=ca(a[0]),pb=ca(b[0]); if(pa!==pb)return pa?1:-1; return a[0].localeCompare(b[0],undefined,{sensitivity:'base'});}; list = [...TASKS].sort(gC).map(([g,items])=>{ const its=[...items,["None",""]]; return `<div class="cg">${g}</div>`+its.sort(iC).map(([x,tg])=>optRow(x,tg)).join(""); }).join("") + optRow("Other (Please specify)",""); }
@@ -799,16 +788,16 @@ function comboHTML(f){
   </div>`;
 }
 function fieldHTML(f){
-  const lab = `<label>${f.l} ${f.nb?'':reqMark(f.r)} ${T(f.tag)}</label>`;
+  const lab = `<label>${f.l} ${f.nb?'':reqMark(f.r)}</label>`;
   let body="";
   if(["text","email","tel","number","date"].includes(f.t)){ body = `<input type="${f.t}" data-max="100" oninput="charCount(this)" placeholder="${f.ph||''}"${f.iw?` style="max-width:${f.iw}"`:''}>`; }
   else if(f.t==="select"){ const hs=[]; if(f.gate) hs.push(`toggleGate('${f.gate}',this.value)`); if(f.otherspec) hs.push(`selOther(this,'spec-${f.otherspec}')`); const on=hs.length?` onchange="${hs.join(';')}"`:""; body = `<select${on}${f.iw?` style="max-width:${f.iw}"`:''}><option value="" disabled selected>${f.ph||'Select…'}</option>${f.o.map(x=>`<option>${x}</option>`).join("")}</select>`; }
   else if(f.t==="textarea"){ body = `<textarea data-max="500" oninput="charCount(this)" placeholder="${f.ph||''}"></textarea>`; }
   else if(f.t==="file"){ body = `<input type="text" placeholder="Click to upload (PDF, PNG, JPG)" readonly style="cursor:pointer;background:#fafbfc">`; }
-  else if(f.t==="upload"){ return `<div class="f full"><label>${f.l} ${reqMark(f.r)} ${T(f.tag)}</label><div class="dropzone"><span class="ic">${UPLOAD_SVG}</span><div class="up"><b>Click to upload</b> or drag and drop</div><div class="sz">${f.note||''}</div></div></div>`; }
+  else if(f.t==="upload"){ return `<div class="f full"><label>${f.l} ${reqMark(f.r)}</label><div class="dropzone"><span class="ic">${UPLOAD_SVG}</span><div class="up"><b>Click to upload</b> or drag and drop</div><div class="sz">${f.note||''}</div></div></div>`; }
   else if(f.t==="checks"){ body = `<div class="checks">${f.o.map(x=>`<label class="chk"><input type="checkbox"> ${x}</label>`).join("")}</div>`; }
   else if(f.t==="radios"){ const nm="r"+Math.random().toString(36).slice(2,7); body = `<div class="checks one">${f.o.map(x=>`<label class="rad"><input type="radio" name="${nm}"> ${x}</label>`).join("")}</div>`; }
-  else if(f.t==="single"){ return `<div class="f full"><label class="chk" style="font-size:16px;font-weight:400"><input type="checkbox"> ${f.l} ${T(f.tag)}</label></div>`; }
+  else if(f.t==="single"){ return `<div class="f full"><label class="chk" style="font-size:16px;font-weight:400"><input type="checkbox"> ${f.l}</label></div>`; }
   else if(f.t==="specify"){ return `<div class="f full other-spec" data-ft="specify" data-fl="${f.l}"${f.specid?` id="spec-${f.specid}"`:''} style="display:none"><label>${f.l}</label><input type="text" data-max="100" oninput="charCount(this)" placeholder="${f.ph||'Please specify'}"></div>`; }
   else if(f.t==="combo"){ body = comboHTML(f); }
   else if(f.t==="cefr"){
@@ -882,7 +871,7 @@ function jmpRenderView(v){
     g.fields.forEach(function(f){
       if(f.t==="specify"){if(!v[f.l])return; h+='<div class="ro" style="grid-column:1/-1"><div class="k">'+f.l+'</div><div class="v">'+v[f.l]+'</div></div>'; return;}
       var full=dl||f.full;
-      h+='<div class="ro"'+(full?' style="grid-column:1/-1"':'')+'><div class="k">'+f.l+" "+T(f.tag)+'</div><div class="v">'+(v[f.l]||"\u2014")+'</div></div>';
+      h+='<div class="ro"'+(full?' style="grid-column:1/-1"':'')+'><div class="k">'+f.l+'</div><div class="v">'+(v[f.l]||"\u2014")+'</div></div>';
     });
     h+='</div></div>';
   });
@@ -915,7 +904,225 @@ function updateOther(c){ const hasOther=[...c.querySelectorAll('.combo-opt.sel .
 function selOther(sel,tid){ const spec=document.getElementById(tid); if(spec) spec.style.display=/^other/i.test(sel.value)?'':'none'; }
 function filterCombo(inp){ const q=inp.value.toLowerCase(); const list=inp.nextElementSibling; list.querySelectorAll('.combo-opt').forEach(o=>{o.style.display=o.dataset.l.includes(q)?'':'none';}); list.querySelectorAll('.cg').forEach(g=>{let n=g.nextElementSibling,vis=false; while(n&&!n.classList.contains('cg')){ if(n.classList.contains('combo-opt')&&n.style.display!=='none'){vis=true;break;} n=n.nextElementSibling; } g.style.display=vis?'':'none';}); }
 document.addEventListener('click',e=>{ if(!e.target.closest('.combo')) document.querySelectorAll('.combo.open').forEach(c=>c.classList.remove('open')); });
-function toggleTags(on){document.body.classList.toggle('tags',on);document.querySelectorAll('.tagchk').forEach(c=>{c.checked=on;});}
 render();
 jmpShowView({});
+</script>
+<style id="pf-sc-css">
+/* 1 Dec 2026 — My profile › Skills › Skills Center (Skills tests | AI interviews), same as skills-center-agent-v2 */
+#pf-sc .sc-tabs{display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin:8px 0 16px}
+#pf-sc .sc-tab{background:none;border:none;font-family:inherit;font-size:14px;font-weight:500;color:#6b7280;padding:10px 14px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+#pf-sc .sc-tab.active{color:#007460;border-bottom-color:#007460}
+#pf-sc .pf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+#pf-sc .pf-search-row{margin:6px 0 12px}
+#pf-sc .sc-filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#pf-sc .sc-chips{display:flex;gap:6px}
+#pf-sc .sc-chip{border:none;background:none;font-family:inherit;font-size:14px;color:#374151;padding:6px 14px;border-radius:8px;cursor:pointer}
+#pf-sc .sc-chip:hover{background:#f9fafb}
+#pf-sc .sc-chip.active{background:#e9fef9;color:#007460;font-weight:500}
+#pf-sc .sc-search{display:flex;align-items:center;gap:8px;width:320px;max-width:100%;height:40px;padding:0 8px 0 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#6b7280;box-sizing:border-box}
+#pf-sc .sc-search:focus-within{border-color:#5fceb1;box-shadow:0 0 0 3px #c5fbed}
+#pf-sc .sc-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111827}
+#pf-sc .sc-search input::placeholder{color:#6b7280}
+#pf-sc .sc-search input:focus{box-shadow:none;border:0;outline:0}
+#pf-sc .sc-q-x{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:auto;border:0;background:none;border-radius:6px;color:#6b7280;cursor:pointer;flex:none;padding:0}
+#pf-sc .sc-q-x:hover{background:#f3f4f6;color:#111827}
+#pf-sc .sc-cat-dd{position:relative}
+#pf-sc .sc-cat-trig{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:218px;max-width:480px;min-height:40px;padding:5px 10px 5px 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;color:#374151;box-sizing:border-box}
+#pf-sc .sc-cat-trig:hover{border-color:#9ca3af}
+#pf-sc .sc-cat-dd.open .sc-cat-trig{border-color:#5fceb1;box-shadow:0 0 0 3px #c5fbed}
+#pf-sc .sc-cat-vals{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden}
+#pf-sc .sc-tag{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;background:#f3f4f6;border-radius:999px;padding:2px 6px 2px 12px;font-size:12px;font-weight:500;color:#374151;white-space:nowrap}
+#pf-sc .sc-tag button{display:inline-flex;border:none;background:none;padding:1px;cursor:pointer;color:#6b7280;border-radius:999px}
+#pf-sc .sc-tag button:hover{background:#e5e7eb;color:#111}
+#pf-sc .sc-tag.more{padding:2px 10px}
+#pf-sc .sc-cat-pan{display:none;position:absolute;right:0;top:calc(100% + 6px);width:300px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 28px rgba(16,24,40,.14);padding:0;z-index:30}
+#pf-sc .sc-cat-dd.open .sc-cat-pan{display:block}
+#pf-sc .sc-lang-s{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#6b7280}
+#pf-sc .sc-lang-s input{border:0;outline:0;flex:1;font:inherit;font-size:14px;color:#111827;background:none}
+#pf-sc .pf-opts{padding:6px;max-height:280px;overflow:auto}
+#pf-sc .sc-cat-opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;font-size:14px;color:#374151;cursor:pointer}
+#pf-sc .sc-cat-opt:hover{background:#f3f4f6}
+#pf-sc .sc-cat-opt .cb{order:2;margin-left:auto;display:inline-flex;color:#007460}
+#pf-sc .sc-cat-foot{border-top:1px solid #f3f4f6;margin:0 6px 6px;padding:6px 4px 2px}
+#pf-sc .sc-cat-foot button{width:100%;border:none;background:none;color:#007460;font-family:inherit;font-size:13px;font-weight:500;padding:8px;border-radius:6px;cursor:pointer;text-align:center}
+#pf-sc .sc-cat-foot button:hover{background:#e9fef9}
+#pf-sc .sc-lang-none{padding:12px 10px;font-size:14px;color:#6b7280}
+#pf-sc .sc-empty{text-align:center;padding:24px 0 20px}
+#pf-sc .sc-empty img{width:150px;height:auto;display:block;margin:0 auto 18px}
+#pf-sc .sc-empty h4{font-size:16px;font-weight:500;color:#111;margin:0 0 4px}
+#pf-sc .sc-empty p{font-size:13px;color:#4b5563;margin:0}
+.sc-empty.is-search img{width:120px;margin-bottom:8px}   /* DS Empty state sm */
+.sc-empty.is-search p{font-size:14px;color:#6b7280}
+#pf-sc .sc-empty .tbtn{margin-top:12px;border:1px solid #d1d5db;background:#fff;border-radius:8px;height:36px;padding:0 14px;font-family:inherit;font-size:14px;font-weight:500;color:#111827;cursor:pointer}
+#pf-sc .pf-tbl tr.pf-row{cursor:pointer}
+#pf-sc .pf-tbl tr.pf-row:hover td{background:#f9fafb}
+#pf-sc .pf-tbl tr.pf-row:focus-visible{outline:2px solid #5fceb1;outline-offset:-2px}
+#pf-sc .pf-score{font-weight:500;color:#111827}
+#pf-sc .pf-st{display:flex;flex-direction:column;gap:2px}#pf-sc .pf-st span{color:#111827;font-weight:500}#pf-sc .pf-st small{font-size:12px;color:#6b7280}
+#pf-sc .pf-sort{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+#pf-sc .pf-sort:hover{color:#111827}
+#pf-sc svg.ic{display:inline-block;vertical-align:middle;flex:none}
+#sk-edit-nav[hidden]{display:none}
+#tp-skills.editing #pf-sc{display:none}   /* Skills Center section hidden in Skills Edit mode */
+#tp-skills.editing .ro-edit{display:none}
+@media(max-width:640px){#pf-sc .sc-search,#pf-sc .sc-cat,#pf-sc .sc-cat-trig{width:100%;min-width:0}#pf-sc .pf-bar>*{flex:1 1 100%}#pf-sc .stbl{display:block;overflow-x:auto}}
+</style>
+<script id="pf-sc-js">
+/* 1 Dec 2026 — My profile › Skills › Skills Center: Skills tests | AI interviews (functional, mirrors skills-center-agent-v2.html).
+   AI interview row → skills-center-agent-v2.html?ivr=<id>&from=home (result page, breadcrumb Home › <assessment>);
+   "Home" there links back to marketplace-home.html#profile-ai → this section, AI interviews tab, filters restored (sessionStorage). */
+(function(){
+  var IMG={ emptysm:'data:image/webp;base64,UklGRiYEAABXRUJQVlA4IBoEAAAwKwCdASrwAPAAPmEwlUgkIqIhIhEpCIAMCWlu4XHg/LdetP7BPxBd+3sMQKFAwUVqudaJT7MN6XjpJLR84FE0Ipf3rVv0UeD73wnypT7Vc6wSm7qcSfc7cZalBfxfxYJxXBt5W2ac03RVZ5jOCb8yjoc/wK/dSjuJVJKbVVmw/RMNwo7KJDaSM1f3NHsNJTgzQBSJbWyXGEOB1EpvRIcP7Kyf+ifyy7FUYVOADo5Pf49Qw4fapCfNTp9AbzJxGLkXjuXsptHHDSlgDYGcAEuiLSCfB8RdhHb1Ss0cekh0f9ZyZd5CXpKnYnxSXlC3D1hhVJ+KrALNfIj+3Cb0yXT5UXnrzJXhf0zcQGUWIIM37J+xLA1cQXUc7Hwwy1j2/hi7V3fOBRPednemzIdDmlnUG3vIYw84Ki3x3yifMLDbN4Fjm3HvMGWYGICpdHzgUT3oYp8o7AUfFNK1olPtVzrRJQAA/v9vAACT3or0CcDWJ+zC5q76doOzHa9i1bZ4JPSHp3TnZvkW4jzVnh7No5bhRwo+JjyjbaMqXRlop7HmfvtNkUTzzOzAlee4P1SssaZtJTGZTrBARH93Jt6FGaGy8hAsleDSBFc3MQXGQ0pm8jUUH/0uCcJz4czywK2BXNJdA2hs7jT0WUfNU/Yx25ngG5xPnMnMJEsEPezE0Vj/M06LDt4pptESkFSD9tYo4Hx6FXffZPinTH9swzXZhGbqvwf7yKkjfe7xeMLR9KMth9JCgV+5WddpJTXI2YMsvi04tRDBk+XsJpkRG2PlWwIRM78LMZdtesBwUgfYJMTmyZRnhOL4c/Ac8wbzSU+wIAaX/LWoiW73uNWbAl83zDlornTBU1n3WDInDUelrkyEkRiDS91Q0D5l8A3KR7wgCwT/1OAPIz87rw96lqCPZwzU2M7SUuiYxfbTj8E8NHXv5/dm/HILVcOVjaj2KjCT2ptK/hTG3UWejMzTAdCgIUUcFxwE6KROT4tlpYqRebPKnzPKIBW8hAodKjMUlZ77ntFO5Q2zoeV5ZEEd7b299CCAQaIYEMxZWBhwsnJPIOOXXdBx+BNwCLGDqWop1SgsIcoZsS+cr+KRiCkp0lU4HUgiTOfviGt9yQftqBH9v6ojkSnygZrmQbZFrgDMT3kK2hriRqhGvU+Zf7rE86/IIO3lUMt/zwjZhoNp0I3KmHDszd0KHS1z1PB0gjCbvcq281tRFDb2AMmAbCpfDVsjU5OJxQNlinCFNyHRKmhEEqrNxPg55o1NmK7bkktNY5dTlox9S3eCUt4zrAQRhL1Y/Fr8Sh0Vc/XnB7pNBEIZxx3wYq4Y34fLU/O6I0bJr9dULufQB67C/g1a/vpCo9qkB8ZTsR558QHLnXDpxsrE2k+60nEGki9lqExAAAA=', emptybox:'data:image/webp;base64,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' };
+  var P={ chevD:'<path d="m6 9 6 6 6-6"/>', chevU:'<path d="m18 15-6-6-6 6"/>', chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>', search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', check:'<path d="M20 6 9 17l-5-5"/>' };
+  function ic(n,s){ return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>'; }
+  function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function jsq(v){ return esc(String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'")); }
+  function dnum(d){ var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(d||''); return m ? +(m[3]+m[1]+m[2]) : null; }
+  function sc(n){ return (Math.round(n*10)/10).toFixed(1); }
+  var TESTS=[   /* My profile skills tests (same rows as before) */
+    {name:'Content Moderation',cat:'Data Labeling',passed:true,result:80,date:'05/22/2026'},
+    {name:'Image Segmentation',cat:'Data Labeling',passed:false,result:80,date:'05/15/2026'},
+    {name:'Advanced Excel',cat:'Technical support',passed:true,result:80,date:'04/30/2026'},
+    {name:'Customer Onboarding',cat:'Customer Service',passed:true,result:80,date:'04/01/2026'},
+    {name:'Customer Retention',cat:'Customer Service',passed:false,result:80,date:'03/15/2026'},
+    {name:'Network Security',cat:'Technical support',passed:false,result:80,date:'02/28/2026'},
+    {name:'Data Visualization',cat:'Customer Service',passed:false,result:80,date:'01/31/2026'},
+    {name:'Machine Learning',cat:'Data Labeling',passed:true,result:80,date:'12/25/2025'},
+    {name:'Cold Calling',cat:'Customer Service',passed:true,result:80,date:'11/15/2025'},
+    {name:'Email Marketing',cat:'Technical support',passed:true,result:80,date:'10/01/2025'},
+    {name:'Ticket Triage',cat:'Customer Service',passed:true,result:88,date:'09/18/2025'},
+    {name:'Bounding Boxes',cat:'Data Labeling',passed:false,result:62,date:'09/02/2025'},
+    {name:'Router Setup',cat:'Technical support',passed:true,result:84,date:'08/21/2025'},
+    {name:'Live Chat Basics',cat:'Customer Service',passed:true,result:91,date:'08/05/2025'},
+    {name:'Sentiment Tagging',cat:'Data Labeling',passed:true,result:86,date:'07/24/2025'},
+    {name:'Password Reset Calls',cat:'Technical support',passed:false,result:58,date:'07/10/2025'},
+    {name:'Refund Handling',cat:'Customer Service',passed:false,result:64,date:'06/26/2025'},
+    {name:'Audio Transcription',cat:'Data Labeling',passed:true,result:82,date:'06/12/2025'},
+    {name:'Printer Troubleshooting',cat:'Technical support',passed:true,result:79,date:'05/30/2025'},
+    {name:'Upselling Basics',cat:'Customer Service',passed:true,result:85,date:'05/14/2025'},
+    {name:'Text Classification',cat:'Data Labeling',passed:false,result:55,date:'04/29/2025'},
+    {name:'VPN Support',cat:'Technical support',passed:true,result:81,date:'04/11/2025'},
+    {name:'Complaint Escalation',cat:'Customer Service',passed:true,result:87,date:'03/27/2025'},
+    {name:'Product Categorization',cat:'Data Labeling',passed:true,result:83,date:'03/12/2025'}
+  ];
+  var IVS=[   /* = PF0 in skills-center-agent-v2.html (ids must match: ?ivr=<id>) */
+    {id:'pf-sales',name:'Sales Roleplay',state:'progress',started:'12/01/2026',type:'Roleplay'},
+    {id:'pf-tech',name:'Technical Support',state:'video',started:'11/29/2026',type:'Customer Support Specialist'},
+    {id:'pf-en',name:'English Proficiency',state:'done',score:7.4,cefr:'B2',date:'11/26/2026',type:'Speaking, Writing'},
+    {id:'pf-vi',name:'Speaking + Writing (Vietnamese)',state:'done',score:9.6,cefr:'C2',date:'11/14/2026',type:'Speaking, Writing'},
+    {id:'pf-med',name:'Medical Translator',state:'done',score:6.4,cefr:'B1',date:'11/05/2026',type:'Speaking, Writing'},
+    {id:'pf-hco',name:'Health Care Outreach',state:'done',score:7.9,cefr:'B2',date:'10/10/2026',type:'Roleplay'},
+    {id:'pf-css',name:'Customer Support Skills',state:'done',score:7.8,date:'09/10/2026',type:'Customer Support Specialist'},
+    {id:'pf-code',name:'Coding',state:'pending',date:'07/13/2026',type:'Coding'},
+    {id:'pf-dl',name:'Data Labeling',state:'ended',date:'06/02/2026',type:'Moderation'}
+  ];
+  var IMG_NOMATCH='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjM4IiBoZWlnaHQ9IjIzOCIgdmlld0JveD0iMCAwIDIzOCAyMzgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE3LjAwMDIgMTI0LjkwN0MxNy4wMTIzIDE0Ny4zOTEgMjQuNTkgMTY5LjIyIDM4LjUxNzcgMTg2Ljg5MkM1Mi40NDUzIDIwNC41NjQgNzEuOTE1OCAyMTcuMDU0IDkzLjgwNTkgMjIyLjM2QzExNS42OTYgMjI3LjY2NSAxMzguNzM3IDIyNS40NzkgMTU5LjIzMyAyMTYuMTVDMTc5LjcyOSAyMDYuODIyIDE5Ni40OTIgMTkwLjg5MyAyMDYuODM0IDE3MC45MTdDMjE3LjE3NSAxNTAuOTQyIDIyMC40OTYgMTI4LjA3OSAyMTYuMjYyIDEwNS45OTVDMjEyLjAyOSA4My45MTEyIDIwMC40ODcgNjMuODg2NCAxODMuNDg4IDQ5LjEzMjlDMTY2LjQ5IDM0LjM3OTQgMTQ1LjAxOSAyNS43NTIyIDEyMi41MjEgMjQuNjM1MkMxMDAuMDIyIDIzLjUxODIgNzcuODAwMiAyOS45NzYxIDU5LjQxODYgNDIuOTczMUM1MS42NjQ2IDQ4LjQ4MjkgNDQuNzI0MyA1NS4wNTI1IDM4LjgwMSA2Mi40ODkyQzI0LjY0NjkgODAuMjIxOSAxNi45NTg3IDEwMi4yMzQgMTcuMDAwMiAxMjQuOTA3VjEyNC45MDdaIiBmaWxsPSIjRjlGQUZCIi8+PHBhdGggZD0iTTExNC44NjEgMTU4LjcyN1YyMDcuMTQ0TDE3MC42MjEgMTkwLjQ3OEMxNzEuMjI4IDE5MC4yOTcgMTcxLjc1NyAxODkuOTIxIDE3Mi4xMjkgMTg5LjQwOUMxNzIuNSAxODguODk3IDE3Mi42OTIgMTg4LjI3NyAxNzIuNjc1IDE4Ny42NDZMMTcxLjE0MyAxNDAuMzU1TDExNC44NjEgMTU4LjcyN1oiIGZpbGw9IiNEMEQ1REQiLz48cGF0aCBkPSJNMTE0Ljg2MSAxNTguNzI2VjIwNy4xNDRMNTkuMTAxNCAxOTAuNDc4QzU4LjQ5NTQgMTkwLjI5NiA1Ny45NjYyIDE4OS45MiA1Ny41OTUyIDE4OS40MDhDNTcuMjI0MSAxODguODk2IDU3LjAzMTggMTg4LjI3NyA1Ny4wNDc4IDE4Ny42NDZMNTguNTcxIDE0MC4zNDJMMTE0Ljg2MSAxNTguNzI2WiIgZmlsbD0iI0U0RTdFQyIvPjxwYXRoIGQ9Ik01OC42MjExIDE0MC4zMTVMMTE0Ljg3NSAxMjIuOTA3VjE1OC43NjdMNTguNjIxMSAxNDAuMzE1WiIgZmlsbD0iIzk4QTJCMyIvPjxwYXRoIGQ9Ik0xNzEuMTI1IDE0MC4zMTVMMTE0Ljg3NSAxMjIuOTA3VjE1OC43NjdMMTcxLjEyNSAxNDAuMzE1WiIgZmlsbD0iI0QwRDVERCIvPjxwYXRoIGQ9Ik0xMTQuODYxIDEyMi45NTJMMTM0LjM4NiAxMDkuNDlDMTM0LjY1NyAxMDkuMjgyIDEzNC45NzUgMTA5LjE0NSAxMzUuMzEyIDEwOS4wOUMxMzUuNjUgMTA5LjAzNiAxMzUuOTk1IDEwOS4wNjYgMTM2LjMxOCAxMDkuMTc4TDE4OC4wNzkgMTI3LjA3OUMxODguNDM1IDEyNy4yMDYgMTg4Ljc0OSAxMjcuNDI4IDE4OC45ODcgMTI3LjcyMUMxODkuMjI1IDEyOC4wMTUgMTg5LjM3NyAxMjguMzY4IDE4OS40MjcgMTI4Ljc0MUMxODkuNDc3IDEyOS4xMTUgMTg5LjQyMyAxMjkuNDk2IDE4OS4yNzEgMTI5Ljg0MUMxODkuMTE5IDEzMC4xODYgMTg4Ljg3NCAxMzAuNDgzIDE4OC41NjQgMTMwLjY5OUwxNzEuMTQzIDE0MC4zNTVMMTE0Ljg2MSAxMjIuOTUyWiIgZmlsbD0iI0YyRjRGNyIvPjxwYXRoIGQ9Ik0xMTQuODYxIDEyMi45NTJMOTUuMzMxNyAxMDkuNDlDOTUuMDYyMSAxMDkuMjgyIDk0Ljc0NDYgMTA5LjE0NCA5NC40MDgxIDEwOS4wOUM5NC4wNzE2IDEwOS4wMzUgOTMuNzI2OCAxMDkuMDY2IDkzLjQwNTEgMTA5LjE3OEw0MS42NDM1IDEyNy4wNzlDNDEuMjg2MyAxMjcuMjA0IDQwLjk3MDkgMTI3LjQyNiA0MC43MzIxIDEyNy43MTlDNDAuNDkzMyAxMjguMDEyIDQwLjM0MDMgMTI4LjM2NiA0MC4yOTAxIDEyOC43NEM0MC4yMzk5IDEyOS4xMTUgNDAuMjk0NCAxMjkuNDk2IDQwLjQ0NzcgMTI5Ljg0MkM0MC42MDA5IDEzMC4xODcgNDAuODQ2OSAxMzAuNDg0IDQxLjE1ODQgMTMwLjY5OUw1OC41OCAxNDAuMzQxTDExNC44NjEgMTIyLjk1MloiIGZpbGw9IiNGMkY0RjciLz48cGF0aCBkPSJNMTE0Ljg2MSAxNTguNzI3TDEzNC42NzcgMTY5LjY2OEMxMzQuOTM3IDE2OS44NDIgMTM1LjIzNCAxNjkuOTUzIDEzNS41NDQgMTY5Ljk5NUMxMzUuODU0IDE3MC4wMzcgMTM2LjE3IDE3MC4wMDcgMTM2LjQ2NyAxNjkuOTA4TDE4OC44MzIgMTUyLjUyN0MxODkuMjAzIDE1Mi40MDUgMTg5LjUzMiAxNTIuMTc5IDE4OS43NzkgMTUxLjg3NkMxOTAuMDI2IDE1MS41NzMgMTkwLjE4MSAxNTEuMjA2IDE5MC4yMjcgMTUwLjgxOEMxOTAuMjcyIDE1MC40MyAxOTAuMjA1IDE1MC4wMzggMTkwLjAzNCAxNDkuNjg2QzE4OS44NjQgMTQ5LjMzNSAxODkuNTk2IDE0OS4wNCAxODkuMjYyIDE0OC44MzVMMTcxLjEyOSAxNDAuMzU1TDExNC44NjEgMTU4LjcyN1oiIGZpbGw9IiNGMkY0RjciLz48cGF0aCBkPSJNMTE0Ljg2MSAxNTguNzI3TDk1LjA0NjIgMTY5LjY2OEM5NC43ODI3IDE2OS44NDQgOTQuNDgyIDE2OS45NTcgOTQuMTY3NiAxNjkuOTk5QzkzLjg1MzEgMTcwLjA0MSA5My41MzMzIDE3MC4wMDkgOTMuMjMyOSAxNjkuOTA4TDQwLjg4NjUgMTUyLjUyN0M0MC41MTM2IDE1Mi40MDcgNDAuMTgyOCAxNTIuMTgzIDM5LjkzMzMgMTUxLjg4MkMzOS42ODM3IDE1MS41OCAzOS41MjU4IDE1MS4yMTQgMzkuNDc4MSAxNTAuODI2QzM5LjQzMDUgMTUwLjQzOCAzOS40OTUxIDE1MC4wNDQgMzkuNjY0MyAxNDkuNjkxQzM5LjgzMzUgMTQ5LjMzOCA0MC4xMDAzIDE0OS4wNDEgNDAuNDMzMiAxNDguODM1TDU4LjU2NjUgMTQwLjM1NUwxMTQuODYxIDE1OC43MjdaIiBmaWxsPSIjRjJGNEY3Ii8+PHBhdGggZD0iTTExOS44MTcgNjkuODUyMkMxMjAuMTU4IDY5LjI3MjEgMTIwLjQzNiA2OC42NTU2IDEyMC42NDcgNjhMMTIxLjU5OSA2OC4zMDU1QzEyMS4zNjYgNjkuMDMyNSAxMjEuMDU3IDY5LjcxNjEgMTIwLjY4IDcwLjM1ODNDMTIwLjU0IDcwLjU5NjUgMTIwLjIzNCA3MC42NzYzIDExOS45OTYgNzAuNTM2NUMxMTkuNzU3IDcwLjM5NjcgMTE5LjY3OCA3MC4wOTA0IDExOS44MTcgNjkuODUyMlpNMTE2LjA4NSA3NC4yMzcyQzExNi4yMjYgNzQuNDc0NCAxMTYuMTQ5IDc0Ljc4MTMgMTE1LjkxMiA3NC45MjI4QzExNC43MTQgNzUuNjM3NSAxMTMuMzgyIDc2LjI1MjggMTExLjk1MyA3Ni43ODI5QzExMS42OTQgNzYuODc5IDExMS40MDcgNzYuNzQ2OSAxMTEuMzExIDc2LjQ4OEMxMTEuMjE1IDc2LjIyOTEgMTExLjM0NyA3NS45NDE0IDExMS42MDYgNzUuODQ1NEMxMTIuOTg5IDc1LjMzMjEgMTE0LjI2MyA3NC43NDE3IDExNS4zOTkgNzQuMDY0QzExNS42MzYgNzMuOTIyNiAxMTUuOTQzIDc0LjAwMDEgMTE2LjA4NSA3NC4yMzcyWk0xMDYuMDgzIDc3LjkxNjFDMTA2LjEzNyA3OC4xODY5IDEwNS45NjEgNzguNDUwMyAxMDUuNjkgNzguNTA0M0MxMDQuMzA0IDc4Ljc4MDcgMTAyLjg3NyA3OS4wMTAxIDEwMS40MjkgNzkuMkMxMDEuMTU1IDc5LjIzNiAxMDAuOTA0IDc5LjA0MzEgMTAwLjg2OCA3OC43NjkzQzEwMC44MzIgNzguNDk1NSAxMDEuMDI1IDc4LjI0NDUgMTAxLjI5OSA3OC4yMDg1QzEwMi43MjggNzguMDIxIDEwNC4xMzMgNzcuNzk1IDEwNS40OTUgNzcuNTIzNkMxMDUuNzY2IDc3LjQ2OTYgMTA2LjAyOSA3Ny42NDUzIDEwNi4wODMgNzcuOTE2MVpNOTUuNDYzNiA3OS4yNzQ0Qzk1LjQ4MDYgNzkuNTUwMSA5NS4yNzEgNzkuNzg3MyA5NC45OTU0IDc5LjgwNDNDOTMuNTUwNCA3OS44OTM1IDkyLjExMTcgNzkuOTU1MiA5MC42OTgxIDc5Ljk5NjVDOTAuNDIyMSA4MC4wMDQ1IDkwLjE5MTggNzkuNzg3MyA5MC4xODM4IDc5LjUxMTNDOTAuMTc1NyA3OS4yMzUyIDkwLjM5MjkgNzkuMDA1IDkwLjY2OSA3OC45OTY5QzkyLjA3MzMgNzguOTU1OSA5My41MDExIDc4Ljg5NDcgOTQuOTMzNyA3OC44MDYyQzk1LjIwOTQgNzguNzg5MiA5NS40NDY2IDc4Ljk5ODggOTUuNDYzNiA3OS4yNzQ0Wk03NC4wNDgzIDc5LjQ0MTZDNzQuMDUzMiA3OS43MTc3IDczLjgzMzQgNzkuOTQ1NSA3My41NTczIDc5Ljk1MDRDNzIuNTk2MyA3OS45Njc2IDcxLjkxNiA4MC4wMTM4IDcxLjUyNzcgODAuMDk2NEM3MS4wMTQ0IDgwLjIwNTUgNzAuMzk4NCA4MC4zMDY3IDY5LjcyMjMgODAuNDE3OEM2OS42NDU2IDgwLjQzMDQgNjkuNTY4MSA4MC40NDMyIDY5LjQ4OTkgODAuNDU2MUM2OS4yMTc0IDgwLjUwMSA2OC45NjAxIDgwLjMxNjUgNjguOTE1MiA4MC4wNDQxQzY4Ljg3MDMgNzkuNzcxNiA2OS4wNTQ4IDc5LjUxNDMgNjkuMzI3MiA3OS40Njk0QzY5LjQwNDkgNzkuNDU2NiA2OS40ODE0IDc5LjQ0NCA2OS41NTY5IDc5LjQzMTZDNzAuMjM5NCA3OS4zMTk0IDcwLjgzMDggNzkuMjIyMSA3MS4zMTk4IDc5LjExODJDNzEuODE0MSA3OS4wMTMyIDcyLjU4NDMgNzguOTY3NiA3My41Mzk0IDc4Ljk1MDZDNzMuODE1NSA3OC45NDU3IDc0LjA0MzQgNzkuMTY1NSA3NC4wNDgzIDc5LjQ0MTZaTTc5LjQ2ODYgNzkuNTA4Qzc5LjQ3MzIgNzkuMjMxOSA3OS43MDA3IDc5LjAxMTggNzkuOTc2OCA3OS4wMTYzQzgxLjMxMiA3OS4wMzg1IDgyLjc1MDggNzkuMDU4OCA4NC4yNjM2IDc5LjA2NkM4NC41Mzk4IDc5LjA2NzMgODQuNzYyNiA3OS4yOTIyIDg0Ljc2MTIgNzkuNTY4M0M4NC43NTk5IDc5Ljg0NDUgODQuNTM1IDgwLjA2NzMgODQuMjU4OSA4MC4wNjZDODIuNzQwNCA4MC4wNTg4IDgxLjI5NyA4MC4wMzg0IDc5Ljk2MDIgODAuMDE2MkM3OS42ODQxIDgwLjAxMTYgNzkuNDY0IDc5Ljc4NDEgNzkuNDY4NiA3OS41MDhaTTYzLjg5MDQgODEuMTg2M0M2My45Nzk0IDgxLjQ0NzcgNjMuODM5NyA4MS43MzE3IDYzLjU3ODMgODEuODIwOEM2Mi4zNTI0IDgyLjIzODUgNjEuMTIwNyA4Mi43NzUzIDU5Ljk1MzggODMuNDgzQzU5LjcxNzcgODMuNjI2MSA1OS40MTAyIDgzLjU1MDggNTkuMjY3IDgzLjMxNDdDNTkuMTIzOCA4My4wNzg2IDU5LjE5OTIgODIuNzcxMSA1OS40MzUzIDgyLjYyNzlDNjAuNjc2NiA4MS44NzUyIDYxLjk3NjkgODEuMzEgNjMuMjU1OCA4MC44NzQzQzYzLjUxNzIgODAuNzg1MiA2My44MDEzIDgwLjkyNDkgNjMuODkwNCA4MS4xODYzWk01NS41MzgyIDg2LjgzMjJDNTUuNzY3NyA4Ni45ODU4IDU1LjgyOTMgODcuMjk2MyA1NS42NzU3IDg3LjUyNThDNTQuOTk0IDg4LjU0NDUgNTQuNDEwOCA4OS43MjIxIDUzLjk2NDQgOTEuMDg4M0M1My44Nzg3IDkxLjM1MDcgNTMuNTk2NCA5MS40OTQgNTMuMzMzOSA5MS40MDgzQzUzLjA3MTQgOTEuMzIyNSA1Mi45MjgxIDkxLjA0MDIgNTMuMDEzOSA5MC43Nzc3QzUzLjQ4NzggODkuMzI3MiA1NC4xMTA1IDg4LjA2NjUgNTQuODQ0NiA4Ni45Njk2QzU0Ljk5ODIgODYuNzQwMSA1NS4zMDg4IDg2LjY3ODYgNTUuNTM4MiA4Ni44MzIyWk01Mi41MjYyIDk2LjQ4NTFDNTIuODAyMiA5Ni40OTMgNTMuMDE5NiA5Ni43MjMyIDUzLjAxMTYgOTYuOTk5MkM1Mi45OTMgOTcuNjQ3MyA1Mi45OTY1IDk4LjMyMjUgNTMuMDIzOCA5OS4wMjU5QzUzLjA1MDEgOTkuNzAzMiA1My4xMjg1IDEwMC4zNTMgNTMuMjU1OSAxMDAuOTc2QzUzLjMxMTMgMTAxLjI0NiA1My4xMzY4IDEwMS41MTEgNTIuODY2MyAxMDEuNTY2QzUyLjU5NTcgMTAxLjYyMSA1Mi4zMzE1IDEwMS40NDcgNTIuMjc2MiAxMDEuMTc2QzUyLjEzNzUgMTAwLjQ5OCA1Mi4wNTI4IDk5Ljc5NDUgNTIuMDI0NSA5OS4wNjQ3QzUxLjk5NjQgOTguMzM5OCA1MS45OTI4IDk3LjY0MjEgNTIuMDEyIDk2Ljk3MDVDNTIuMDIgOTYuNjk0NSA1Mi4yNTAyIDk2LjQ3NzIgNTIuNTI2MiA5Ni40ODUxWk01NS4xNTA3IDEwNi4xMDdDNTUuMzU4OSAxMDUuOTI1IDU1LjY3NDcgMTA1Ljk0NyA1NS44NTYxIDEwNi4xNTZDNTYuNjgwOSAxMDcuMTAzIDU3LjY3NDEgMTA3Ljk2OCA1OC44MTk2IDEwOC43NTZDNTkuMDQ3MSAxMDguOTEzIDU5LjEwNDYgMTA5LjIyNCA1OC45NDgxIDEwOS40NTFDNTguNzkxNiAxMDkuNjc5IDU4LjQ4MDMgMTA5LjczNiA1OC4yNTI4IDEwOS41OEM1Ny4wNDg1IDEwOC43NTEgNTUuOTg5NyAxMDcuODMyIDU1LjEwMTkgMTA2LjgxMkM1NC45MjA2IDEwNi42MDQgNTQuOTQyNCAxMDYuMjg4IDU1LjE1MDcgMTA2LjEwN1pNNjMuNTA4OCAxMTEuNzg3QzYzLjYwODkgMTExLjUyOSA2My44OTg3IDExMS40MDIgNjQuMTU2MSAxMTEuNTAyQzY1LjM1NzIgMTExLjk3IDY2LjYzNiAxMTIuMzkyIDY3Ljk4MjcgMTEyLjc3MUM2OC4yNDg1IDExMi44NDYgNjguNDAzMiAxMTMuMTIyIDY4LjMyODMgMTEzLjM4OEM2OC4yNTMzIDExMy42NTQgNjcuOTc3MSAxMTMuODA5IDY3LjcxMTMgMTEzLjczNEM2Ni4zMzc5IDExMy4zNDYgNjUuMDI4MiAxMTIuOTE1IDYzLjc5MzQgMTEyLjQzNEM2My41MzYxIDExMi4zMzQgNjMuNDA4NiAxMTIuMDQ0IDYzLjUwODggMTExLjc4N1pNMTM4LjUxNCAxMTUuMDQ5QzEzNy4yMzkgMTE1LjAwOSAxMzUuOTEyIDExNC45OTMgMTM0LjUzMyAxMTQuOTk3QzEzNC4yNTcgMTE0Ljk5OCAxMzQuMDMyIDExNC43NzUgMTM0LjAzMSAxMTQuNDk5QzEzNC4wMyAxMTQuMjIzIDEzNC4yNTQgMTEzLjk5OCAxMzQuNTMgMTEzLjk5N0MxMzUuOTE5IDExMy45OTMgMTM3LjI1NyAxMTQuMDA5IDEzOC41NDUgMTE0LjA1QzEzOC44MjEgMTE0LjA1OSAxMzkuMDM4IDExNC4yODkgMTM5LjAyOSAxMTQuNTY1QzEzOS4wMiAxMTQuODQxIDEzOC43OSAxMTUuMDU4IDEzOC41MTQgMTE1LjA0OVpNNzMuMzIwOCAxMTQuNTExQzczLjM2OTEgMTE0LjIzOSA3My42Mjg3IDExNC4wNTggNzMuOTAwNiAxMTQuMTA2Qzc1LjIwMTkgMTE0LjMzOCA3Ni41NDE5IDExNC41NDEgNzcuOTE0MyAxMTQuNzE4Qzc4LjE4ODEgMTE0Ljc1MyA3OC4zODE1IDExNS4wMDQgNzguMzQ2MiAxMTUuMjc4Qzc4LjMxMDkgMTE1LjU1MiA3OC4wNjAyIDExNS43NDUgNzcuNzg2NCAxMTUuNzFDNzYuMzk5OCAxMTUuNTMxIDc1LjA0MzkgMTE1LjMyNSA3My43MjU2IDExNS4wOTFDNzMuNDUzNyAxMTUuMDQzIDczLjI3MjUgMTE0Ljc4MyA3My4zMjA4IDExNC41MTFaTTEyOS4wNDEgMTE0LjYxMkMxMjkuMDUyIDExNC44ODggMTI4LjgzNyAxMTUuMTIgMTI4LjU2MSAxMTUuMTMxQzEyNy4yNzIgMTE1LjE4MSAxMjUuOTQ2IDExNS4yNDUgMTI0LjU4MiAxMTUuMzIxQzEyNC4zMDYgMTE1LjMzNiAxMjQuMDcgMTE1LjEyNSAxMjQuMDU1IDExNC44NDlDMTI0LjA0IDExNC41NzMgMTI0LjI1MSAxMTQuMzM3IDEyNC41MjcgMTE0LjMyMkMxMjUuODk1IDExNC4yNDYgMTI3LjIyNyAxMTQuMTgyIDEyOC41MjIgMTE0LjEzMkMxMjguNzk4IDExNC4xMjEgMTI5LjAzIDExNC4zMzYgMTI5LjA0MSAxMTQuNjEyWk0xNDQuMDE2IDExNC45MDFDMTQ0LjA0NyAxMTQuNjI2IDE0NC4yOTQgMTE0LjQyOSAxNDQuNTY5IDExNC40NkMxNDUuOTc3IDExNC42MTcgMTQ3LjMwNyAxMTQuODE4IDE0OC41NTggMTE1LjA2NkMxNDguODI5IDExNS4xMiAxNDkuMDA1IDExNS4zODMgMTQ4Ljk1MSAxMTUuNjU0QzE0OC44OTggMTE1LjkyNSAxNDguNjM0IDExNi4xMDEgMTQ4LjM2NCAxMTYuMDQ3QzE0Ny4xNDMgMTE1LjgwNSAxNDUuODQyIDExNS42MDggMTQ0LjQ1OCAxMTUuNDUzQzE0NC4xODMgMTE1LjQyMyAxNDMuOTg2IDExNS4xNzUgMTQ0LjAxNiAxMTQuOTAxWk0xMTkuMDcgMTE1LjE3M0MxMTkuMDkgMTE1LjQ0OCAxMTguODgzIDExNS42ODggMTE4LjYwNyAxMTUuNzA4QzExNy45NDkgMTE1Ljc1NiAxMTcuMjg0IDExNS44MDYgMTE2LjYxMSAxMTUuODU4QzExNS45MzkgMTE1LjkxIDExNS4yNiAxMTUuOTYgMTE0LjU3NyAxMTYuMDA5QzExNC4zMDEgMTE2LjAyOSAxMTQuMDYyIDExNS44MjEgMTE0LjA0MyAxMTUuNTQ2QzExNC4wMjMgMTE1LjI3IDExNC4yMyAxMTUuMDMxIDExNC41MDYgMTE1LjAxMkMxMTUuMTg3IDExNC45NjMgMTE1Ljg2NCAxMTQuOTEzIDExNi41MzQgMTE0Ljg2MUMxMTcuMjA4IDExNC44MDkgMTE3Ljg3NSAxMTQuNzU5IDExOC41MzUgMTE0LjcxMUMxMTguODEgMTE0LjY5IDExOS4wNDkgMTE0Ljg5NyAxMTkuMDcgMTE1LjE3M1pNODMuNDQ1NyAxMTUuNzg1QzgzLjQ2NiAxMTUuNTEgODMuNzA1NyAxMTUuMzAzIDgzLjk4MTEgMTE1LjMyM0M4NS4zMTc3IDExNS40MjIgODYuNjczNCAxMTUuNSA4OC4wNDI5IDExNS41NjFDODguMzE4NyAxMTUuNTc0IDg4LjUzMjQgMTE1LjgwNyA4OC41MjAxIDExNi4wODNDODguNTA3OCAxMTYuMzU5IDg4LjI3NDIgMTE2LjU3MyA4Ny45OTg0IDExNi41NkM4Ni42MiAxMTYuNDk5IDg1LjI1NDcgMTE2LjQyIDgzLjkwNzcgMTE2LjMyMUM4My42MzIzIDExNi4zIDgzLjQyNTUgMTE2LjA2MSA4My40NDU3IDExNS43ODVaTTEwOC45MjcgMTE1Ljg2MUMxMDguOTQxIDExNi4xMzcgMTA4LjcyOSAxMTYuMzcyIDEwOC40NTMgMTE2LjM4NkMxMDcuMTAxIDExNi40NTYgMTA1LjczOCAxMTYuNTE3IDEwNC4zNjggMTE2LjU2N0MxMDQuMDkyIDExNi41NzcgMTAzLjg2IDExNi4zNjEgMTAzLjg1IDExNi4wODVDMTAzLjg0IDExNS44MDkgMTA0LjA1NSAxMTUuNTc3IDEwNC4zMzEgMTE1LjU2N0MxMDUuNjk2IDExNS41MTcgMTA3LjA1NCAxMTUuNDU3IDEwOC40MDIgMTE1LjM4OEMxMDguNjc3IDExNS4zNzMgMTA4LjkxMiAxMTUuNTg1IDEwOC45MjcgMTE1Ljg2MVpNOTguNzI2NSAxMTYuMjFDOTguNzI5NiAxMTYuNDg2IDk4LjUwODIgMTE2LjcxMiA5OC4yMzIgMTE2LjcxNUM5Ni44NjU0IDExNi43MyA5NS40OTkyIDExNi43MzIgOTQuMTM4MyAxMTYuNzJDOTMuODYyMiAxMTYuNzE4IDkzLjY0MDMgMTE2LjQ5MiA5My42NDI4IDExNi4yMTZDOTMuNjQ1MiAxMTUuOTQgOTMuODcxMSAxMTUuNzE4IDk0LjE0NzIgMTE1LjcyQzk1LjUwMTEgMTE1LjczMiA5Ni44NjA2IDExNS43MyA5OC4yMjEgMTE1LjcxNUM5OC40OTcyIDExNS43MTIgOTguNzIzNSAxMTUuOTMzIDk4LjcyNjUgMTE2LjIxWk0xNTMuNzI5IDExNy4wODFDMTUzLjg0IDExNi44MjggMTU0LjEzNSAxMTYuNzEzIDE1NC4zODggMTE2LjgyM0MxNTUuNzE0IDExNy40MDQgMTU2Ljg5OCAxMTguMDg5IDE1Ny45MzggMTE4Ljg5MUMxNTguMTU3IDExOS4wNTkgMTU4LjE5OCAxMTkuMzczIDE1OC4wMjkgMTE5LjU5MkMxNTcuODYxIDExOS44MSAxNTcuNTQ3IDExOS44NTEgMTU3LjMyOCAxMTkuNjgzQzE1Ni4zNjEgMTE4LjkzOCAxNTUuMjQ4IDExOC4yOTIgMTUzLjk4NyAxMTcuNzM5QzE1My43MzQgMTE3LjYyOSAxNTMuNjE4IDExNy4zMzQgMTUzLjcyOSAxMTcuMDgxWk0xNjEuMTQ1IDEyMy40NTNDMTYxLjM5NSAxMjMuMzM2IDE2MS42OTIgMTIzLjQ0NCAxNjEuODEgMTIzLjY5NEMxNjIuMDk2IDEyNC4zMDUgMTYyLjM0MyAxMjQuOTQ5IDE2Mi41NSAxMjUuNjI2QzE2Mi43NjEgMTI2LjMxNiAxNjIuOTIgMTI3LjE1NSAxNjIuOTc3IDEyOC4wNzZDMTYyLjk5NCAxMjguMzUyIDE2Mi43ODUgMTI4LjU4OSAxNjIuNTA5IDEyOC42MDZDMTYyLjIzNCAxMjguNjIzIDE2MS45OTYgMTI4LjQxNCAxNjEuOTc5IDEyOC4xMzhDMTYxLjkyNyAxMjcuMjkxIDE2MS43ODEgMTI2LjUzMSAxNjEuNTk0IDEyNS45MTlDMTYxLjQgMTI1LjI4NCAxNjEuMTcgMTI0LjY4NSAxNjAuOTA0IDEyNC4xMThDMTYwLjc4NyAxMjMuODY4IDE2MC44OTUgMTIzLjU3MSAxNjEuMTQ1IDEyMy40NTNaTTE2MC44OTUgMTM0LjQzMUMxNjEuMTE3IDEzNC41OTYgMTYxLjE2MyAxMzQuOTA5IDE2MC45OTggMTM1LjEzQzE2MC4xMDYgMTM2LjMzMSAxNTguODY3IDEzNy40MTkgMTU3LjE5MyAxMzguMjcyQzE1Ni45NDcgMTM4LjM5NyAxNTYuNjQ2IDEzOC4yOTkgMTU2LjUyMSAxMzguMDUzQzE1Ni4zOTUgMTM3LjgwNyAxNTYuNDkzIDEzNy41MDYgMTU2LjczOSAxMzcuMzgxQzE1OC4yODEgMTM2LjU5NSAxNTkuMzk4IDEzNS42MDcgMTYwLjE5NiAxMzQuNTM0QzE2MC4zNiAxMzQuMzEyIDE2MC42NzQgMTM0LjI2NiAxNjAuODk1IDEzNC40MzFaTTE1MC42MDEgMTM5LjUzQzE1MC42MjIgMTM5LjgwNSAxNTAuNDE2IDE0MC4wNDUgMTUwLjE0MSAxNDAuMDY3QzE0OS4zNzggMTQwLjEyNiAxNDguNTcyIDE0MC4xNTcgMTQ3LjcyMiAxNDAuMTU3QzE0Ni45NzIgMTQwLjE1NyAxNDYuMjYgMTQwLjE5IDE0NS41ODMgMTQwLjI1MkMxNDUuMzA4IDE0MC4yNzggMTQ1LjA2NCAxNDAuMDc1IDE0NS4wMzkgMTM5LjhDMTQ1LjAxNCAxMzkuNTI1IDE0NS4yMTYgMTM5LjI4MiAxNDUuNDkxIDEzOS4yNTdDMTQ2LjIgMTM5LjE5MSAxNDYuOTQzIDEzOS4xNTcgMTQ3LjcyMiAxMzkuMTU3QzE0OC41NDggMTM5LjE1NyAxNDkuMzI3IDEzOS4xMjcgMTUwLjA2NCAxMzkuMDdDMTUwLjMzOSAxMzkuMDQ4IDE1MC41OCAxMzkuMjU0IDE1MC42MDEgMTM5LjUzWk0xMzkuNjk5IDE0MS4yODNDMTM5LjgyOCAxNDEuNTI3IDEzOS43MzUgMTQxLjgzIDEzOS40OTEgMTQxLjk1OUMxMzguMTQgMTQyLjY3NiAxMzcuMDU2IDE0My41NTkgMTM2LjE5MiAxNDQuNTJDMTM2LjAwOCAxNDQuNzI2IDEzNS42OTIgMTQ0Ljc0MyAxMzUuNDg2IDE0NC41NThDMTM1LjI4MSAxNDQuMzc0IDEzNS4yNjQgMTQ0LjA1OCAxMzUuNDQ4IDE0My44NTJDMTM2LjM4OCAxNDIuODA2IDEzNy41NjUgMTQxLjg0OSAxMzkuMDIzIDE0MS4wNzZDMTM5LjI2NyAxNDAuOTQ3IDEzOS41NyAxNDEuMDM5IDEzOS42OTkgMTQxLjI4M1pNMTMzLjAwOSAxNDkuNDkzQzEzMy4yNzkgMTQ5LjU0OSAxMzMuNDUzIDE0OS44MTMgMTMzLjM5NyAxNTAuMDg0QzEzMy4yNCAxNTAuODQ0IDEzMy4xNzIgMTUxLjU0OCAxMzMuMTcyIDE1Mi4xNTNIMTMyLjE3MkMxMzIuMTcyIDE1MS40NzcgMTMyLjI0NyAxNTAuNzA0IDEzMi40MTggMTQ5Ljg4MUMxMzIuNDc0IDE0OS42MSAxMzIuNzM5IDE0OS40MzcgMTMzLjAwOSAxNDkuNDkzWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiM5OEEyQjMiLz48cGF0aCBkPSJNMTY1LjY3OCAzMC4zODU2TDExOS44ODQgNDcuMTQ3OEwxMDguNSA0MC45OTE2QzEwOC4xNDYgNDAuODAxNyAxMDcuODYxIDQwLjUwNDMgMTA3LjY4NyA0MC4xNDI0QzEwNy41MTMgMzkuNzgwNCAxMDcuNDU5IDM5LjM3MjUgMTA3LjUzMiAzOC45Nzc1QzEwNy42MDUgMzguNTgyNSAxMDcuODAyIDM4LjIyMDggMTA4LjA5NCAzNy45NDQ1QzEwOC4zODcgMzcuNjY4MyAxMDguNzU5IDM3LjQ5MTcgMTA5LjE1OCAzNy40NDAzTDE2NC4zNTQgMzAuMDU2NEMxNjQuNTg2IDMwLjAyMSAxNjQuODIyIDMwLjAzMTggMTY1LjA0OSAzMC4wODg0QzE2NS4yNzcgMzAuMTQ0OSAxNjUuNDkgMzAuMjQ1OSAxNjUuNjc4IDMwLjM4NTZWMzAuMzg1NloiIGZpbGw9IiNFNEU3RUMiLz48cGF0aCBkPSJNMTY2LjI1MyAzMi44NjczTDE1MC4yOTMgNjEuNDI4QzE1MC4xNzQgNjEuNjQ1NCAxNTAuMDEzIDYxLjgzNzEgMTQ5LjgxOSA2MS45OTIzQzE0OS42MjYgNjIuMTQ3NiAxNDkuNDA0IDYyLjI2MzIgMTQ5LjE2NiA2Mi4zMzI1QzE0OC45MjcgNjIuNDAxOSAxNDguNjc4IDYyLjQyMzYgMTQ4LjQzMSA2Mi4zOTY2QzE0OC4xODUgNjIuMzY5NSAxNDcuOTQ2IDYyLjI5NDEgMTQ3LjcyOSA2Mi4xNzQ3TDEzMi44NzQgNTQuMTQ5MkwxNjYuMjM2IDMwLjk2NTNDMTY2LjQwNyAzMS4yNTI0IDE2Ni40OTggMzEuNTc5NiAxNjYuNTAxIDMxLjkxMzdDMTY2LjUwNSAzMi4yNDc4IDE2Ni40MTkgMzIuNTc2OCAxNjYuMjUzIDMyLjg2NzNWMzIuODY3M1oiIGZpbGw9IiNFNEU3RUMiLz48cGF0aCBkPSJNMTY2LjIyMiAzMC45NjgzTDEzMi44NiA1NC4xNTIxTDEyMy42MDIgNjUuMTU1NEMxMjMuMzg3IDY1LjQwNzkgMTIzLjEwMiA2NS41OTA0IDEyMi43ODMgNjUuNjc5MkMxMjIuNDYzIDY1Ljc2ODEgMTIyLjEyNSA2NS43NTkyIDEyMS44MTEgNjUuNjUzN0MxMjEuNDk3IDY1LjU0ODMgMTIxLjIyMiA2NS4zNTExIDEyMS4wMjIgNjUuMDg3N0MxMjAuODIxIDY0LjgyNDMgMTIwLjcwNSA2NC41MDY5IDEyMC42ODcgNjQuMTc2NkwxMTkuODY2IDQ3LjEzMjlMMTY1LjY2MSAzMC4zNzA4QzE2NS44ODcgMzAuNTI5IDE2Ni4wNzkgMzAuNzMyNCAxNjYuMjIyIDMwLjk2ODNWMzAuOTY4M1oiIGZpbGw9IiM5OEEyQjMiLz48cGF0aCBkPSJNMTQyLjA1MiA1OS4xMTE5TDEyNS41MzQgNjYuNDc5N0MxMjUuMTQyIDY2LjY0OTEgMTI0LjcxNyA2Ni43MjYzIDEyNC4yOTEgNjYuNzA1M0MxMjMuODY1IDY2LjY4NDIgMTIzLjQ0OSA2Ni41NjU1IDEyMy4wNzcgNjYuMzU4M0wxMjEuNzQ1IDY1LjYxODNDMTIyLjA2NCA2NS43NTMyIDEyMi40MTkgNjUuNzgxNiAxMjIuNzU2IDY1LjY5OTNDMTIzLjA5MyA2NS42MTcgMTIzLjM5NSA2NS40MjgzIDEyMy42MTcgNjUuMTYxM0wxMzIuODc1IDU0LjE1ODFMMTQyLjA1MiA1OS4xMTE5WiIgZmlsbD0iI0QwRDVERCIvPjwvc3ZnPgo=';   /* DS Empty state sm mascot (search no results) */
+  var HALLO_LINK='https://app.hallo.ai/tp-global-agents-only/ai-assessment/taQuestionnaire_speaking-en_writing-en_reading-en_listening-en_typing-en_personality_cognitive-ib_computerLiteracy_codingInterview?assessmentTypeId=eE9YdHA3c0o3VXVxcVUwdk5VemQ=';
+  var KEY='mpPfSc';
+  var ST={ sub:'tests', t:{q:'',f:'all',cats:[],catQ:'',asc:false,page:1,size:10}, i:{q:'',types:[],typeQ:'',asc:false} };
+  try{ var sv=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(sv){ ST.sub=sv.sub==='interviews'?'interviews':'tests'; if(sv.t) ST.t=Object.assign(ST.t,sv.t,{catQ:''}); if(sv.i) ST.i=Object.assign(ST.i,sv.i,{typeQ:''}); } }catch(e){}
+  function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify({sub:ST.sub,t:{q:ST.t.q,f:ST.t.f,cats:ST.t.cats,asc:ST.t.asc},i:{q:ST.i.q,types:ST.i.types,asc:ST.i.asc}})); }catch(e){} }
+  var $=function(id){ return document.getElementById(id); };
+  function isOpen(id){ var d=$(id); return !!d && d.classList.contains('open'); }
+  function refocus(id){ var i=$(id); if(i){ i.focus(); var n=i.value.length; try{ i.setSelectionRange(n,n); }catch(e){} } }
+  function searchBox(id,ph,val,fn){ return '<div class="sc-search'+(val?' filled':'')+'">'+ic('search',16)+'<input id="'+id+'" type="text" autocomplete="off" placeholder="'+ph+'" value="'+esc(val)+'" oninput="'+fn+'(this.value)" aria-label="'+ph+'">'+(val?'<button type="button" class="sc-q-x" aria-label="Clear search" onclick="'+fn+'(\'\')">'+ic('x',16)+'</button>':'')+'</div>'; }
+  function tagVals(sel,allLbl,rm){ if(!sel.length) return '<span>'+allLbl+'</span>'; return sel.slice(0,2).map(function(t){ return '<span class="sc-tag">'+esc(t)+'<button type="button" aria-label="Remove '+esc(t)+'" onclick="'+rm+'(\''+jsq(t)+'\',event)">'+ic('x',12)+'</button></span>'; }).join('')+(sel.length>2?'<span class="sc-tag more">+'+(sel.length-2)+' more</span>':''); }
+  function multiDD(id,listId,sel,allLbl,ph,q,fns,open){
+    return '<div class="sc-cat"><div class="sc-cat-dd'+(open?' open':'')+'" id="'+id+'"><div class="sc-cat-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="'+fns.dd+'(event)" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();'+fns.dd+'(event);}"><span class="sc-cat-vals">'+tagVals(sel,allLbl,fns.tog)+'</span>'+ic('chevD',18)+'</div>'+
+      '<div class="sc-cat-pan" role="listbox" aria-multiselectable="true" onclick="event.stopPropagation()"><div class="sc-lang-s">'+ic('search',16)+'<input type="text" placeholder="'+ph+'" value="'+esc(q)+'" oninput="'+fns.q+'(this.value)" aria-label="'+ph.replace('...','')+'"></div><div class="pf-opts" id="'+listId+'"></div>'+
+      (sel.length?'<div class="sc-cat-foot"><button type="button" onclick="'+fns.clr+'(event)">Clear selection</button></div>':'')+'</div></div></div>';
+  }
+  function drawOpts(listId,opts,sel,q,allLbl,fns,noneLbl){ var box=$(listId); if(!box) return; var qq=(q||'').trim().toLowerCase(); var list=opts.filter(function(o){ return !qq || o.toLowerCase().indexOf(qq)>-1; });
+    var all=qq?'':'<div class="sc-cat-opt'+(sel.length?'':' sel')+'" role="option" aria-selected="'+!sel.length+'" onclick="'+fns.clr+'(event)"><span class="cb">'+(sel.length?'':ic('check',16))+'</span>'+allLbl+'</div>';
+    box.innerHTML = list.length ? all+list.map(function(o){ var on=sel.indexOf(o)>-1; return '<div class="sc-cat-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="'+fns.tog+'(\''+jsq(o)+'\',event)"><span class="cb">'+(on?ic('check',16):'')+'</span>'+esc(o)+'</div>'; }).join('') : '<div class="sc-lang-none">'+noneLbl+'</div>';  fitDD(); }
+  function closeDD(except){ ['pf-cat-dd','pf-type-dd'].forEach(function(id){ if(id!==except){ var d=$(id); if(d) d.classList.remove('open'); } }); fitDD(); }
+  /* the profile card clips overflow: grow the Skills Center section while a filter popover is open */
+  function fitDD(){ var sc=$('pf-sc'); if(!sc) return; sc.style.paddingBottom=''; var d=sc.querySelector('#pf-cat-dd.open,#pf-type-dd.open'); if(!d) return; var card=sc.closest('.profile-card')||sc.parentNode, mb=0; d.querySelectorAll('*').forEach(function(n){ var b=n.getBoundingClientRect().bottom; if(b>mb) mb=b; }); var over=mb-card.getBoundingClientRect().bottom+16; if(over>0) sc.style.paddingBottom=over+'px'; }
+  function toggleDD(id,obj,k,drawFn,e){ if(e) e.stopPropagation(); closeDD(id); var d=$(id); if(!d) return; var open=!d.classList.contains('open'); d.classList.toggle('open',open); if(open){ obj[k]=''; var i=d.querySelector('.sc-lang-s input'); if(i){ i.value=''; i.focus(); } drawFn(); } fitDD(); }
+  var cats=function(){ var c=[]; TESTS.forEach(function(t){ if(c.indexOf(t.cat)<0) c.push(t.cat); }); return c.sort(function(a,b){ return a.localeCompare(b); }); };   /* A–Z */
+  var types=function(){ var t=[]; IVS.forEach(function(r){ String(r.type).split(', ').forEach(function(x){ if(t.indexOf(x)<0) t.push(x); }); }); return t.sort(function(a,b){ return a.localeCompare(b); }); };   /* A–Z */
+  var catFns={dd:'PFSC.catDD',tog:'PFSC.togCat',clr:'PFSC.clrCats',q:'PFSC.catQ'}, typeFns={dd:'PFSC.typeDD',tog:'PFSC.togType',clr:'PFSC.clrTypes',q:'PFSC.typeQ'};
+  function sortHead(lbl,asc,fn){ return '<th aria-sort="'+(asc?'ascending':'descending')+'"><button type="button" class="pf-sort" onclick="'+fn+'()">'+lbl+' '+ic(asc?'chevU':'chevD',14)+'</button></th>'; }
+  function empty(img,h,p,extra){ return '<div class="sc-empty'+(img===IMG_NOMATCH?' is-search':'')+'"><img src="'+img+'" alt=""'+(img===IMG.emptybox?' style="width:170px"':'')+'><h4>'+h+'</h4><p>'+p+'</p>'+(extra||'')+'</div>'; }
+
+  /* Skills tests pager: prev / pages (with … when long) / next + rows per page */
+  function pager(p,n,size,total){
+    var nums=[], i; if(n<=7){ for(i=1;i<=n;i++) nums.push(i); } else { nums=[1]; if(p>3) nums.push('…'); for(i=Math.max(2,p-1);i<=Math.min(n-1,p+1);i++) nums.push(i); if(p<n-2) nums.push('…'); nums.push(n); }
+    var btn=function(k){ return k==='…'?'<span>…</span>':'<button type="button"'+(k===p?' class="active" aria-current="page"':'')+' onclick="PFSC.tPage('+k+')">'+k+'</button>'; };
+    return '<div class="st-page" role="navigation" aria-label="Skills tests pages"><button type="button" aria-label="Previous page"'+(p<=1?' disabled':'')+' onclick="PFSC.tPage('+(p-1)+')">'+ic('chevL',15)+'</button>'+nums.map(btn).join('')+
+      '<button type="button" aria-label="Next page"'+(p>=n?' disabled':'')+' onclick="PFSC.tPage('+(p+1)+')">'+ic('chevR',15)+'</button>'+
+      '<span class="st-page-n">'+((p-1)*size+1)+'–'+Math.min(p*size,total)+' of '+total+'</span>'+
+      '<select aria-label="Rows per page" style="margin-left:auto" onchange="PFSC.tSize(this.value)">'+[10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===size?' selected':'')+'>'+v+'/page</option>'; }).join('')+'</select></div>';
+  }
+  function renderTests(keepOpen){ var box=$('pf-tests'); if(!box) return; var T=ST.t;
+    var cs=cats(); T.cats=T.cats.filter(function(c){ return cs.indexOf(c)>-1; });
+    var chip=function(k,l){ return '<button type="button" class="sc-chip'+(T.f===k?' active':'')+'" aria-pressed="'+(T.f===k)+'" onclick="PFSC.setF(\''+k+'\')">'+l+'</button>'; };
+    /* 2-row header: search, then chips + label-less All categories multi-select */
+    var head='<div class="pf-search-row">'+searchBox('pf-tq','Search by test name',T.q,'PFSC.tSearch')+'</div>'+
+      '<div class="sc-filters"><div class="sc-chips" role="group" aria-label="Status">'+chip('all','All')+chip('passed','Passed')+chip('notpassed','Not passed')+'</div>'+multiDD('pf-cat-dd','pf-cat-list',T.cats,'All categories','Search categories...',T.catQ,catFns,keepOpen)+'</div>';
+    var q=T.q.trim().toLowerCase();
+    var rows=TESTS.filter(function(t){ return (!q || t.name.toLowerCase().indexOf(q)>-1) && (T.f==='all' || (T.f==='passed')===t.passed) && (!T.cats.length || T.cats.indexOf(t.cat)>-1); })
+      .sort(function(a,b){ return T.asc ? dnum(a.date)-dnum(b.date) : dnum(b.date)-dnum(a.date); });
+    var body;
+    if(!rows.length){
+      if(q) body=empty(IMG_NOMATCH,'No tests match “'+esc(T.q.trim())+'”','Check the spelling or try another test name.');
+      else body=empty(IMG.emptysm,'No tests match these filters',T.cats.length?'Try another category, or clear your selection.':'Try another filter.', T.cats.length?'<button type="button" class="tbtn" onclick="PFSC.clrCats()">Clear category selection</button>':'');
+    } else { var pages=Math.max(1,Math.ceil(rows.length/T.size)); if(T.page>pages) T.page=pages; var all=rows.length; rows=rows.slice((T.page-1)*T.size,T.page*T.size); body='<table class="stbl"><thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Result</th>'+sortHead('Date taken',T.asc,'PFSC.tSort')+'</tr></thead><tbody>'+rows.map(function(t){ return '<tr><td>'+esc(t.name)+'</td><td>'+esc(t.cat)+'</td><td><span class="'+(t.passed?'badge-pass':'badge-fail')+'">'+(t.passed?'Passed':'Not passed')+'</span></td><td>'+t.result+'%</td><td>'+t.date+'</td></tr>'; }).join('')+'</tbody></table>'+pager(T.page,pages,T.size,all); }
+    box.innerHTML=head+body; PFSC.drawCats();
+  }
+  function renderIvs(keepOpen){ var box=$('pf-ivs'); if(!box) return; var I=ST.i;
+    if(!IVS.length){ box.innerHTML=empty(IMG.emptybox,'No AI interviews yet','Your AI interview results show here once you complete one in Skills Center.'); return; }
+    var ts=types(); I.types=I.types.filter(function(t){ return ts.indexOf(t)>-1; });
+    var bar='<div class="pf-bar">'+searchBox('pf-iq','Search by assessment name',I.q,'PFSC.iSearch')+multiDD('pf-type-dd','pf-type-list',I.types,'All types','Search types...',I.typeQ,typeFns,keepOpen)+'</div>';   /* one header row: search + All types */
+    var q=I.q.trim().toLowerCase();
+    var rows=IVS.filter(function(r){ return (!q || r.name.toLowerCase().indexOf(q)>-1) && (!I.types.length || I.types.some(function(t){ return String(r.type).split(', ').indexOf(t)>-1; })); });
+    var key=function(r){ return dnum(r.date||r.started)||0; };   /* newest first: completed date, or start date while unfinished */
+    rows=rows.sort(function(a,b){ return I.asc ? key(a)-key(b) : key(b)-key(a); });
+    var st=function(a,b){ return '<div class="pf-st"><span>'+a+'</span><small>'+b+'</small></div>'; };
+    var cell=function(r){ return r.state==='done' ? '<b class="pf-score">'+sc(r.score)+'/10'+(r.cefr?' · '+r.cefr:'')+'</b>' : r.state==='progress' ? st('In progress','Started '+esc(r.started)) : r.state==='video' ? st('Video interview requested','Join it from Skills Center') : r.state==='pending' ? st('Score pending','Hallo is still scoring') : st('Not scored','Ended after proctoring warnings'); };
+    var body;
+    if(!rows.length) body=q ? empty(IMG_NOMATCH,'No AI interviews match “'+esc(I.q.trim())+'”','Check the spelling or try another assessment name.') : empty(IMG.emptysm,'No AI interviews match these filters','Try another type, or clear your selection.','<button type="button" class="tbtn" onclick="PFSC.clrTypes()">Clear type selection</button>');
+    else body='<table class="stbl pf-tbl"><thead><tr><th>Assessment</th><th>Overall score</th>'+sortHead('Date completed',I.asc,'PFSC.iSort')+'</tr></thead><tbody>'+rows.map(function(r){ var go='PFSC.open(\''+r.id+'\')'; return '<tr class="pf-row" tabindex="0" aria-label="View '+esc(r.name)+'" onclick="'+go+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+go+';}"><td>'+esc(r.name)+'</td><td>'+cell(r)+'</td><td>'+(r.date?esc(r.date):'—')+'</td></tr>'; }).join('')+'</tbody></table>';
+    box.innerHTML=bar+body; PFSC.drawTypes();
+  }
+  window.PFSC={
+    sub:function(t){ ST.sub=t==='interviews'?'interviews':'tests'; save(); closeDD();
+      document.querySelectorAll('#pf-sc .sc-tab').forEach(function(b){ var on=b.getAttribute('data-pf')===ST.sub; b.classList.toggle('active',on); b.setAttribute('aria-selected',on); });
+      var a=$('pf-tests'), b=$('pf-ivs'); if(a) a.hidden=ST.sub!=='tests'; if(b) b.hidden=ST.sub!=='interviews'; renderTests(); renderIvs(); },
+    /* skills tests */
+    tSearch:function(v){ ST.t.q=v; ST.t.page=1; save(); renderTests(); refocus('pf-tq'); },
+    tPage:function(p){ ST.t.page=p; renderTests(); var t=$('pf-sc'); if(t) t.scrollIntoView({block:'start'}); },
+    tSize:function(v){ ST.t.size=+v; ST.t.page=1; renderTests(); },
+    setF:function(k){ ST.t.f=k; ST.t.page=1; save(); renderTests(); },
+    tSort:function(){ ST.t.asc=!ST.t.asc; save(); renderTests(); },
+    catDD:function(e){ toggleDD('pf-cat-dd',ST.t,'catQ',PFSC.drawCats,e); },
+    catQ:function(q){ ST.t.catQ=q; PFSC.drawCats(); },
+    togCat:function(c,e){ if(e) e.stopPropagation(); var a=ST.t.cats, i=a.indexOf(c); if(i>-1) a.splice(i,1); else a.push(c); ST.t.page=1; save(); renderTests(isOpen('pf-cat-dd')); },
+    clrCats:function(e){ if(e) e.stopPropagation(); ST.t.cats=[]; ST.t.page=1; save(); renderTests(isOpen('pf-cat-dd')); },
+    drawCats:function(){ drawOpts('pf-cat-list',cats(),ST.t.cats,ST.t.catQ,'All categories',catFns,'No categories found'); },
+    /* AI interviews */
+    iSearch:function(v){ ST.i.q=v; save(); renderIvs(); refocus('pf-iq'); },
+    iSort:function(){ ST.i.asc=!ST.i.asc; save(); renderIvs(); },
+    typeDD:function(e){ toggleDD('pf-type-dd',ST.i,'typeQ',PFSC.drawTypes,e); },
+    typeQ:function(q){ ST.i.typeQ=q; PFSC.drawTypes(); },
+    togType:function(t,e){ if(e) e.stopPropagation(); var a=ST.i.types, i=a.indexOf(t); if(i>-1) a.splice(i,1); else a.push(t); save(); renderIvs(isOpen('pf-type-dd')); },
+    clrTypes:function(e){ if(e) e.stopPropagation(); ST.i.types=[]; save(); renderIvs(isOpen('pf-type-dd')); },
+    drawTypes:function(){ drawOpts('pf-type-list',types(),ST.i.types,ST.i.typeQ,'All types',typeFns,'No types found'); },
+    open:function(id){ save(); var r=IVS.filter(function(x){ return x.id===id; })[0];
+      if(r && r.state==='progress'){ window.open(HALLO_LINK,'_blank','noopener'); return; }   /* In progress row → back to Hallo (new tab), Hallo resumes; no in-progress page */
+      location.href='skills-center-agent-v2.html?ivr='+encodeURIComponent(id)+'&from=home'; }
+  };
+  /* Skills tab Edit mode: Skills Center section hidden while editing */
+  window.skillsEdit=function(on){ var p=$('tp-skills'); if(!p) return; p.classList.toggle('editing',!!on); var n=$('sk-edit-nav'); if(n) n.hidden=!on; var h=p.querySelector('.ro-head h3'); if(h) h.textContent=on?'Edit Skills':'Skills'; };
+  var sw=window.switchTab; if(typeof sw==='function') window.switchTab=function(t){ if(t!=='skills') window.skillsEdit(false); return sw.apply(this,arguments); };
+  document.addEventListener('click',function(e){ if(!e.target.closest('#pf-cat-dd') && !e.target.closest('#pf-type-dd')) closeDD(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDD(); });
+  /* #profile-ai (breadcrumb Home on the result page) → My profile › Skills › Skills Center › AI interviews; #profile-tests → Skills tests */
+  function route(){ var h=(location.hash||'').slice(1); if(h!=='profile-ai' && h!=='profile-tests') return;
+    window.skillsEdit(false); window.switchTab('skills'); PFSC.sub(h==='profile-ai'?'interviews':'tests');
+    var el=$('pf-sc'); if(el) setTimeout(function(){ window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90}); },0); }
+  PFSC.sub(ST.sub); route();
+  addEventListener('hashchange',route);
+  addEventListener('pageshow',function(e){ if(e.persisted) route(); });
+})();
 </script>
