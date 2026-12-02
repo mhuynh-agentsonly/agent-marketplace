@@ -240,6 +240,16 @@
   .scard:hover .sc-link{visibility:visible;opacity:1}
   .sc-art{flex:none}
   .sc-art svg{height:120px;width:auto;display:block}
+.sth{display:inline-flex;align-items:center;gap:6px;text-transform:none}.sth-i{position:relative;display:inline-flex;color:#9CA3AF;cursor:help;outline:none}.sth-i:hover,.sth-i:focus-visible{color:#6B7280}.sth-pop{position:absolute;top:calc(100% + 10px);right:-14px;z-index:60;width:min(560px,80vw);background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 12px 32px -6px rgba(16,24,40,.18),0 4px 8px -4px rgba(16,24,40,.08);font-size:13px;line-height:18px;font-weight:400;color:#374151;text-align:left;white-space:normal;opacity:0;visibility:hidden;transition:opacity .12s;cursor:default;overflow:hidden}.sth-i:hover .sth-pop,.sth-i:focus-visible .sth-pop,.sth-i:focus-within .sth-pop{opacity:1;visibility:visible}.sth-p{display:block;padding:14px 16px;color:#6B7280}.sth-band{display:block;background:#111827;color:#fff;padding:10px 16px;font-size:14px}.sth-pop table{width:calc(100% - 32px);margin:8px 16px 14px;border-collapse:collapse}.sth-pop th{font-weight:500;color:#111827;text-align:left;padding:6px 16px 8px 0;border-bottom:1px solid #E5E7EB;background:none}.sth-pop td{vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid #F3F4F6;color:#374151;white-space:normal;background:none!important}.sth-pop td:first-child{white-space:nowrap;color:#111827}.sth-pop tr:last-child td{border-bottom:none}
+.ivr-rt{max-width:440px;text-align:left}
+.ivr-rt-ic{width:40px;height:40px;border-radius:10px;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;color:#374151;margin-bottom:12px}
+.ivr-rt h3{font-size:16px;font-weight:600;color:#111827;margin:0 0 6px}
+.ivr-rt p{font-size:14px;color:#4B5563;margin:0 0 20px;line-height:20px}
+.ivr-rt-act{display:flex;gap:12px;justify-content:flex-end}
+.ivr-rt-act .btn{flex:1}
+.ivr-rt-c{border:1px solid #D1D5DB;background:#fff;color:#374151;border-radius:8px}
+
+/* 2 Dec: tooltip must not be clipped by cards; fixed type size */ div:has(.sth-i:hover),div:has(.sth-i:focus-within),section:has(.sth-i:hover),section:has(.sth-i:focus-within){overflow:visible!important}.sth-pop th,.sth-pop td,.sth-p{font-size:13px!important;line-height:18px!important}.sth-band{font-size:14px!important}
 </style>
 <style>
   /* ===================== Agent-side app shell (v1) ===================== */
@@ -5237,6 +5247,7 @@ body.iv-on #iv-proto{display:block}
 </div>
 <script id="iv-sc">
 if(typeof LUCIDE!=='undefined' && !LUCIDE['loader']) LUCIDE['loader']='<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>';
+if(typeof LUCIDE!=='undefined' && !LUCIDE['shield-alert']) LUCIDE['shield-alert']='<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>';
 if(typeof LUCIDE!=='undefined' && !LUCIDE['hourglass']) LUCIDE['hourglass']='<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>';
 if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>';
 /* AI interviews in Skills Center (26 Nov 2026).
@@ -5265,6 +5276,8 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     { id:'iv-sales', name:'Sales Roleplay', category:'Customer service', duration:20, kind:'ai', type:'Roleplay', lang:'English (US)',
       desc:'Handle a realistic sales call with an AI customer: discovery, objections and closing.',
       progress:{ started:'12/01/2026', part:'Roleplay', pct:30 } },   /* 1 Dec: Hallo "Test In Progress" (dashboard shows the current part + a progress bar) → In progress tile */
+    { id:'iv-eng', name:'English Proficiency', category:'Language', duration:30, kind:'lang', type:'Speaking, Writing, Reading, Listening, Typing', lang:'English (US)',
+      desc:'Answer spoken and written questions so we can understand your English level for client projects.' },   /* 2 Dec: retake flow (Figma 5Q9Y row H) — Hallo: Don’t hire → one retake */
     { id:'iv-safety', name:'Work Safety Quiz', category:'General', duration:10, kind:'quiz', type:'Personality', lang:'Filipino',
       desc:'Answer short statements about how you work safely, from “Strongly disagree” to “Strongly agree”.' }
   ];
@@ -5278,7 +5291,8 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const SEED={ 'iv-cs':[ {date:'11/20/2026', score:8.0, kind:'ai', time:'41:00'} ],   /* 30 Nov: Pia's 4 result types — Customer Support */
     'iv-en':[ {date:'11/21/2026', score:7.3, kind:'lang', time:'30:50'} ],          /* English Proficiency (language parts + CEFR) */
     'iv-code':[ {date:'11/22/2026', score:0, kind:'ai', time:'—'} ],               /* Coding: status video_interview_requested */
-    'iv-full':[ {date:'11/23/2026', score:7.3, kind:'ai', time:'30:50'} ] };       /* Full example (all data) */
+    'iv-full':[ {date:'11/23/2026', score:7.3, kind:'ai', time:'30:50'} ],
+    'iv-eng':[ {date:'11/20/2026', score:4.2, kind:'lang', time:'28:40', cefr:'A2', rec:'nohire'} ] };   /* Hallo recommendation Don’t hire (agents never see it) → retake available */       /* Full example (all data) */
   const FORMAT='AI voice roleplay';
   const fmtOf=iv=>iv.kind==='quiz'?'Questionnaire':FORMAT;
   const icOf=iv=>iv.kind==='quiz'?'circle-help':'mic';
@@ -5289,7 +5303,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const scoreLine=(iv,b)=>{ const r=HR[iv.id]; if(r&&r.overall!=null) return sc(r.overall)+'/10'+(r.cefr?' · '+r.cefr:''); return scoreLine0(iv,b); };   /* 30 Nov: x.x/10 (+ CEFR), Hallo overall score */
   const tilesOf0=(iv,b)=>[['Completion Time',b.time||(iv.duration-2)+':14'],['Overall Score',iv.kind==='quiz'?sc(b.score)+'/5':sc(b.score)+'/10'],iv.kind==='quiz'?['Points',(b.pts||Math.round(b.score*12))+'/'+(b.max||60)]:iv.kind==='ai'?['Rating',b.rating||rateOf(b.score)]:['CEFR Level',b.cefr||'B2']];
   const tilesOf=(iv,b)=>{ const r=iv.ovr||HR[iv.id]; if(!r||r.overall==null) return tilesOf0(iv,b); return [['Completion Time',b.time||(iv.duration-2)+':14'],['Overall Score',sc(r.overall)+'/10']].concat(r.cefr?[['CEFR Level',r.cefr]]:[]); };
-  const load=function(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v){ if(!v._seed4){ Object.keys(SEED).forEach(function(k){ if(!(v[k]&&v[k].length)) v[k]=JSON.parse(JSON.stringify(SEED[k])); }); v._seed4=1; } return v; } return JSON.parse(JSON.stringify(SEED)); }catch(e){ return JSON.parse(JSON.stringify(SEED)); } };
+  const load=function(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v){ if(!v._seed4){ Object.keys(SEED).forEach(function(k){ if(!(v[k]&&v[k].length)) v[k]=JSON.parse(JSON.stringify(SEED[k])); }); v._seed4=1; } if(!v._seed5){ if(!(v['iv-eng']&&v['iv-eng'].length)) v['iv-eng']=JSON.parse(JSON.stringify(SEED['iv-eng'])); v._seed5=1; try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} } return v; } return JSON.parse(JSON.stringify(SEED)); }catch(e){ return JSON.parse(JSON.stringify(SEED)); } };
   const save=function(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} };
   let D=load();
   const ivById=function(id){ return INTERVIEWS.find(function(x){ return x.id===id; }); };
@@ -5344,6 +5358,19 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     'iv-safety':{overall:8.0,parts:[{n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']}]}
   };
   HR['pf-code']={overall:7.2,parts:HR['iv-full'].parts.filter(function(p){ return p.n==='Coding interview'||p.n==='Cognitive'; })};   /* profile "Coding" row once scored */
+  /* English Proficiency: first attempt (Don’t hire) vs retake result (Figma 5a / 5c) */
+  const HR_ENG1={overall:4.2,cefr:'A2',parts:[
+      {n:'Speaking',s:4.2,c:'A2',sub:[['Grammar',4.0,'A2'],['Vocabulary',4.3,'A2'],['Coherence',3.9,'A2'],['Fluency',4.6,'A2'],['Pronunciation',4.1,'A2']],tips:['Vary sentence openings to sound more natural.']},
+      {n:'Writing',s:3.8,c:'A2',sub:[['Vocabulary',3.9,'A2'],['Grammar',3.6,'A2'],['Coherence',3.8,'A2'],['Organization',4.0,'A2'],['Typing speed',5.2,'B1']]},
+      {n:'Reading',s:4.9,c:'A2'},{n:'Listening',s:4.6,c:'A2'},{n:'English typing',wpm:58}],
+    tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.']};
+  const HR_ENG2={overall:7.4,cefr:'B2',parts:[
+      {n:'Speaking',s:7.6,c:'B2',sub:[['Grammar',7.4,'B2'],['Vocabulary',7.7,'B2'],['Coherence',7.2,'B2'],['Fluency',7.9,'B2'],['Pronunciation',7.5,'B2']],tips:['Vary sentence openings to sound more natural.']},
+      {n:'Writing',s:7.1,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',7.0,'B2'],['Organization',7.1,'B2'],['Typing speed',8.6,'C1']]},
+      {n:'Reading',s:7.8,c:'B2'},{n:'Listening',s:7.5,c:'B2'},{n:'English typing',wpm:62}],
+    tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.']};
+  Object.defineProperty(HR,'iv-eng',{get:function(){ const a=att('iv-eng'); return a[0]&&a[0].retake ? HR_ENG2 : HR_ENG1; }, enumerable:true});
+  const canRetake=function(id,b){ const a=att(id); return !!(b && a.length===1 && b.rec==='nohire' && !b.ended && !b.pending && !b.video); };   /* 2 Dec (assumption, confirm with Pia): only after Don’t hire, one retake, never after a cheating case */
   const hrOf=id=>HR[id]||null;
   const isVideo=(iv,b)=>!!(b && !b.ended && (b.video || (!b.noVid && hrOf(iv.id) && hrOf(iv.id).video)));
   const pct=v=>Math.max(0,Math.min(100,Math.round(v*10)));
@@ -5380,7 +5407,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       desc:'Handle a realistic sales call with an AI customer: discovery, objections and closing.', part:'Roleplay', pct:30 },
     { id:'pf-tech', name:'Technical Support', ref:'iv-code', state:'video', started:'11/29/2026', type:'Customer Support Specialist', lang:'English (US)', category:'Technical support', duration:25,
       desc:'Troubleshoot common customer tech issues with an AI interviewer and explain each step clearly.' },
-    { id:'pf-en', name:'English Proficiency', ref:'iv-en', state:'done', score:7.4, cefr:'B2', date:'11/26/2026', time:'18:42', type:'Speaking, Writing', lang:'English (US)', category:'Language', duration:20,
+    { id:'pf-en', name:'English Proficiency', ref:'iv-en', state:'done', score:7.4, cefr:'B2', date:'12/02/2026', time:'18:42', type:'Speaking, Writing', lang:'English (US)', category:'Language', duration:20,
       desc:'Answer spoken and written questions so we can understand your English level for client projects.' },
     { id:'pf-vi', name:'Speaking + Writing (Vietnamese)', ref:'iv-en', state:'done', score:9.6, cefr:'C2', date:'11/14/2026', time:'19:05', type:'Speaking, Writing', lang:'Vietnamese', category:'Language', duration:20,
       desc:'Answer spoken and written questions in Vietnamese so we can understand your level for client projects.' },
@@ -5469,7 +5496,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     searchLang:function(q){ IV.langQ=q; IV.drawLang(); },
     drawLang:function(){ const box=document.getElementById('sc-lang-list'); if(!box) return; const q=IV.langQ.trim().toLowerCase(); const avail=LANGS.filter(function(l){ return INTERVIEWS.some(function(iv){ return iv.lang===l[0]; }); });   /* only languages that have AI interviews (Mai 27 Nov) */
       const list=(q?[]:[['','All languages','']]).concat(avail.filter(function(l){ return !q || l[1].toLowerCase().indexOf(q)>-1; }));
-      box.innerHTML = list.length ? list.map(function(l){ const on=IV.lang===l[0]; return '<div class="sc-lang-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="IV.setLang(\''+l[0]+'\',event)"><span class="fl">'+l[2]+'</span>'+esc(l[1])+(on?lc('check',16):'')+'</div>'; }).join('') : '<div class="sc-lang-none">No languages found</div>'; },
+      box.innerHTML = list.length ? list.map(function(l){ const on=IV.lang===l[0]; return '<div class="sc-lang-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="IV.setLang(\''+l[0]+'\',event)">'+esc(l[1])+(on?lc('check',16):'')+'</div>'; }).join('') : '<div class="sc-lang-none">No languages found</div>'; },
     list:INTERVIEWS, best:best,
     setMode:function(m){ IV.mode=m; try{ localStorage.setItem(MODE_KEY,m); }catch(e){} S.filter='all'; S.page=1; IV.tab='tests'; IV.fmt='all'; App.renderSkills(); IV.syncProto(); document.getElementById('iv-proto').classList.remove('open'); },
     setTab:function(t){ IV.tab=t; S.filter='all'; S.page=1; App.renderSkills(); },
@@ -5498,6 +5525,14 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       if (iv.progress && !att(id).length) { IV.cont(id); return; }   /* in progress → back to Hallo (no in-progress page) */
       if (att(id).length) { IV.view(id); return; }   /* already has a result → no retake */
       location.href='ai-interview-hallo.html?iv='+encodeURIComponent(id)+'&ivn='+encodeURIComponent(iv.name)+'&kind='+iv.kind; },
+    /* Retake (Figma 5b): confirm dialog → new Hallo session; the retake result replaces the first one */
+    retake:function(id){ const iv=ivById(id); if(!iv) return; const opener=document.activeElement;
+      const ov=document.createElement('div'); ov.className='ivr-mdl-ov';
+      ov.innerHTML='<div class="ivr-mdl ivr-rt" role="dialog" aria-modal="true" aria-labelledby="ivr-rt-t" aria-describedby="ivr-rt-d"><button type="button" class="x" aria-label="Close">'+lc('x',18)+'</button><div class="ivr-rt-ic">'+lc('rotate-ccw',20)+'</div><h3 id="ivr-rt-t">Retake this interview?</h3><p id="ivr-rt-d">This is your only retake. Your new result will replace this one, and you won’t be able to retake it again.</p><div class="ivr-rt-act"><button type="button" class="btn ivr-rt-c">Cancel</button><button type="button" class="btn next ivr-rt-go">Start retake</button></div></div>';
+      const close=()=>{ ov.remove(); document.removeEventListener('keydown',k); if(opener&&opener.focus) opener.focus(); }; const k=e=>{ if(e.key==='Escape') close(); };
+      ov.addEventListener('click',e=>{ if(e.target===ov) close(); }); ov.querySelector('.x').onclick=close; ov.querySelector('.ivr-rt-c').onclick=close;
+      ov.querySelector('.ivr-rt-go').onclick=function(){ save(D); location.href='ai-interview-hallo.html?iv='+encodeURIComponent(id)+'&ivn='+encodeURIComponent(iv.name)+'&kind='+iv.kind+'&retake=1'; };
+      document.addEventListener('keydown',k); document.body.appendChild(ov); ov.querySelector('.ivr-rt-go').focus(); },
     /* result page = same layout as other skills tests (illustration, Completion Time + Overall Score tiles, meta), no Passed badge, no pass mark (Mai 27 Nov) */
     view:function(id,from){ const iv=ivById(id); if(!iv) return; const b=best(id); if(!b){ IV.start(id); return; }
       IV.cur={k:'iv',id:id,from:from==='profile'?'profile':'skills'}; showResult(iv,b,IV.cur.from); },
@@ -5509,14 +5544,15 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       const crumb=crumbOf(from,iv.name);
       const vid=isVideo(iv,b); const pend=isPend(b)||vid; const tl=vid ? [] : (b.ended||isPend(b)) ? [['Completion Time',b.time||'—']] : tilesOf(iv,b); const R=hrOf(iv.id)||{};
       const tiles='<div class="gl-tiles">'+tl.map(x=>'<div class="gl-tile"><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join('')+(pend?'<div class="gl-tile pend" role="status"><small>Result pending…</small>'+lc('loader',28)+'</div>':'')+'</div>'+(b.ended?'<span class="rd-status term">'+lc('octagon-x',16)+'Not scored</span>':'');
-      const endNote=vid ? '<div class="ivr-alert">'+lc('video',16)+'<div><b>Video interview requested</b><p>Hallo needs a short live video interview to finish your assessment. Join it when you’re ready, and your score will show here afterwards.</p></div></div>' : pend ? '<p class="iv-end-note">Your interview is complete. Our AI is still scoring your answers — your score will appear here once it’s ready, usually within a few minutes.</p>' : b.ended ? '<p class="iv-end-note">This interview couldn’t be scored because of proctoring warnings during the test (for example leaving full screen or switching tabs). Your administrator has been notified, and the interview can’t be retaken.</p>' : '';
+      const endNote=vid ? '<div class="ivr-alert">'+lc('video',16)+'<div><b>Video interview requested</b><p>Hallo needs a short live video interview to finish your assessment. Join it when you’re ready, and your score will show here afterwards.</p></div></div>' : pend ? '<div class="ivr-alert">'+lc('hourglass',16)+'<div><b>Score pending</b><p>Your interview is complete. Our AI is still scoring your answers — your score will appear here once it’s ready, usually within a few minutes.</p></div></div>' : b.ended ? '<div class="ivr-alert is-d">'+lc('shield-alert',16)+'<div><b>Not scored</b><p>This interview couldn’t be scored because of proctoring warnings during the test (for example leaving full screen or switching tabs). Your administrator has been notified, and the interview can’t be retaken.</p></div></div>' : '';
       $('rd-body').innerHTML = crumb+'<div class="wcard rd rd-sim">'+(pend?'<div class="rd-ill iv-pend-ill" id="iv-pend-anim" aria-label="Scoring in progress"></div>':'<div class="rd-ill"><img src="'+IMG.balloon+'" alt=""></div>')+'<div>'+
         '<h2 class="rd-h">'+esc(iv.name)+'</h2><p>'+esc(iv.desc)+'</p>'+
-        '<div class="rd-tiles">'+tiles+'</div>'+endNote+
+        '<div class="rd-tiles">'+tiles+'</div>'+endNote+(IV.cur&&IV.cur.k==='iv'&&canRetake(iv.id,b)?'<div class="ivr-alert">'+lc('rotate-ccw',16)+'<div><b>You can retake this interview once</b><p>Your new result will replace this one. This is your only retake.</p></div></div><div class="ivr-act"><button type="button" class="btn next" onclick="IV.retake(\''+iv.id+'\')">Retake interview</button></div>':'')+
         '<div class="tc-meta">'+
           '<div>'+lc('alarm-clock',16)+' Estimated time: <b>'+iv.duration+' mins</b></div>'+
           metaOf(iv)+
           '<div>'+lc('check',16)+' Taken on: <b>'+esc(b.date)+'</b></div>'+
+          (b.retake?'<div>'+lc('rotate-ccw',16)+' Attempt: <b>2 of 2 (retake)</b></div>':'')+
         '</div>'+(vid?'<div class="ivr-act"><button type="button" class="btn next" onclick="void 0">Join video interview</button></div>':''   /* 30 Nov (Mai): no Hallo report link for agents — may move to admin agent profile */)+'</div></div>'+((b.ended||pend)?'':'<div id="ivr-secs">'+ivrSections(iv,0)+'</div>');
       App.nav('result-detail'); afterNav(from);
       if(pend && window.lottie && window.AO_LOADING_ANIM){ try{ lottie.loadAnimation({container:document.getElementById('iv-pend-anim'), renderer:'svg', loop:true, autoplay:true, animationData:window.AO_LOADING_ANIM, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }catch(e){} }   /* loading mascot (paper plane) while Hallo scores */
@@ -5580,7 +5616,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       let tv; if(!P.types.length) tv='<span>All types</span>'; else { tv=P.types.slice(0,2).map(function(t){ return '<span class="sc-tag">'+esc(t)+'<button type="button" aria-label="Remove '+esc(t)+'" onclick="IV.pfToggleType(\''+t+'\',event)">'+lc('x',12)+'</button></span>'; }).join('')+(P.types.length>2?'<span class="sc-tag more">+'+(P.types.length-2)+' more</span>':''); }
       const dd='<div class="sc-cat"><div class="sc-cat-dd'+(keepOpen?' open':'')+'" id="pf-type-dd"><div class="sc-cat-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.pfTypeDD(event)"><span class="sc-cat-vals">'+tv+'</span>'+lc('chevron-down',18)+'</div><div class="sc-cat-pan sc-type-pan" role="listbox" aria-multiselectable="true" onclick="event.stopPropagation()"><div class="sc-lang-s">'+lc('search',16)+'<input type="text" placeholder="Search types..." value="'+esc(P.typeQ)+'" oninput="IV.pfSearchType(this.value)" aria-label="Search types"></div><div id="pf-type-list"></div>'+(P.types.length?'<div class="sc-cat-foot"><button type="button" onclick="IV.pfClearTypes(event)">Clear selection</button></div>':'')+'</div></div></div>';
       const bar='<div class="pf-bar">'+searchBox('pf-q','Search by assessment name',P.q,'IV.pfSearch')+dd+'</div>';   /* one header row: search + All types (no Integrity) */
-      const head='<thead><tr><th>Assessment</th><th>Overall score</th><th aria-sort="'+(P.asc?'ascending':'descending')+'"><button type="button" class="pf-sort" onclick="IV.pfSort()">Date completed '+lc(P.asc?'chevron-up':'chevron-down',14)+'</button></th></tr></thead>';
+      const head='<thead><tr><th>Assessment</th><th><span class="sth"><span>Overall score</span><span class="sth-i" tabindex="0" role="button" aria-label="Overall score statuses" aria-describedby="sth-pop" onclick="event.stopPropagation()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="sth-pop" role="tooltip" id="sth-pop"><span class="sth-p">What the Overall score column shows for each of your AI interviews.</span><span class="sth-band">Overall score statuses</span><table><thead><tr><th>Shown as</th><th>Meaning</th></tr></thead><tbody><tr><td>B2 (7.9) · 7.8/10</td><td>Your score. Language interviews show your CEFR level + score; other interviews show a score out of 10.</td></tr><tr><td>In progress</td><td>You started this interview but haven’t finished. Open it to continue where you left off.</td></tr><tr><td>Video interview requested</td><td>Hallo needs a short live video interview to finish your assessment. Open the interview to join it.</td></tr><tr><td>Score pending</td><td>Your interview is complete. Our AI is still scoring your answers, usually within a few minutes.</td></tr><tr><td>Not scored</td><td>The interview couldn’t be scored because of proctoring warnings (for example leaving full screen or switching tabs). It can’t be retaken.</td></tr></tbody></table></span></span></span></th><th aria-sort="'+(P.asc?'ascending':'descending')+'"><button type="button" class="pf-sort" onclick="IV.pfSort()">Date completed '+lc(P.asc?'chevron-up':'chevron-down',14)+'</button></th></tr></thead>';
       let body;
       if(IV.load==='loading'){ body='<table class="stbl pf-tbl" role="status" aria-label="Loading AI interviews">'+head+'<tbody>'+[1,2,3,4,5].map(function(){ return '<tr><td><i class="sk-l" style="width:70%"></i></td><td><i class="sk-l" style="width:50%"></i></td><td><i class="sk-l" style="width:60%"></i></td></tr>'; }).join('')+'</tbody></table>'; }
       else {
@@ -5588,8 +5624,8 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
         let rows=all.filter(function(r){ return (!q || r.name.toLowerCase().indexOf(q)>-1) && (!P.types.length || P.types.some(function(t){ return String(r.type).split(', ').indexOf(t)>-1; })); });
         const key=function(r){ return dnum(r.date||r.started)||0; };   /* newest first: completed date, or start date while unfinished */
         rows=rows.sort(function(a,b){ return P.asc ? key(a)-key(b) : key(b)-key(a); });
-        const st=function(a,b){ return '<div class="pf-st"><span>'+a+'</span><small>'+b+'</small></div>'; };
-        const cell=function(r){ return r.state==='done' ? '<b class="pf-score">'+sc(r.score)+'/10'+(r.cefr?' · '+r.cefr:'')+'</b>' : r.state==='progress' ? st('In progress','Started '+esc(r.started)) : r.state==='video' ? st('Video interview requested','Join it from Skills Center') : r.state==='pending' ? st('Score pending','Hallo is still scoring') : st('Not scored','Proctoring warnings'); };
+        const st=function(a,b){ return '<div class="pf-st"><span>'+a+'</span>'+(b?'<small>'+b+'</small>':'')+'</div>'; };
+        const cell=function(r){ return r.state==='done' ? '<b class="pf-score">'+sc(r.score)+'/10'+(r.cefr?' · '+r.cefr:'')+'</b>' : r.state==='progress' ? st('In progress','Started '+esc(r.started)) : r.state==='video' ? st('Video interview requested') : r.state==='pending' ? st('Score pending','Hallo is still scoring') : st('Not scored','Proctoring warnings'); };
         if(!rows.length) body=q?'<div class="sc-empty is-search sm"><img src="'+IMG_NOMATCH+'" alt="">'+'<h4>No AI interviews match “'+esc(P.q.trim())+'”</h4><p>Check the spelling or try another assessment name.</p></div>':'<div class="sc-empty"><img src="'+IMG.emptysm+'" alt="">'+(q?'<h4>No AI interviews match “'+esc(P.q.trim())+'”</h4><p>Check the spelling or try another assessment name.</p>':'<h4>No AI interviews match these filters</h4><p>Try another type, or clear your selection.</p>')+'</div>';
         else body='<table class="stbl pf-tbl">'+head+'<tbody>'+rows.map(function(r){ const go='IV.viewRow(\''+r.id+'\')'; return '<tr class="pf-row" tabindex="0" aria-label="View '+esc(r.name)+'" onclick="'+go+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+go+';}"><td>'+esc(r.name)+'</td><td>'+cell(r)+'</td><td>'+(r.date?esc(r.date):'—')+'</td></tr>'; }).join('')+'</tbody></table>';
       }
@@ -5656,7 +5692,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     let typeVals; if(!IV.types.length) typeVals='<span>All types</span>'; else { const vis=IV.types.slice(0,2); typeVals=vis.map(function(t){ return '<span class="sc-tag">'+esc(t)+'<button type="button" aria-label="Remove '+esc(t)+'" onclick="IV.toggleType(\''+t+'\',event)">'+lc('x',12)+'</button></span>'; }).join('')+(IV.types.length>2?'<span class="sc-tag more">+'+(IV.types.length-2)+' more</span>':''); }
     const typeDD='<div class="sc-cat"><div class="sc-cat-dd'+(keepOpen&&ivOnly?' open':'')+'" id="sc-type-dd"><div class="sc-cat-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.toggleTypeDD(event)"><span class="sc-cat-vals">'+typeVals+'</span>'+lc('chevron-down',18)+'</div><div class="sc-cat-pan sc-type-pan" role="listbox" aria-multiselectable="true" onclick="event.stopPropagation()"><div class="sc-lang-s">'+lc('search',16)+'<input type="text" placeholder="Search types..." value="'+esc(IV.typeQ||'')+'" oninput="IV.searchType(this.value)" aria-label="Search types"></div><div id="sc-type-list"></div>'+(IV.types.length?'<div class="sc-cat-foot"><button type="button" onclick="IV.clearTypes(event)">Clear selection</button></div>':'')+'</div></div></div>';
     const LF=LANGS.find(function(l){ return l[0]===IV.lang; });
-    const langDD = ivOnly ? '<div class="sc-lang"><div class="sc-lang-dd" id="sc-lang-dd"><div class="sc-lang-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.toggleLang(event)"><span>'+(LF?'<span class="fl">'+LF[2]+'</span>'+esc(LF[1]):'All languages')+'</span>'+lc('chevron-down',18)+'</div><div class="sc-lang-pan" onclick="event.stopPropagation()"><div class="sc-lang-s">'+lc('search',16)+'<input type="text" placeholder="Search languages..." oninput="IV.searchLang(this.value)" aria-label="Search languages"></div><div class="sc-lang-list" id="sc-lang-list" role="listbox"></div></div></div></div>' : '';
+    const langDD = ivOnly ? '<div class="sc-lang"><div class="sc-lang-dd" id="sc-lang-dd"><div class="sc-lang-trig" role="button" tabindex="0" aria-haspopup="listbox" onclick="IV.toggleLang(event)"><span>'+(LF?''+esc(LF[1]):'All languages')+'</span>'+lc('chevron-down',18)+'</div><div class="sc-lang-pan" onclick="event.stopPropagation()"><div class="sc-lang-s">'+lc('search',16)+'<input type="text" placeholder="Search languages..." oninput="IV.searchLang(this.value)" aria-label="Search languages"></div><div class="sc-lang-list" id="sc-lang-list" role="listbox"></div></div></div></div>' : '';
     const note = ivOnly ? '<div class="iv-note" role="note">'+lc('info',20)+'<p><b>Important</b>Use your Marketplace account email address when starting an AI interview so your results can be linked to your profile.</p></div>' : '';   /* PO 27 Nov: Hallo asks for name + email every time */
     body.innerHTML = stats+tabs+note+searchRow+'<div class="sc-filters"><div class="sc-chips" role="tablist">'+chips+'</div><div class="sc-right">'+(ivOnly&&IV.none?'':langDD+(ivOnly?typeDD+(IV.showCat?catDD:''):catDD))+'</div></div>'+grid+pager;
   }
@@ -5864,6 +5900,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .ivr-alert{display:flex;gap:12px;align-items:flex-start;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px 16px;margin-top:16px;mix-blend-mode:multiply}
 .ivr-alert b{font-size:14px;font-weight:500;color:#111827}
 .ivr-alert p{margin:2px 0 0;font-size:14px;color:#4B5563}
+.ivr-alert.is-d{background:#FEF2F2;border-color:#FCA5A5;color:#DC2626}.ivr-alert.is-d b{color:#DC2626}.ivr-alert.is-d p{color:#4B5563}
 @media (max-width:900px){.ivr-tiles{grid-template-columns:1fr 1fr}.ivr-two{grid-template-columns:1fr}.ivr-bar{grid-template-columns:120px 1fr 36px 40px}}
 </style>
 
