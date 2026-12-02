@@ -17,5 +17,7 @@ Clickable prototypes for the agent side of Marketplace. Every page runs in the b
 
 ## Files
 
+- `media/` — images, videos and audio used by the pages (kept out of the HTML so each page stays small). Keep it next to the HTML files.
+
 - `speaking-assessment-720p.mp4` — Hallo's instruction video, used by `ai-interview-hallo.html`. Keep it next to the HTML file.
 - `ai-interview/` — earlier interviewer visual explorations (orbs and 2D).
