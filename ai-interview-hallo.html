@@ -437,17 +437,17 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const VIDEO='GitHub upload/speaking-assessment-720p.mp4';
-const HOME='skills-center-agent-v2.html',LOGIN='skills-center-agent-v2.html#skills' /* ai-interview.html removed 27 Nov; no separate login page in the prototypes */;
+const HOME='skills-center-agent-v2.html',LOGIN='skills-center-agent-v2.html#interviews' /* ai-interview.html removed 27 Nov; no separate login page in the prototypes */;
 const AGENT={fn:'Olivia',ln:'Rhye',em:'olivia.rhye@example.com'};
 /* name/email from onboarding when the agent came from there (sessionStorage 'aoOnboarding') */
 try{const o=JSON.parse(sessionStorage.getItem('aoOnboarding')||'{}');const g=k=>Object.keys(o).find(x=>x.toLowerCase()===k);
  const fn=o[g('first name')],ln=o[g('last name')],em=o[g('email')]||o[g('email address')];if(fn&&String(fn).trim())AGENT.fn=String(fn).trim();if(ln&&String(ln).trim())AGENT.ln=String(ln).trim();if(em&&/@/.test(em))AGENT.em=String(em).trim()}catch(e){}
 /* 26 Nov: started from an interview card in Skills Center (skills-center-agent-v2.html › IV.start) → ?iv=ID&ivn=NAME&cefr=1 */
-const IVQ=(()=>{try{const u=new URLSearchParams(location.search);return u.get('iv')?{id:u.get('iv'),name:u.get('ivn')||'',cefr:u.get('cefr')!=='0'}:null}catch(e){return null}})();
+const IVQ=(()=>{try{const u=new URLSearchParams(location.search);return u.get('iv')?{id:u.get('iv'),name:u.get('ivn')||'',cefr:u.get('cefr')!=='0',retake:u.get('retake')==='1'}:null}catch(e){return null}})();
 function recordIv(o){if(!IVQ)return;try{const d=JSON.parse(localStorage.getItem('aoIv')||'null')||{'iv-cs':[{date:'11/20/2026',score:8.1,rating:'Good',kind:'ai',time:'13:42'}]};
  const s=Math.round((6+Math.random()*3.2)*10)/10,n=new Date(),dt=String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getDate()).padStart(2,'0')+'/'+n.getFullYear();
- if((d[IVQ.id]||[]).length)return; /* one result per interview, no retake (26 Nov) */
- const tm=Math.max(1,Math.round((Date.now()-(window.IV_T0||Date.now()))/1000));d[IVQ.id]=([{date:dt,time:Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0'),score:s,cefr:(window.HALLO_KIND||'lang')==='lang'?(s>=8.5?'C1':s>=7?'B2':s>=5.5?'B1':'A2'):null,kind:window.HALLO_KIND||'lang',rating:(window.HALLO_KIND==='ai')?(s<=2.9?'Bad':s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent'):null}]);if(window.HALLO_KIND==='quiz'){const a=window.QZ_ANS||[];const pts=a.reduce((x,y)=>x+y,0)||48,mx=(a.length||12)*5;Object.assign(d[IVQ.id][0],{score:Math.round(pts/(mx/5)*10)/10,pts:pts,max:mx})}if(o&&o.ended){const e=d[IVQ.id][0];d[IVQ.id]=[{date:e.date,time:e.time,kind:e.kind,ended:true}]}else{d[IVQ.id][0].pending=true;d[IVQ.id][0].readyAt=Date.now()+45000} /* Pia 27 Nov: Hallo may still be scoring after Congratulations → pending ~45 s in the prototype */ /* ended after repeated violations: terminal, no score (Mai 27 Nov) */localStorage.setItem('aoIv',JSON.stringify(d))}catch(e){}}
+ const prev=d[IVQ.id]||[]; if(prev.length&&!(IVQ.retake&&prev.length===1))return; /* one result per interview; 2 Dec: one retake after Don’t hire (retake=1) */
+ const tm=Math.max(1,Math.round((Date.now()-(window.IV_T0||Date.now()))/1000));d[IVQ.id]=([{date:dt,time:Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0'),score:s,cefr:(window.HALLO_KIND||'lang')==='lang'?(s>=8.5?'C1':s>=7?'B2':s>=5.5?'B1':'A2'):null,kind:window.HALLO_KIND||'lang',rating:(window.HALLO_KIND==='ai')?(s<=2.9?'Bad':s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent'):null}]);if(window.HALLO_KIND==='quiz'){const a=window.QZ_ANS||[];const pts=a.reduce((x,y)=>x+y,0)||48,mx=(a.length||12)*5;Object.assign(d[IVQ.id][0],{score:Math.round(pts/(mx/5)*10)/10,pts:pts,max:mx})}if(o&&o.ended){const e=d[IVQ.id][0];d[IVQ.id]=[{date:e.date,time:e.time,kind:e.kind,ended:true}]}else{d[IVQ.id][0].pending=true;d[IVQ.id][0].readyAt=Date.now()+45000} /* Pia 27 Nov: Hallo may still be scoring after Congratulations → pending ~45 s in the prototype */ /* ended after repeated violations: terminal, no score (Mai 27 Nov) */if(IVQ.retake&&prev.length===1){d[IVQ.id][0].retake=true;d[IVQ.id]=d[IVQ.id].concat(prev)} /* retake result replaces the first one (kept for the attempt count) */localStorage.setItem('aoIv',JSON.stringify(d))}catch(e){}}
 const ST={voice:true,demo:false,out:false,fast:false,paused:false,tok:0,wait:null,strikes:0,live:false,fsWanted:false,stream:null,an:null,words:[]};
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const fmt2=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -632,7 +632,7 @@ async function evaluate(tok,short){if(short){openM('m-short');await new Promise(
  for(let p=0;p<=top;p+=ST.fast?11:1){if(tok!==ST.tok)return;$('ring-c').setAttribute('stroke-dashoffset',C*(1-Math.min(p,top)/100));$('ring-t').textContent=Math.min(p,top)+'%';await sleep(ST.fast?40:60)}
  if(short){await sleep(T(4000));if(tok===ST.tok){TOS=false;syncTos();show('welcome')}return} /* Hallo today: stuck at 99%, then back to Welcome */
  recordIv();show('done')}
-const exit=()=>{location.href=ST.out?LOGIN:(IVQ?HOME+'#iv='+encodeURIComponent(IVQ.id):HOME+'#skills')}; /* 26 Nov: back to Skills Center (interview result), not Home */$('b-exit').onclick=$('b-exit2').onclick=exit;
+const exit=()=>{location.href=ST.out?LOGIN:(IVQ?HOME+'#iv='+encodeURIComponent(IVQ.id):HOME+'#interviews')}; /* 26 Nov: back to Skills Center (interview result), not Home */$('b-exit').onclick=$('b-exit2').onclick=exit;
 
 /* ---------- integrity ---------- */
 function live(on){ST.live=on;placeSelf()}
@@ -750,7 +750,7 @@ initLangs();syncTos();show('welcome');applyLang();
 <script>/* Exit test (26 Nov): only before the test starts; evaluating/done screens have Hallo's own Exit */
 function xAsk(ctx){var p=document.querySelector('#xm p');if(p)p.textContent=ctx==='fs'?'You can come back from Skills Center and continue where you left off, as long as your interview link is still open.':'Your answers won\'t be saved and you\'ll need to start again from the beginning.';document.getElementById('xm').classList.add('on')}
 function xClose(){document.getElementById('xm').classList.remove('on')}
-function xLeave(){location.href='skills-center-agent-v2.html#skills'}
+function xLeave(){location.href='skills-center-agent-v2.html#interviews'}
 addEventListener('keydown',e=>{if(e.key==='Escape')xClose()});
 (function(){const sh=window.show;if(typeof sh!=='function')return;window.show=function(id){if(id==='ended')recordIv({ended:true});/* Exit test only before the test starts (Mai 27 Nov): Hallo goes full screen during the test, so no Exit during test, Evaluating or Congratulations */document.body.classList.toggle('no-x',['welcome','perm','check','lang'].indexOf(id)<0);return sh.apply(this,arguments)}})();
 </script>
