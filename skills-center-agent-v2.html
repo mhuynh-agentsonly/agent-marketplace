@@ -5265,18 +5265,18 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const INTERVIEWS=[
     { id:'iv-cs', name:'Customer Service Interview', category:'Customer service', duration:15, kind:'ai', type:'Customer Support Specialist', lang:'English (US)',
       desc:'Talk through real customer situations with an AI interviewer: empathy, problem solving and clear communication.' },
-    { id:'iv-en', name:'English Speaking & Writing Interview', category:'Language', duration:20, kind:'lang', type:'Speaking, Writing', lang:'English (US)',
+    { id:'iv-en', name:'English Speaking & Writing Interview', category:'Language', duration:20, kind:'lang', type:'Speaking & Writing', lang:'English (US)',
       desc:'Answer spoken and written questions so we can understand your English level for client projects.' },
     { id:'iv-dl', name:'Data Labeling Interview', category:'Data labeling', duration:20, kind:'ai', type:'Moderation', lang:'English (UK)',
       desc:'Explain how you would label tricky examples and follow annotation guidelines with an AI interviewer.' },
-    { id:'iv-code', name:'Coding Interview', category:'Coding', duration:30, kind:'ai', type:'Coding', lang:'English (India)',
+    { id:'iv-code', name:'Coding Interview', category:'Coding', duration:30, kind:'ai', type:'Coding Interview', lang:'English (India)',
       desc:'Walk an AI interviewer through how you would solve short coding problems and explain your thinking.' },
-    { id:'iv-full', name:'Full Assessment (all result data)', category:'General', duration:60, kind:'ai', type:'Speaking, Writing, Chat, Roleplay, Coding', lang:'Spanish (Mexico)',
+    { id:'iv-full', name:'Full Assessment (all result data)', category:'General', duration:60, kind:'ai', type:'Comprehensive', lang:'Spanish (Mexico)',
       desc:'Sample result with every part Hallo can return, so you can see how a long result looks.' },
-    { id:'iv-sales', name:'Sales Roleplay', category:'Customer service', duration:20, kind:'ai', type:'Roleplay', lang:'English (US)',
+    { id:'iv-sales', name:'Sales Roleplay', category:'Customer service', duration:20, kind:'ai', type:'Standalone Interview (Sales)', lang:'English (US)',
       desc:'Handle a realistic sales call with an AI customer: discovery, objections and closing.',
       progress:{ started:'12/01/2026', part:'Roleplay', pct:30 } },   /* 1 Dec: Hallo "Test In Progress" (dashboard shows the current part + a progress bar) → In progress tile */
-    { id:'iv-eng', name:'English Proficiency', category:'Language', duration:30, kind:'lang', type:'Speaking, Writing, Reading, Listening, Typing', lang:'English (US)',
+    { id:'iv-eng', name:'English Proficiency', category:'Language', duration:30, kind:'lang', type:'Standalone_Language Assessment_Full', lang:'English (US)',
       desc:'Answer spoken and written questions so we can understand your English level for client projects.' },   /* 2 Dec: retake flow (Figma 5Q9Y row H) — Hallo: Don’t hire → one retake */
     { id:'iv-safety', name:'Work Safety Quiz', category:'General', duration:10, kind:'quiz', type:'Personality', lang:'Filipino',
       desc:'Answer short statements about how you work safely, from “Strongly disagree” to “Strongly agree”.' }
@@ -5403,23 +5403,23 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 
   /* ===== 1 Dec 2026 (Figma sync): search, A–Z, data states, My profile › AI interviews, In progress result ===== */
   const PF0=[   /* My profile › Skills › AI interviews rows (Figma). ref/hr = existing fixture used for the result page */
-    { id:'pf-sales', name:'Sales Roleplay', ref:'iv-sales', state:'progress', started:'12/01/2026', type:'Roleplay', lang:'English (US)', category:'Customer service', duration:20,
+    { id:'pf-sales', name:'Sales Roleplay', ref:'iv-sales', state:'progress', started:'12/01/2026', type:'Standalone Interview (Sales)', lang:'English (US)', category:'Customer service', duration:20,
       desc:'Handle a realistic sales call with an AI customer: discovery, objections and closing.', part:'Roleplay', pct:30 },
-    { id:'pf-tech', name:'Technical Support', ref:'iv-code', state:'video', started:'11/29/2026', type:'Customer Support Specialist', lang:'English (US)', category:'Technical support', duration:25,
+    { id:'pf-tech', name:'Technical Support', ref:'iv-code', state:'video', started:'11/29/2026', type:'Standalone Interview (TechSupport)', lang:'English (US)', category:'Technical support', duration:25,
       desc:'Troubleshoot common customer tech issues with an AI interviewer and explain each step clearly.' },
-    { id:'pf-en', name:'English Proficiency', ref:'iv-en', state:'done', score:7.4, cefr:'B2', date:'12/02/2026', time:'18:42', type:'Speaking, Writing', lang:'English (US)', category:'Language', duration:20,
+    { id:'pf-en', name:'English Proficiency', ref:'iv-en', state:'done', score:7.4, cefr:'B2', date:'12/02/2026', time:'18:42', type:'Speaking & Writing', lang:'English (US)', category:'Language', duration:20,
       desc:'Answer spoken and written questions so we can understand your English level for client projects.' },
-    { id:'pf-vi', name:'Speaking + Writing (Vietnamese)', ref:'iv-en', state:'done', score:9.6, cefr:'C2', date:'11/14/2026', time:'19:05', type:'Speaking, Writing', lang:'Vietnamese', category:'Language', duration:20,
+    { id:'pf-vi', name:'Speaking + Writing (Vietnamese)', ref:'iv-en', state:'done', score:9.6, cefr:'C2', date:'11/14/2026', time:'19:05', type:'Speaking + Writing', lang:'Vietnamese', category:'Language', duration:20,
       desc:'Answer spoken and written questions in Vietnamese so we can understand your level for client projects.' },
-    { id:'pf-med', name:'Medical Translator', ref:'iv-en', state:'done', score:6.4, cefr:'B1', date:'11/05/2026', time:'27:31', type:'Speaking, Writing', lang:'Spanish (Mexico)', category:'Language', duration:30,
+    { id:'pf-med', name:'Medical Translator', ref:'iv-en', state:'done', score:6.4, cefr:'B1', date:'11/05/2026', time:'27:31', type:'Medical Translator', lang:'Spanish (Mexico)', category:'Language', duration:30,
       desc:'Translate short medical conversations and explain terms accurately and with care.' },
-    { id:'pf-hco', name:'Health Care Outreach', ref:'iv-dl', state:'done', score:7.9, cefr:'B2', date:'10/10/2026', time:'13:58', type:'Roleplay', lang:'English (US)', category:'Customer service', duration:15,
+    { id:'pf-hco', name:'Health Care Outreach', ref:'iv-dl', state:'done', score:7.9, cefr:'B2', date:'10/10/2026', time:'13:58', type:'Health Care Outreach', lang:'English (US)', category:'Customer service', duration:15,
       desc:'Call patients with an AI roleplay to remind them about appointments and answer their questions.' },
     { id:'pf-css', name:'Customer Support Skills', ref:'iv-cs', state:'done', score:7.8, date:'09/10/2026', time:'14:20', type:'Customer Support Specialist', lang:'English (UK)', category:'Customer service', duration:15,
       desc:'Talk through real customer situations with an AI interviewer: empathy, problem solving and clear communication.' },
-    { id:'pf-code', name:'Coding', hr:'pf-code', state:'pending', date:'07/13/2026', time:'28:10', scoreOnReady:7.2, type:'Coding', lang:'English (India)', category:'Coding', duration:30,
+    { id:'pf-code', name:'Coding', hr:'pf-code', state:'pending', date:'07/13/2026', time:'28:10', scoreOnReady:7.2, type:'Coding Interview', lang:'English (India)', category:'Coding', duration:30,
       desc:'Walk an AI interviewer through how you would solve short coding problems and explain your thinking.' },
-    { id:'pf-dl', name:'Data Labeling', ref:'iv-dl', state:'ended', date:'06/02/2026', time:'09:12', type:'Moderation', lang:'English (UK)', category:'Data labeling', duration:20,
+    { id:'pf-dl', name:'Data Labeling', ref:'iv-dl', state:'ended', date:'06/02/2026', time:'09:12', type:'AO_Data Labelling', lang:'English (UK)', category:'Data labeling', duration:20,
       desc:'Explain how you would label tricky examples and follow annotation guidelines with an AI interviewer.' }
   ];
   let PF=JSON.parse(JSON.stringify(PF0));
