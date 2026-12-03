@@ -447,7 +447,7 @@ body:has(#s-proc.on) .mpr-nav,body:has(#s-result.on) .mpr-nav,body:has(#s-notrea
 <script>
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const VIDEO='GitHub upload/speaking-assessment-720p.mp4';
+const VIDEO='media/f03cfcfdc2e6.mp4';
 const HOME='skills-center-agent-v2.html',LOGIN='skills-center-agent-v2.html#interviews' /* ai-interview.html removed 27 Nov; no separate login page in the prototypes */;
 const AGENT={fn:'Olivia',ln:'Rhye',em:'olivia.rhye@example.com'};
 /* name/email from onboarding when the agent came from there (sessionStorage 'aoOnboarding') */
@@ -670,13 +670,14 @@ $('pv-skip').onclick=()=>{P.classList.remove('open');act('skip')};
 $('pv-remind').onclick=()=>{P.classList.remove('open');$('remind').classList.add('on')};
 $('pv-tab').onclick=()=>{P.classList.remove('open');violation('tab')};$('pv-shot').onclick=()=>{P.classList.remove('open');violation('shot')};$('pv-fs').onclick=()=>{P.classList.remove('open');violation('fs')};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{P.classList.remove('open');const g=b.dataset.go,inTest=(g==='speak'||g==='write');
+ window.IV_ENDED=(g==='ended'); /* QA 3 Dec: a previous 'ended' jump no longer turns later results into Not scored */
  ST.tok++;act('cancel');live(false);try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.warn,.mbg').forEach(w=>w.classList.remove('on'));
  /* jumping to Speaking/Writing stays in full screen (request it now, while this click still counts as a user action); other screens leave it */
  if(inTest)enterFS();else exitFS();
  if(g==='welcome')show('welcome');else if(g==='perm')show('perm');
  else if(g==='check'){await getMedia();show('check');resetCheck()}else if(g==='lang'){show('lang');acReset()}
  else if(inTest){await getMedia();startTest(g==='write'?1:0)}
- else if(g==='eval'){const t=++ST.tok;evaluate(t,false)}else if(g==='short'){const t=++ST.tok;evaluate(t,true)}else if(g==='done'){recordIv();show('done')}else show(g)}); /* 27 Nov: jumping to Congratulations also saves the result (counts as completed) */
+ else if(g==='eval'){const t=++ST.tok;evaluate(t,false)}else if(g==='short'){const t=++ST.tok;show('write');evaluate(t,true)}else if(g==='done'){recordIv();show('done')}else show(g)}); /* 27 Nov: jumping to Congratulations also saves the result (counts as completed) */
 /* ---------- UI language: Filipino / Tagalog (Hallo translates its interface, not the test questions) ---------- */
 const FIL={
 "Welcome to your assessment!":"Maligayang pagdating sa iyong assessment!",
@@ -993,12 +994,13 @@ body.mpv .topnav{display:flex !important}
   const IC={
     chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
     info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    alert:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
     shield:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
     bulb:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
     help:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'};
   document.querySelectorAll('[data-iv-name]').forEach(e=>e.textContent=NAME);
   const crumb=()=>'<nav class="mpr-bc" aria-label="Breadcrumb"><a href="#" data-back>Skills Center</a>'+IC.chev+'<span>'+esc(NAME)+'</span></nav>';
-  const alertBox=(d,title,desc)=>'<div class="mpr-alert'+(d?' d':'')+'" role="'+(d?'alert':'status')+'"><div class="mpr-al-h">'+(d?IC.shield:IC.info)+'<b>'+title+'</b></div><p>'+desc+'</p></div>';
+  const alertBox=(d,title,desc)=>'<div class="mpr-alert'+(d?' d':'')+'" role="'+(d?'alert':'status')+'"><div class="mpr-al-h">'+(d?IC.alert:IC.info)+'<b>'+title+'</b></div><p>'+desc+'</p></div>';
   const btns=rt=>'<div class="mpr-btns">'+(rt?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>';
   const topBox=(img,h,inner,rt)=>'<div class="mpr-content"><div class="mpr-top"><p class="mpr-k">Your result</p><h1>'+h+'</h1><img src="'+img+'" alt="">'+inner+'</div>'+btns(rt)+'</div>';
   function wire(){const b=$('mpr-body');
