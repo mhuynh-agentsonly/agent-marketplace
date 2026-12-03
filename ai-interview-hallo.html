@@ -264,6 +264,14 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
 .xm-foot button{flex:1;height:48px;border-radius:999px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .xm-keep{border:1px solid #d0d5dd;background:#fff;color:#111827}
 .xm-leave{border:none;color:#fff;background:linear-gradient(99deg,#009170 29%,#3538CD 134%)}
+
+/* 3 Dec: Marketplace top nav links (Home / Skills Center) on Marketplace-owned end screens, as Figma */
+.mpr-navr{display:flex;align-items:center;gap:16px}
+.mpr-nav{display:none;align-items:center;gap:8px}
+body:has(#s-proc.on) .mpr-nav,body:has(#s-result.on) .mpr-nav,body:has(#s-notready.on) .mpr-nav{display:flex}
+.mpr-nav a{font-size:16px;line-height:24px;color:#1f2937;text-decoration:none;padding:8px 16px;border-radius:8px}
+.mpr-nav a.on{background:#e9fef9;color:#007460}
+.mpr-es img{width:auto;height:auto;max-width:200px;max-height:134px;margin:52px 0}
 </style></head>
 <body>
 <div class="topnav"><div class="topnav-in"><span class="brand" aria-label="Agents Only Marketplace"><svg width="58" height="19" viewBox="0 0 58 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -286,7 +294,7 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
       <path fill-rule="evenodd" clip-rule="evenodd" d="M32.5324 16.437L32.5323 11.4269L33.6923 11.4269L33.7949 12.2754C33.9523 11.9791 34.1782 11.7434 34.4724 11.5683C34.7735 11.3932 35.126 11.3057 35.5298 11.3057C36.1593 11.3057 36.6486 11.501 36.9976 11.8916C37.3467 12.2822 37.5212 12.8546 37.5212 13.6088L37.5213 16.4371L36.2073 16.4371L36.2073 13.73C36.2073 13.299 36.1183 12.9691 35.9404 12.7401C35.7624 12.5111 35.4853 12.3966 35.1089 12.3966C34.7393 12.3966 34.4348 12.5246 34.1953 12.7805C33.9626 13.0363 33.8463 13.3932 33.8463 13.8512L33.8464 16.4371L32.5324 16.437Z" fill="#213C50"/>
       <path fill-rule="evenodd" clip-rule="evenodd" d="M38.5727 16.4358L38.5725 9.163L39.8864 9.16303L39.8866 16.4358L38.5727 16.4358Z" fill="#213C50"/>
       <path fill-rule="evenodd" clip-rule="evenodd" d="M41.5009 18.659L42.6813 16.1034L42.3734 16.1034L40.3921 11.4266L41.819 11.4266L43.2459 14.9519L44.7343 11.4267L46.1303 11.4267L42.897 18.659L41.5009 18.659Z" fill="#213C50"/>
-      </svg><span class="mp">Marketplace</span></span><div class="avatar" aria-label="Olivia Rhye">OR</div></div></div>
+      </svg><span class="mp">Marketplace</span></span><div class="mpr-navr"><nav class="mpr-nav" aria-label="Main"><a href="marketplace-home.html">Home</a><a class="on" href="skills-center-agent-v2.html#interviews">Skills Center</a></nav><div class="avatar" aria-label="Olivia Rhye">OR</div></div></div></div>
 
 <!-- ============ 1 · Welcome ============ -->
 <div class="xbar"><button class="xbtn" type="button" onclick="xAsk()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Exit test</button></div>
@@ -950,7 +958,7 @@ body.mpv .topnav{display:flex !important}
 @media(max-width:760px){.mpr-content{padding:48px 16px}.mpr-ld{flex-direction:column}.mpr-pl{width:auto}.mpr-sep{display:none}.mpr-sub{width:100%}.mpr-es img{width:260px;height:auto}}
 </style>
 <section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><img src="media/7968d3006f68.webp" alt=""><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
-<section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#f9fafb"/><path d="M34 50 60 39l26 11-26 11z" fill="#e4e7ec"/><path d="M34 50v27l26 12V61z" fill="#d0d5dd"/><path d="M86 50v27L60 89V61z" fill="#98a2b3"/><path d="M34 50 24 61l26 12 10-12z" fill="#f2f4f7" stroke="#d0d5dd"/><path d="M86 50l10 11-26 12-10-12z" fill="#f2f4f7" stroke="#d0d5dd"/></svg><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
+<section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><img src="media/fe7d7c5e7a8c.svg" alt="" width="120" height="120" style="width:120px;height:120px;margin:0"><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
 <section class="scr" id="s-result"><div class="mpr"><div class="mpr-in" id="mpr-body"></div></div></section>
 <div class="xm-bd" id="rt-m" onclick="if(event.target===this)this.classList.remove('on')"><div class="xm" role="dialog" aria-modal="true" aria-labelledby="rt-h">
   <button class="xm-x" type="button" aria-label="Close" onclick="document.getElementById('rt-m').classList.remove('on')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
