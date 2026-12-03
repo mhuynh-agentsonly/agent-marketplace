@@ -5546,13 +5546,14 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       const endNote=vid ? '<div class="ivr-alert">'+lc('video',16)+'<div><b>Video interview requested</b><p>Hallo needs a short live video interview to finish your assessment. Join it when you’re ready, and your score will show here afterwards.</p></div></div>' : pend ? '<div class="ivr-alert">'+lc('hourglass',16)+'<div><b>Score pending</b><p>Your interview is complete. Our AI is still scoring your answers — your score will appear here once it’s ready, usually within a few minutes.</p></div></div>' : b.ended ? '<div class="ivr-alert is-d">'+lc('shield-alert',16)+'<div><b>Not scored</b><p>Hallo ended this interview because of proctoring warnings, so there’s no score.</p></div></div>' : '';
       $('rd-body').innerHTML = crumb+'<div class="wcard rd rd-sim">'+(pend?'<div class="rd-ill iv-pend-ill" id="iv-pend-anim" aria-label="Scoring in progress"></div>':'<div class="rd-ill"><img src="media/df7ec5ff5870.svg" alt=""></div>')+'<div>'+
         '<h2 class="rd-h">'+esc(iv.name)+'</h2><p>'+esc(iv.desc)+'</p>'+
-        '<div class="rd-tiles">'+tiles+'</div>'+endNote+(IV.cur&&IV.cur.k==='iv'&&canRetake(iv.id,b)?'<div class="ivr-alert">'+lc('rotate-ccw',16)+'<div><b>You can retake this interview once</b><p>Only your retake result will be recorded. This is your only retake.</p></div></div><div class="ivr-act"><button type="button" class="btn next" onclick="IV.retake(\''+iv.id+'\')">Retake interview</button></div>':'')+
+        '<div class="rd-tiles">'+tiles+'</div>'+endNote+(vid?'<div class="ivr-act"><button type="button" class="btn next" onclick="void 0">Join video interview</button></div>':'')+  /* banner + its button sit under the tiles, above the details (3 Dec) */
+        (IV.cur&&IV.cur.k==='iv'&&canRetake(iv.id,b)?'<div class="ivr-alert">'+lc('info',16)+'<div><b>You can retake this interview once</b><p>Only your retake result will be recorded. This is your only retake.</p></div></div><div class="ivr-act"><button type="button" class="btn next" onclick="IV.retake(\''+iv.id+'\')">Retake interview</button></div>':'')+
         '<div class="tc-meta">'+
           '<div>'+lc('alarm-clock',16)+' Estimated time: <b>'+iv.duration+' mins</b></div>'+
           metaOf(iv)+
           '<div>'+lc('check',16)+' Taken on: <b>'+esc(b.date)+'</b></div>'+
           (b.retake?'<div>'+lc('rotate-ccw',16)+' Attempt: <b>2 of 2 (retake)</b></div>':'')+
-        '</div>'+(vid?'<div class="ivr-act"><button type="button" class="btn next" onclick="void 0">Join video interview</button></div>':''   /* 30 Nov (Mai): no Hallo report link for agents — may move to admin agent profile */)+'</div></div>'+((b.ended||pend)?'':'<div id="ivr-secs">'+ivrSections(iv,0)+'</div>');
+        '</div>'+'</div></div>'+((b.ended||pend)?'':'<div id="ivr-secs">'+ivrSections(iv,0)+'</div>');
       App.nav('result-detail'); afterNav(from);
       if(pend && window.lottie && window.AO_LOADING_ANIM){ try{ lottie.loadAnimation({container:document.getElementById('iv-pend-anim'), renderer:'svg', loop:true, autoplay:true, animationData:window.AO_LOADING_ANIM, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }catch(e){} }   /* loading mascot (paper plane) while Hallo scores */
     },
