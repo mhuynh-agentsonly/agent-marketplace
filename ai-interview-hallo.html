@@ -961,8 +961,13 @@ body.mpv .topnav{display:flex !important}
 .mpr-subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mpr-subs .mpr-sub{width:auto}
 @media (max-width:760px){.mpr-subs{grid-template-columns:1fr}}
+
+/* Processing: animated paper-plane mascot (same Lottie as Typeform/AAS processing) */
+.mpr-proc-anim{width:357px;height:238px;display:flex;align-items:center;justify-content:center}
+.mpr-proc-anim.has-lottie img{display:none}
+.mpr-proc-anim img{margin:0!important}
 </style>
-<section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><img src="media/7968d3006f68.webp" alt=""><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
+<section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><div id="mpr-proc-anim" class="mpr-proc-anim" aria-label="Scoring in progress"><img src="media/7968d3006f68.webp" alt=""></div><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
 <section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><img src="media/fe7d7c5e7a8c.svg" alt="" width="120" height="120" style="width:120px;height:120px;margin:0"><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
 <section class="scr" id="s-result"><div class="mpr"><div class="mpr-in" id="mpr-body"></div></div></section>
 <div class="xm-bd" id="rt-m" onclick="if(event.target===this)this.classList.remove('on')"><div class="xm" role="dialog" aria-modal="true" aria-labelledby="rt-h">
@@ -1052,4 +1057,16 @@ body.mpv .topnav{display:flex !important}
 })();
 </script>
 
+<script src="media/0b26510b44f9.js"></script>
+<script src="media/a42ee7e8a1f0.js"></script>
+<script>
+(function(){ /* start the Lottie when Processing is shown */
+  var started=false;
+  function start(){ var box=document.getElementById('mpr-proc-anim'); if(started||!box||!window.lottie||!window.AO_LOADING_ANIM) return; started=true;
+    try{ var an=lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,animationData:window.AO_LOADING_ANIM,rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); an.addEventListener('DOMLoaded',function(){box.classList.add('has-lottie');}); }catch(e){} }
+  var sec=document.getElementById('s-proc'); if(!sec) return;
+  new MutationObserver(function(){ if(sec.classList.contains('on')) start(); }).observe(sec,{attributes:true,attributeFilter:['class']});
+  if(sec.classList.contains('on')) start();
+})();
+</script>
 </body></html>
