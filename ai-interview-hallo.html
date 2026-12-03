@@ -967,6 +967,9 @@ body.mpv .topnav{display:flex !important}
 .mpr-proc-anim{width:357px;height:238px;display:flex;align-items:center;justify-content:center}
 .mpr-proc-anim.has-lottie img{display:none}
 .mpr-proc-anim img{margin:0!important}
+
+/* score tile widens for "x.x/10 · CEFR" (Figma ~162-167px) */
+.mpr-tile{width:auto;min-width:130px}
 </style>
 <section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><div id="mpr-proc-anim" class="mpr-proc-anim" aria-label="Scoring in progress"><img src="media/7968d3006f68.webp" alt=""></div><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
 <section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><img src="media/fe7d7c5e7a8c.svg" alt="" width="120" height="120" style="width:120px;height:120px;margin:0"><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
@@ -1018,7 +1021,7 @@ body.mpv .topnav{display:flex !important}
   const actfl={C1:'Superior',B2:'Advanced Low',B1:'Intermediate High',A2:'Intermediate Low'};
   const qa=list=>'<div class="mpr-qa"><p class="mpr-h4">Your answers ('+list.length+')</p>'+list.map((x,i)=>'<div class="mpr-q"><p><b>Q'+(i+1)+'.</b> '+esc(x[0])+'</p><div class="mpr-quote">'+esc(x[1])+'</div></div>').join('')+'</div>';
   function render(){if(window.IV_ENDED)return renderEnded();const r=rec();const s=+r.score||0;
-    const overall=r.cefr?r.cefr+' ('+f1(s)+')':f1(s)+'/10';
+    const overall=f1(s)+'/10'+(r.cefr?' · '+r.cefr:'');
     const canRetake=r.rec==='nohire'&&!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
     let parts=[];
     if(KIND==='lang'){const sp=cl(s+.1),wr=cl(s-.2);
