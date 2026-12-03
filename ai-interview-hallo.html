@@ -940,7 +940,7 @@ body.mpv .topnav{display:flex !important}
   const cl=x=>Math.max(1,Math.min(10,x));
   function renderEnded(){const canRetake=!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
     $('mpr-body').innerHTML='<div class="mpr-bc">Skills Center <span>›</span> <b>'+esc(NAME)+'</b></div>'+
-     '<div class="mpr-top"><img src="media/e16a1ab2729e.webp" alt=""><div><p class="mpr-k">Your result</p><h1>Your interview ended early</h1><p class="sub">'+esc(NAME)+'</p>'+
+     '<div class="mpr-top"><img src="media/3e27862797d8.webp" alt=""><div><p class="mpr-k">Your result</p><h1>Your interview ended early</h1><p class="sub">'+esc(NAME)+'</p>'+
      '<div class="mpr-alert" style="border-color:#fecdca;background:#fef3f2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div><b>Not scored</b><p>Hallo ended this interview because of proctoring warnings (for example leaving full screen or switching tabs), so it wasn’t scored.'+(canRetake?' You can retake this interview once.':'')+'</p></div></div>'+
      '<div class="mpr-btns">'+(canRetake?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>'+'</div></div>';
     $('mpr-body').querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
