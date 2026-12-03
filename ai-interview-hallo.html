@@ -377,7 +377,7 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
       <path fill-rule="evenodd" clip-rule="evenodd" d="M41.5009 18.659L42.6813 16.1034L42.3734 16.1034L40.3921 11.4266L41.819 11.4266L43.2459 14.9519L44.7343 11.4267L46.1303 11.4267L42.897 18.659L41.5009 18.659Z" fill="#213C50"/>
       </svg><h3>Congratulations!</h3>
   <p>You've successfully finished the assessment test.<br>The result will be shared with the organization shortly.<br>You may now close this window.</p>
-  <div style="margin-top:34px"><button class="hbtn" id="b-exit" type="button">Exit</button></div></div></div></section>
+  </div></div></section>
 <section class="scr" id="s-ended"><div class="done"><div class="card"><svg class="ao-logo" role="img" aria-label="Agents Only" width="134" height="44" viewBox="0 0 58 19" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M11.9892 2.80743C11.9891 4.07256 10.9469 5.09818 9.66134 5.09822C8.37572 5.09824 7.33359 4.07269 7.33363 2.80756C7.33367 1.54243 8.37588 0.51682 9.66148 0.516769C10.9471 0.516725 11.9892 1.54231 11.9892 2.80743Z" fill="#00D0A3"/>
       <path fill-rule="evenodd" clip-rule="evenodd" d="M11.9908 9.50044C11.9908 10.7655 10.9486 11.7911 9.66298 11.7911C8.37735 11.7911 7.33516 10.7655 7.33516 9.50042C7.33513 8.23532 8.37735 7.20975 9.66298 7.20974C10.9486 7.20976 11.9908 8.23533 11.9908 9.50044Z" fill="#00D0A3"/>
@@ -400,7 +400,7 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
       <path fill-rule="evenodd" clip-rule="evenodd" d="M41.5009 18.659L42.6813 16.1034L42.3734 16.1034L40.3921 11.4266L41.819 11.4266L43.2459 14.9519L44.7343 11.4267L46.1303 11.4267L42.897 18.659L41.5009 18.659Z" fill="#213C50"/>
       </svg><h3>Your assessment has ended</h3>
   <p>Repeated attempts automatically ended the assessment, and the administrator was notified.</p>
-  <div style="margin-top:34px"><button class="hbtn" id="b-exit2" type="button">Exit</button></div></div></div></section>
+  </div></div></section>
 
 <!-- self view (lives in the current card) + reminder -->
 <div class="selfv" id="self"><div class="in"><video id="self-v" autoplay muted playsinline></video><div class="ph" id="self-ph"><svg viewBox="0 0 100 80" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="32" r="15" fill="#8E949B"/><path d="M20 80c3-18 15-27 30-27s27 9 30 27z" fill="#8E949B"/></svg></div></div><span class="x">✕</span></div>
@@ -421,6 +421,8 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
   <button id="pv-demo">Demo camera &amp; mic<span class="tg"></span></button>
   <div class="h">After the assessment</div>
   <button id="pv-out">Agent is signed out<span class="tg"></span></button>
+  <button id="pv-nohire">Hallo: Don’t hire (retake offered)<span class="tg"></span></button>
+  <button id="pv-notready">Result not ready (no score after ~1 min)<span class="tg"></span></button>
   <div class="h">Speaking</div>
   <button id="pv-voice" class="on">Question voice<span class="tg"></span></button>
   <hr><div class="h">Assessment</div>
@@ -430,7 +432,7 @@ body.in-test .xbar:not(.wfs-x),body.no-x .xbar:not(.wfs-x){display:none}
   <hr><div class="h">Integrity</div>
   <button id="pv-tab">Simulate tab switch</button><button id="pv-shot">Simulate screenshot</button><button id="pv-fs">Simulate leaving full screen</button>
   <hr><div class="h">Go to</div>
-  <button data-go="welcome">Welcome</button><button data-go="perm">Give permission</button><button data-go="check">Check microphone &amp; camera</button><button data-go="speak">Speaking</button><button data-go="write">Writing</button><button data-go="eval">Evaluating</button><button data-go="done">Congratulations</button><button data-go="short">Too short → restart (Hallo today)</button><button data-go="ended">Assessment ended (integrity)</button>
+  <button data-go="welcome">Welcome</button><button data-go="perm">Give permission</button><button data-go="check">Check microphone &amp; camera</button><button data-go="speak">Speaking</button><button data-go="write">Writing</button><button data-go="eval">Evaluating</button><button data-go="done">Congratulations</button><button data-go="short">Too short → restart (Hallo today)</button><button data-go="ended">Assessment ended (integrity)</button><button data-go="proc">Processing (Marketplace)</button><button data-go="result">Instant result</button><button data-go="notready">Result not ready yet</button>
 </div><button class="proto-btn" id="proto-btn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> Prototype</button></div>
 
 <script>
@@ -447,7 +449,7 @@ const IVQ=(()=>{try{const u=new URLSearchParams(location.search);return u.get('i
 function recordIv(o){if(!IVQ)return;try{const d=JSON.parse(localStorage.getItem('aoIv')||'null')||{'iv-cs':[{date:'11/20/2026',score:8.1,rating:'Good',kind:'ai',time:'13:42'}]};
  const s=Math.round((6+Math.random()*3.2)*10)/10,n=new Date(),dt=String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getDate()).padStart(2,'0')+'/'+n.getFullYear();
  const prev=d[IVQ.id]||[]; if(prev.length&&!(IVQ.retake&&prev.length===1))return; /* one result per interview; 2 Dec: one retake after Don’t hire (retake=1) */
- const tm=Math.max(1,Math.round((Date.now()-(window.IV_T0||Date.now()))/1000));d[IVQ.id]=([{date:dt,time:Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0'),score:s,cefr:(window.HALLO_KIND||'lang')==='lang'?(s>=8.5?'C1':s>=7?'B2':s>=5.5?'B1':'A2'):null,kind:window.HALLO_KIND||'lang',rating:(window.HALLO_KIND==='ai')?(s<=2.9?'Bad':s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent'):null}]);if(window.HALLO_KIND==='quiz'){const a=window.QZ_ANS||[];const pts=a.reduce((x,y)=>x+y,0)||48,mx=(a.length||12)*5;Object.assign(d[IVQ.id][0],{score:Math.round(pts/(mx/5)*10)/10,pts:pts,max:mx})}if(o&&o.ended){const e=d[IVQ.id][0];d[IVQ.id]=[{date:e.date,time:e.time,kind:e.kind,ended:true}]}else{d[IVQ.id][0].pending=true;d[IVQ.id][0].readyAt=Date.now()+45000} /* Pia 27 Nov: Hallo may still be scoring after Congratulations → pending ~45 s in the prototype */ /* ended after repeated violations: terminal, no score (Mai 27 Nov) */if(IVQ.retake&&prev.length===1){d[IVQ.id][0].retake=true;d[IVQ.id]=d[IVQ.id].concat(prev)} /* retake result replaces the first one (kept for the attempt count) */localStorage.setItem('aoIv',JSON.stringify(d))}catch(e){}}
+ const tm=Math.max(1,Math.round((Date.now()-(window.IV_T0||Date.now()))/1000));d[IVQ.id]=([{date:dt,time:Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0'),score:s,cefr:(window.HALLO_KIND||'lang')==='lang'?(s>=8.5?'C1':s>=7?'B2':s>=5.5?'B1':'A2'):null,kind:window.HALLO_KIND||'lang',rating:(window.HALLO_KIND==='ai')?(s<=2.9?'Bad':s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent'):null}]);if(window.HALLO_KIND==='quiz'){const a=window.QZ_ANS||[];const pts=a.reduce((x,y)=>x+y,0)||48,mx=(a.length||12)*5;Object.assign(d[IVQ.id][0],{score:Math.round(pts/(mx/5)*10)/10,pts:pts,max:mx})}if(o&&o.ended){const e=d[IVQ.id][0];d[IVQ.id]=[{date:e.date,time:e.time,kind:e.kind,ended:true}]}else{const r0=d[IVQ.id][0];if(window.DEMO_NOHIRE&&!IVQ.retake){r0.rec='nohire';r0.score=4.2;if(r0.cefr)r0.cefr='A2';if(r0.rating)r0.rating='Poor'}if(window.DEMO_NOTREADY){r0.pending=true;r0.readyAt=Date.now()+60000}} /* 3 Dec: score arrives in ~4–26 s → instant result; demo toggles for Don’t hire (retake) and “not ready yet” */ /* ended after repeated violations: terminal, no score (Mai 27 Nov) */if(IVQ.retake&&prev.length===1){d[IVQ.id][0].retake=true;d[IVQ.id]=d[IVQ.id].concat(prev)} /* retake result replaces the first one (kept for the attempt count) */localStorage.setItem('aoIv',JSON.stringify(d))}catch(e){}}
 const ST={voice:true,demo:false,out:false,fast:false,paused:false,tok:0,wait:null,strikes:0,live:false,fsWanted:false,stream:null,an:null,words:[]};
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const fmt2=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -632,7 +634,7 @@ async function evaluate(tok,short){if(short){openM('m-short');await new Promise(
  for(let p=0;p<=top;p+=ST.fast?11:1){if(tok!==ST.tok)return;$('ring-c').setAttribute('stroke-dashoffset',C*(1-Math.min(p,top)/100));$('ring-t').textContent=Math.min(p,top)+'%';await sleep(ST.fast?40:60)}
  if(short){await sleep(T(4000));if(tok===ST.tok){TOS=false;syncTos();show('welcome')}return} /* Hallo today: stuck at 99%, then back to Welcome */
  recordIv();show('done')}
-const exit=()=>{location.href=ST.out?LOGIN:(IVQ?HOME+'#iv='+encodeURIComponent(IVQ.id):HOME+'#interviews')}; /* 26 Nov: back to Skills Center (interview result), not Home */$('b-exit').onclick=$('b-exit2').onclick=exit;
+const exit=()=>{location.href=ST.out?LOGIN:(IVQ?HOME+'#iv='+encodeURIComponent(IVQ.id):HOME+'#interviews')}; /* 26 Nov: back to Skills Center (interview result), not Home *//* 3 Dec: Hallo's Exit button is gone — Marketplace moves the agent on automatically (see ending-js) */
 
 /* ---------- integrity ---------- */
 function live(on){ST.live=on;placeSelf()}
@@ -747,8 +749,8 @@ let I18N_RAF=0;new MutationObserver(()=>{if(I18N_ON||I18N_RAF)return;I18N_RAF=re
 
 initLangs();syncTos();show('welcome');applyLang();
 </script>
-<script>/* Exit test (26 Nov): only before the test starts; evaluating/done screens have Hallo's own Exit */
-function xAsk(ctx){var p=document.querySelector('#xm p');if(p)p.textContent=ctx==='fs'?'You can come back from Skills Center and continue where you left off, as long as your interview link is still open.':'Your answers won\'t be saved and you\'ll need to start again from the beginning.';document.getElementById('xm').classList.add('on')}
+<script>/* Exit test (26 Nov): only before the test starts. 3 Dec: no pause/resume, and Hallo's own Exit is gone (auto redirect) */
+function xAsk(ctx){var p=document.querySelector('#xm p');if(p)p.textContent=ctx==='fs'?'Your progress won\'t be saved. You\'ll need to start again from the beginning from Skills Center.':'Your answers won\'t be saved and you\'ll need to start again from the beginning.';document.getElementById('xm').classList.add('on')}
 function xClose(){document.getElementById('xm').classList.remove('on')}
 function xLeave(){location.href='skills-center-agent-v2.html#interviews'}
 addEventListener('keydown',e=>{if(e.key==='Escape')xClose()});
@@ -877,4 +879,98 @@ addEventListener('keydown',e=>{if(e.key==='Escape')xClose()});
   }
 })();
 </script>
+<style id="ending-css">
+/* ===== 3 Dec: end of interview — Hallo finishes → Marketplace Processing → Instant result (like Typeform/AAS) ===== */
+body.mpv .topnav{display:flex !important}
+.mpr{font-family:'DM Sans',sans-serif;color:#111827;background:#fff;min-height:calc(100vh - 80px);padding:32px 24px 72px}
+.mpr-in{max-width:1084px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.mpr-bc{font-size:14px;color:#6b7280;display:flex;gap:8px;align-items:center}.mpr-bc b{color:#111827;font-weight:500}
+.mpr-proc{min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-family:'DM Sans',sans-serif;padding:24px}
+.mpr-proc img{width:220px;height:auto}
+.mpr-proc h2{margin:0;font-size:24px;font-weight:600}.mpr-proc p{margin:0;color:#4b5563;font-size:15px;max-width:440px;line-height:1.5}
+.mpr-spin{width:28px;height:28px;border-radius:50%;border:3px solid #d1fae5;border-top-color:#009170;animation:spin .9s linear infinite}
+.mpr-top{display:flex;gap:40px;align-items:center}
+.mpr-top img{width:200px;height:200px;object-fit:contain;flex:none}
+.mpr-k{font-size:14px;color:#6b7280;margin:0 0 6px}
+.mpr-top h1{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.3}
+.mpr-top .sub{margin:0 0 20px;color:#4b5563;font-size:15px}
+.mpr-tiles{display:flex;gap:16px;flex-wrap:wrap}
+.mpr-tile{min-width:150px;border-radius:12px;padding:14px 18px;background:#eef4ff}.mpr-tile.g{background:#ecfdf3}
+.mpr-tile span{display:block;font-size:13px;color:#4b5563}.mpr-tile b{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.mpr-alert{display:flex;gap:12px;border:1px solid #fedf89;background:#fffcf5;border-radius:12px;padding:14px 16px;margin-top:20px;max-width:640px}
+.mpr-alert b{display:block;font-size:14px}.mpr-alert p{margin:2px 0 0;font-size:14px;color:#4b5563}
+.mpr-card{border:1px solid #e5e7eb;border-radius:16px;padding:24px}
+.mpr-card h3{margin:0 0 4px;font-size:18px;font-weight:600}.mpr-card .d{margin:0 0 20px;color:#6b7280;font-size:14px}
+.mpr-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.mpr-part{background:#f9fafb;border-radius:12px;padding:16px}
+.mpr-part .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:10px}
+.mpr-part .h em{font-style:normal;font-size:20px}
+.mpr-part ul{list-style:none;margin:0;padding:0;font-size:14px;color:#4b5563}.mpr-part li{display:flex;justify-content:space-between;padding:4px 0}
+.mpr-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.mpr-tips li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:#374151}.mpr-tips li::before{content:"💡";flex:none}
+.mpr-btns{display:flex;gap:12px;justify-content:center}
+.mpr-btn{height:40px;padding:0 18px;border-radius:999px;font:500 14px 'DM Sans',sans-serif;cursor:pointer;border:1px solid transparent}
+.mpr-btn.pri{color:#fff;background:linear-gradient(99deg,#009170 29%,#3538CD 134%)}
+.mpr-btn.sec{background:#ecfdf3;color:#007460;border-color:#ecfdf3}
+@media(max-width:760px){.mpr-top{flex-direction:column;align-items:flex-start;gap:16px}.mpr-top img{width:140px;height:140px}}
+</style>
+<section class="scr" id="s-proc"><div class="mpr-proc"><img src="media/7968d3006f68.webp" alt=""><div class="mpr-spin" aria-hidden="true"></div><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes a few seconds.</p></div></section>
+<section class="scr" id="s-notready"><div class="mpr-proc"><img src="media/e16a1ab2729e.webp" alt=""><h2>Your result isn’t ready yet</h2><p>Hallo is still scoring your interview. Your score will show in Skills Center as soon as it’s ready.</p><div class="mpr-btns" style="margin-top:8px"><button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div></div></section>
+<section class="scr" id="s-result"><div class="mpr"><div class="mpr-in" id="mpr-body"></div></div></section>
+<div class="xm-bd" id="rt-m" onclick="if(event.target===this)this.classList.remove('on')"><div class="xm" role="dialog" aria-modal="true" aria-labelledby="rt-h">
+  <button class="xm-x" type="button" aria-label="Close" onclick="document.getElementById('rt-m').classList.remove('on')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <h3 id="rt-h">Retake this interview?</h3><p>This is your only retake. We’ll record only your new result, and you won’t be able to retake it again.</p>
+  <div class="xm-foot"><button class="xm-keep" type="button" onclick="document.getElementById('rt-m').classList.remove('on')">Cancel</button><button class="xm-leave" type="button" id="rt-go">Start retake</button></div></div></div>
+<script id="ending-js">
+(function(){
+  const KIND=window.HALLO_KIND||'lang';
+  const NAME=(IVQ&&IVQ.name)||({lang:'English Speaking & Writing Interview',ai:'Customer Service Interview',quiz:'Work Safety'}[KIND]);
+  const isLang=KIND==='lang'&&!(IVQ&&!IVQ.cefr);
+  /* demo toggles */
+  window.DEMO_NOHIRE=false;window.DEMO_NOTREADY=false;
+  const tg=(id,k)=>{const b=$(id);if(b)b.onclick=()=>{window[k]=!window[k];b.classList.toggle('on',window[k])}};
+  tg('pv-nohire','DEMO_NOHIRE');tg('pv-notready','DEMO_NOTREADY');
+  const backTo=()=>{location.href=ST.out?LOGIN:HOME+'#interviews'};
+  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
+  function rec(){let r=null;try{if(IVQ){const d=JSON.parse(localStorage.getItem('aoIv')||'{}');r=(d[IVQ.id]||[])[0]||null}}catch(e){}
+    if(!r){const s=window.DEMO_NOHIRE?4.2:7.8;r={time:'18:22',score:s,kind:KIND,cefr:isLang?(s>=8.5?'C1':s>=7?'B2':s>=5.5?'B1':'A2'):null,rating:KIND==='ai'?(s<=4.3?'Poor':s<=6.9?'Okay':s<=8.7?'Good':'Excellent'):null,rec:window.DEMO_NOHIRE?'nohire':null};if(KIND==='quiz')Object.assign(r,{pts:48,max:60,score:8})}
+    return r}
+  const f1=x=>(Math.round(x*10)/10).toFixed(1);
+  const cl=x=>Math.max(1,Math.min(10,x));
+  function render(){const r=rec();const s=+r.score||0;
+    const overall=r.cefr?r.cefr+' ('+f1(s)+')':f1(s)+'/10';
+    const canRetake=r.rec==='nohire'&&!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
+    let parts='';
+    if(KIND==='lang'){const sp=cl(s+.3),wr=cl(s-.3),c=x=>x>=8.5?'C1':x>=7?'B2':x>=5.5?'B1':'A2';
+      const box=(t,v,l)=>'<div class="mpr-part"><div class="h">'+t+'<em>'+(isLang?c(v)+' ('+f1(v)+')':f1(v)+'/10')+'</em></div><ul>'+l.map((n,i)=>'<li><span>'+n+'</span><b>'+f1(cl(v+[.4,-.2,.1,-.4][i]))+'</b></li>').join('')+'</ul></div>';
+      parts=box('Speaking',sp,['Fluency','Pronunciation','Grammar','Vocabulary'])+box('Writing',wr,['Grammar','Vocabulary','Coherence','Task response'])}
+    else if(KIND==='ai'){parts=[['Problem Solving',.5],['Culture Fit',-.9],['Customer Experience Excellence',.2]].map(([n,d])=>{const v=cl(s+d);return '<div class="mpr-part"><div class="h">'+n+'<em>'+f1(v)+'/10</em></div></div>'}).join('')}
+    else{parts='<div class="mpr-part"><div class="h">Work Safety<em>'+(r.pts||48)+' / '+(r.max||60)+' pts</em></div><ul><li><span>Statements answered</span><b>12 of 12</b></li></ul></div>'}
+    const tips={lang:['Vary your sentence structure to make your answers more engaging.','Use linking words (however, therefore, for example) to connect your ideas.','Speak at a steady pace and pause between ideas.'],
+      ai:['Problem solving: suggest short-term workarounds when a full fix isn’t possible.','Culture fit: name the specific parts of the work environment you like and why.','Customer experience: describe each investigation step and how you keep the customer updated.'],
+      quiz:['Review the emergency process for your usual work area.','Report near misses so the team can prevent future incidents.']}[KIND];
+    $('mpr-body').innerHTML='<div class="mpr-bc">Skills Center <span>›</span> <b>'+esc(NAME)+'</b></div>'+
+     '<div class="mpr-top"><img src="media/7968d3006f68.webp" alt=""><div><p class="mpr-k">Your result</p><h1>Interview complete — here’s your result</h1><p class="sub">'+esc(NAME)+'</p>'+
+     '<div class="mpr-tiles">'+(r.time&&r.time!=='0:00'?'<div class="mpr-tile"><span>Completion Time</span><b>'+esc(r.time)+'</b></div>':'')+'<div class="mpr-tile g"><span>Overall Score</span><b>'+overall+'</b></div></div>'+
+     (canRetake?'<div class="mpr-alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc6803" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><div><b>You can retake this interview once</b><p>Only your retake result will be recorded. This is your only retake.</p></div></div>':'')+
+     '</div></div>'+
+     '<div class="mpr-card"><h3>Skills breakdown</h3><p class="d">How you did in each part of the interview.</p><div class="mpr-parts">'+parts+'</div></div>'+
+     '<div class="mpr-card"><h3>Feedback</h3><p class="d">Tips from Hallo to help you improve.</p><ul class="mpr-tips">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'+
+     '<div class="mpr-btns">'+(canRetake?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>';
+    $('mpr-body').querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
+    const rb=$('mpr-rt');if(rb)rb.onclick=()=>$('rt-m').classList.add('on');
+  }
+  $('rt-go').onclick=()=>{const u=new URL(location.href);u.searchParams.set('retake','1');u.hash='';location.href=u.toString()};
+  /* chain on top of show(): auto-advance after Hallo finishes */
+  let cur='';const sh=window.show;
+  window.show=function(id){cur=id;document.body.classList.toggle('mpv',['proc','result','notready'].indexOf(id)>=0);
+    if(id==='result')render();
+    const out=sh.apply(this,arguments);
+    if(id==='done'){setTimeout(()=>{if(cur!=='done')return;if(ST.out){location.href=LOGIN;return}show('proc')},ST.fast?600:1500)}
+    if(id==='proc'){setTimeout(()=>{if(cur!=='proc')return;show(window.DEMO_NOTREADY?'notready':'result')},ST.fast?900:3000)}
+    if(id==='ended'){setTimeout(()=>{if(cur==='ended')exit()},ST.fast?900:2500)} /* Hallo ended the test → Skills Center result (Ended for cheating) */
+    return out};
+})();
+</script>
+
 </body></html>
