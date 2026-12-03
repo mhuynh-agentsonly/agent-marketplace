@@ -956,6 +956,11 @@ body.mpv .topnav{display:flex !important}
 .mpr-es p{margin:4px 0 0;max-width:512px;font-size:14px;line-height:20px;color:#6b7280}
 .mpr-es .es-c{display:flex;flex-direction:column;align-items:center;gap:8px}
 @media(max-width:760px){.mpr-content{padding:48px 16px}.mpr-ld{flex-direction:column}.mpr-pl{width:auto}.mpr-sep{display:none}.mpr-sub{width:100%}.mpr-es img{width:260px;height:auto}}
+
+/* sub-score tiles: 3 per row as Figma */
+.mpr-subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mpr-subs .mpr-sub{width:auto}
+@media (max-width:760px){.mpr-subs{grid-template-columns:1fr}}
 </style>
 <section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><img src="media/7968d3006f68.webp" alt=""><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
 <section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><img src="media/fe7d7c5e7a8c.svg" alt="" width="120" height="120" style="width:120px;height:120px;margin:0"><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
