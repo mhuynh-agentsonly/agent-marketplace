@@ -20,6 +20,7 @@ button{font-family:inherit}
 /* buttons (Hallo shape, Marketplace green) */
 .hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:320px;max-width:100%;height:56px;padding:0 36px;border:0;border-radius:999px;background:var(--btn);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:background .15s}
 .hbtn:hover{background:var(--btn-d)}
+.hbtn.hbtn-skip{width:72px;height:44px;padding:0;font-size:15px;font-weight:600} /* 3 Dec: Hallo Skip is a small pill (Krati build) */
 .hbtn[disabled]{cursor:default;color:rgba(255,255,255,.4);background:var(--btn)}
 .hbtn.busy{color:transparent;position:relative;pointer-events:none}
 .hbtn.busy::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;border:3px solid rgba(255,255,255,.95);border-right-color:transparent;animation:spin .8s linear infinite}
@@ -566,7 +567,7 @@ function topTab(){$('t-top').innerHTML=`<div class="tabbar">Language Assessments
 function topDots(n,cur){$('t-top').innerHTML=`<div class="dots">${Array.from({length:n},(_,i)=>`<span class="${i<cur?'d':i===cur?'':'f'}"><i></i>${i+1}</span>`).join('')}</div>`}
 const tipsHtml=a=>'<ul class="tips">'+a.map(t=>t[0]==='!'?`<li class="red">${t.slice(1)}</li>`:`<li>${t}</li>`).join('')+'</ul>';
 async function typeInto(el,text,tok){for(let i=1;i<=text.length;i+=2){if(tok!==ST.tok)return false;el.textContent=text.slice(0,i);await sleep(ST.fast?2:14)}el.textContent=text;return true}
-async function video(title,tok){topTab();card(`<h2>Assessment Instructions (${title})</h2><video class="vid" id="ins-v" src="${VIDEO}" controls autoplay playsinline></video><div class="ctr"><button class="hbtn" id="b-go" type="button">Skip</button></div>`);
+async function video(title,tok){topTab();card(`<h2>Assessment Instructions (${title})</h2><video class="vid" id="ins-v" src="${VIDEO}" controls autoplay playsinline></video><div class="ctr"><button class="hbtn hbtn-skip" id="b-go" type="button">Skip</button></div>`);
  $('b-go').onclick=()=>act('go');const r=await waitAct();const v=$('ins-v');if(v){try{v.pause()}catch(e){}v.removeAttribute('src');v.load()}return tok===ST.tok&&r!=='cancel'}
 async function partIntro(o,tok){topTab();
  card(`<h2>${o.title}</h2><div class="intro"><span id="ty"></span>${o.rec?`<br><b>Recommended Words: ${o.rec}</b>`:''}</div><div class="tips-h">Tips</div>${tipsHtml(o.tips)}<div class="grow"></div>
@@ -937,7 +938,16 @@ body.mpv .topnav{display:flex !important}
     return r}
   const f1=x=>(Math.round(x*10)/10).toFixed(1);
   const cl=x=>Math.max(1,Math.min(10,x));
-  function render(){const r=rec();const s=+r.score||0;
+  function renderEnded(){const canRetake=!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
+    $('mpr-body').innerHTML='<div class="mpr-bc">Skills Center <span>›</span> <b>'+esc(NAME)+'</b></div>'+
+     '<div class="mpr-top"><img src="media/e16a1ab2729e.webp" alt=""><div><p class="mpr-k">Your result</p><h1>Your interview ended early</h1><p class="sub">'+esc(NAME)+'</p>'+
+     '<div class="mpr-alert" style="border-color:#fecdca;background:#fef3f2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div><b>Not scored</b><p>Hallo ended this interview because of proctoring warnings, so there’s no score.'+(canRetake?' You can retake it once.':'')+'</p></div></div>'+
+     '</div></div>'+
+     '<div class="mpr-btns">'+(canRetake?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>';
+    $('mpr-body').querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
+    const rb=$('mpr-rt');if(rb)rb.onclick=()=>$('rt-m').classList.add('on');
+  }
+  function render(){if(window.IV_ENDED)return renderEnded();const r=rec();const s=+r.score||0;
     const overall=r.cefr?r.cefr+' ('+f1(s)+')':f1(s)+'/10';
     const canRetake=r.rec==='nohire'&&!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
     let parts='';
@@ -967,8 +977,8 @@ body.mpv .topnav{display:flex !important}
     if(id==='result')render();
     const out=sh.apply(this,arguments);
     if(id==='done'){setTimeout(()=>{if(cur!=='done')return;if(ST.out){location.href=LOGIN;return}show('proc')},ST.fast?600:1500)}
-    if(id==='proc'){setTimeout(()=>{if(cur!=='proc')return;show(window.DEMO_NOTREADY?'notready':'result')},ST.fast?900:3000)}
-    if(id==='ended'){setTimeout(()=>{if(cur==='ended')exit()},ST.fast?900:2500)} /* Hallo ended the test → Skills Center result (Ended for cheating) */
+    if(id==='proc'){setTimeout(()=>{if(cur!=='proc')return;show(window.DEMO_NOTREADY&&!window.IV_ENDED?'notready':'result')},ST.fast?900:3000)}
+    if(id==='ended'){window.IV_ENDED=true;setTimeout(()=>{if(cur!=='ended')return;if(ST.out){location.href=LOGIN;return}show('proc')},ST.fast?900:2500)} /* 3 Dec: Hallo ended the test → Processing → instant Not scored (one retake, like Don’t hire) */
     return out};
 })();
 </script>
