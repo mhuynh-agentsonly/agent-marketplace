@@ -883,40 +883,74 @@ addEventListener('keydown',e=>{if(e.key==='Escape')xClose()});
 <style id="ending-css">
 /* ===== 3 Dec: end of interview — Hallo finishes → Marketplace Processing → Instant result (like Typeform/AAS) ===== */
 body.mpv .topnav{display:flex !important}
-.mpr{font-family:'DM Sans',sans-serif;color:#111827;background:#fff;min-height:calc(100vh - 80px);padding:32px 24px 72px}
+:root{--tile-blue:url(media/4690420ef5d1.webp);--tile-green:url(data:image/webp;base64,UklGRloMAABXRUJQVlA4WAoAAAAwAAAAKwEA3wAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBI1QIAAA2ga9u2adtqbR1e21b0bNu2Gdk/YCO64bNt27Zt28buwVoHL5uPOyImgIF3dHV0UAJD6/ffWvypI2ZOmTx3xKgiIN98+t4H7370y6BNXH+J0SNaFMMxU+b5zUeP3/f9oAzbfMMvKIsyfbFF5w6/8KZBGHfqz6FAdk9ZYo/nFn45gKHrHU2prHoOnbvwhT/6M3bH5SiYXZtueOE9/Ri2wzjK5oo7XnlvX6usRulc7KCTX22adRjlc8Hux/1UG3UYBdQN55z6O7Dn7yWEEWs//wbMXi5FhOWG3Q+rf04Z7d3+aoYtSSld6WtmjSwm7MnU4cXE1TtmtYoJs7umUk67qpEFhc7RJaXt/7b/2/5v+7/t/7b/2/5v+7/t/7b/2/5v+7/t//9YT6ujoPzx+aSC8vtnUwrKb+/O6C4myeetScXkUd75dlHLSLic9z9asquM+NVD/HHP/JklJHL3SHjkp9W1eES+v6GCX07bq5viabinB+CZu/bvIpYNeP0mGo9aarNUFM3QOmdo00+nrLcSRGKRiJjzfqDP5y/eaREEKY2RKHDxo/T9x91XHTS/SkMsB1Hq+e3Cx+n33cccuOp4IFQUwogRjG+d/T0DfO+oKVst2inSGIQIQSIBIRghQrAWbAgSAzYFCSAEhNgUCRIhCAGESMCmSLAWiUQiBCTGWjD2LwKxFpuCxNgUhAhBIgEhGCFCsBYEJFTBfHrnw10M+IurH5y++dIVBEHqMVWCUeoGCQJCBIgQFARpjpKKCKlCRCCIIPUIRDBBQYgNkirUpS6piCCINEfqEYgIQSIIBBEgFQRB6jFVIlHqBgkCQgSIEAT55oa7hjKYv7x4160/b7fhzG7qEQSikT5TAVKPqYjSKAQRCIIBQaKp6NNEINYEMBUYI5F6EBAbACNAqlTU04eBGKoYhCCCMRg0RpBART2CQDQVfaYCpB5TEaVR+OHFyx8YUdFPAFZQOCCOBwAAkDAAnQEqLAHgAD5JIo9FoqIhEzjEmCgEhLO3R4XglrXl4vVP2+O2SKgZlPkqeaH2u919KXiPdQLzJ+cnptnoS+W5+0fxG/tj+3ftSuT0AJpEqHkrNzIY4V9voLEovucO1BehlIcOS2Gm+Bya2TtgzcR41aedgattPI7nRfOBQbo/XH2ymmEp0NP1fGJszq6xOji1ZagepXxJchcnviTioBVmyXhJOVkwOB5Jg2gKqwGdhNHQMobzdFIpazyY+/sPKqU4yB68SiSBKicJgggV+cW+RBcGjMy+/O+V0+7v+qR0UZuLMylx0G377BINU2jN8mBrMwFxRBU9GfCUfbVK28eoqUU4ozMuC2V9H/xbl9WuB+JdBul6MzMzJJLWuoq3HQMtFriaPJWu0l3x31HFVVjYSphmZkklrUS/Mba6fW17MKse0GPjawyrBMrF5fmYklEojjFadC+4D4eaKdnjsdvvr3T0KBO9lNYezTCnbT87y8ogQXwIjVz8hta+heii7Zr/N7z2GSCEKQJgAAD+9wF0TND350xVqmxDAYS+P+fsVS7N9z4d8/+hpdH8csLuvE9SqP/ae6APui6TssdvJda+wrVZcLqjPPF92J3JKKsTmO1KR1NrhlybHV27+J+48iIfxf9HnhuVbI9ebV50wLTXR5AMGeq0Blelio5+nBjJtsjKqLZRvJvqdD0UsT/f0BP0+CflNoRtb4aUJUZUiBBN8O7+wrojtTzaur1kdEFPfDH4Kd+Ihn8JJOp58/htL3u7fLTn0zPImCNJ//NejaLaM86hbR9sUXQ5KYREoUOXodxoN+HO5fxz7qBJJkFMvgh0cKuLFDklabcDXkuWWU1khmiCuA+XFT48mSJSx6a1OPoypkGxTpsjfI342E1M8WLijsFKLaWUmKLW0COet60nvg47dQ8cmbl2etvJInXwYgoL5bytdjJpLf3FIMFIwyHXLe4MA3S6OynNvibVchrNhGFkFX/e8PJ1nk2e/UNDCHb8RRlRylIdDSosevuP/Kn/3Z7QjeemSF12uurbYt7K6F2zJ91iwudPKnZq2LbuUnpP46OO+hb9VKVgvAorqK+Uu51ikU2qURD1wB27ugNIKtGfGldP4mLD5kXDpFUmbb2Es0O5nyxMp4AHk+dFijF1MyS0smmGtp2NJiz+/vpwnRTJroGnmSJEpYPzY8epYgPG+ap4c0e5xo110Q+dxmTveHsQj3wXwKSm863rrX7u0dELNPb9FPyabNIyIyNbdyhkdWphi778F19LCM38kfOsmrDXxKay3umvPAESSiSS49FGTTQe5gvuJPMYpfQu3wapNvX05t7+VPCBgKawYtxma4Y6lt3ku2aZledgHivAlQQPVzGKRB0ySJJWq+rLu+oTvY2UQpKmgoIInXDG2MGKhLjdHQnusQMDrkAuupl3frhysQURikdhjMC/Jj3PO7Qa76LYBzt+5vwgGBI69lAnkAbS6VwKG4uu6jnonpcdI7cFCKTDa2gaYDkcpqAt57F4iEzAsrOhcdijrEDwF4W9YzJwYAuc8Clij+kwlObeMzLvtwQkxjyfWbSOoixoqYnHjL0GIuBPhtKkzQcUrsu+REJQWx8/13dv5gUmXvy/Ud0xUEBJOfSPyXxI4GPzm6Ob0ZQPhKVwCDuo3MYuH0ct5AXxl9Cndy+Arg8gpK5RKNh7GqWfe7wsdV838dsN9kFK9e6X+aALAQYbzagH3TUawLgcyLR17FQdOCyyfwQFqABEdxTSwq/UQOdYwNVWh0SCaglM2VjvgHskcheIv+rqjtehQpcVJP8R+uj29+gDOZ4nOkPv+Jyvw11P3Ersq/FzlmrWOpgl2PUHpxMDUqytmT1/JtaHYLDe/HZAhrNyRmaBReowhtznH/i5Fc+CWdwwbchcSn4+BCFyoFf0SfOEI0YyMppQ1EVopoTFproUYQpcEgYUQkRACZCifzq5k+Fy3yfNxoc3vPe5kYeZAIaJpujQIk+Fh1HLyGPO7/4jYYVqFVvJ5EXVCCjttRuCboajSKayfefrsWHeFFVgHTQJrd4A4fcWcQSdQOBb0eXZg1FtAuUC0dLNQo4PGQJozSECpTnh/R2FSzkKqljM5ru50WbhGs1gi9IYD5Mu/t5I2AYphg8mQnIEXN9Ch4a6R/VJijzzTh6Exw5ZCXQWj/zL9eZmPrc8rAd1WfWYxUtDI6FOoP4Fk/I8LCeSMwCgf/Jn79ZFXR+6pSwqdoMNta+k9eu9e5JZJ9dCyW82QgrFZxDzEg5kTWxbf5Y2lC4j1uA1FAadCOXKkT6Y1hLmY/7v8QGxse9edNZPhcf/VdPLCexDdJkcbGDIF/5QNZun6VvECSIYx8eX6eYcZGAtbXF8EDEMq5tLu5d++uqm4s3o0oSNTDoYIvRuMJu++SSlp6h2QGzj3xv/Upfj+2lPNv9zFWsCFRLKXAYsYxhTGJmetZUxzYQJz1rr0hi/tqmQ2MYOIARUQFtcaX+BiTuUw9FyQ+oyspsVGQTxplm3/SgXrFbXbsYhFSDnAzrTS03LXxC2CiSO3CPn3NVZji8E+pKSfc2ThvqOr6xCoAA=)}
+/* Figma 5Q9Y AI Interview/19, 19a, 20, 20b, 20c (3 Dec) */
+.mpr{font-family:'DM Sans',sans-serif;color:#030712;background:#f9fafb;min-height:calc(100vh - 80px);padding:32px 24px 72px;box-sizing:border-box}
 .mpr-in{max-width:1084px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
-.mpr-bc{font-size:14px;color:#6b7280;display:flex;gap:8px;align-items:center}.mpr-bc b{color:#111827;font-weight:500}
-.mpr-proc{min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-family:'DM Sans',sans-serif;padding:24px}
-.mpr-proc img{width:220px;height:auto}
-.mpr-proc h2{margin:0;font-size:24px;font-weight:600}.mpr-proc p{margin:0;color:#4b5563;font-size:15px;max-width:440px;line-height:1.5}
-.mpr-spin{width:28px;height:28px;border-radius:50%;border:3px solid #d1fae5;border-top-color:#009170;animation:spin .9s linear infinite}
-.mpr-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;width:100%;max-width:600px;margin:0 auto}.mpr-top>div{width:100%}.mpr-top .mpr-tiles{justify-content:center}.mpr-top .mpr-alert{text-align:left;max-width:none}.mpr-top .mpr-btns{margin-top:24px}
+.mpr-bc{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500}
+.mpr-bc a{color:#007460;text-decoration:none}.mpr-bc a:hover{text-decoration:underline}.mpr-bc span{color:#030712}.mpr-bc svg{color:#9ca3af;flex:none}
+.mpr-content{background:#fff;border-radius:16px;padding:96px 32px;display:flex;flex-direction:column;align-items:center;gap:64px}
+.mpr-top{width:100%;max-width:600px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.mpr-k{margin:0;font-size:16px;line-height:22px;font-weight:500;color:#344054}
+.mpr-top h1{margin:0;font-size:30px;line-height:36px;font-weight:700;color:#374151}
 .mpr-top img{width:150px;height:150px;object-fit:contain;flex:none}
-.mpr-k{font-size:14px;color:#6b7280;margin:0 0 6px}
-.mpr-top h1{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.3}
-.mpr-top .sub{margin:0 0 20px;color:#4b5563;font-size:15px}
-.mpr-tiles{display:flex;gap:16px;flex-wrap:wrap}
-.mpr-tile{min-width:150px;border-radius:12px;padding:14px 18px;background:#eef4ff}.mpr-tile.g{background:#ecfdf3}
-.mpr-tile span{display:block;font-size:13px;color:#4b5563}.mpr-tile b{display:block;font-size:24px;font-weight:600;margin-top:4px}
-.mpr-alert{display:flex;gap:12px;border:1px solid #fedf89;background:#fffcf5;border-radius:12px;padding:14px 16px;margin-top:20px;max-width:640px}
-.mpr-alert b{display:block;font-size:14px}.mpr-alert p{margin:2px 0 0;font-size:14px;color:#4b5563}
-.mpr-card{border:1px solid #e5e7eb;border-radius:16px;padding:24px}
-.mpr-card h3{margin:0 0 4px;font-size:18px;font-weight:600}.mpr-card .d{margin:0 0 20px;color:#6b7280;font-size:14px}
-.mpr-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.mpr-part{background:#f9fafb;border-radius:12px;padding:16px}
-.mpr-part .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:10px}
-.mpr-part .h em{font-style:normal;font-size:20px}
-.mpr-part ul{list-style:none;margin:0;padding:0;font-size:14px;color:#4b5563}.mpr-part li{display:flex;justify-content:space-between;padding:4px 0}
-.mpr-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
-.mpr-tips li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:#374151}.mpr-tips li::before{content:"💡";flex:none}
-.mpr-btns{display:flex;gap:12px;justify-content:center}
-.mpr-btn{height:40px;padding:0 18px;border-radius:999px;font:500 14px 'DM Sans',sans-serif;cursor:pointer;border:1px solid transparent}
-.mpr-btn.pri{color:#fff;background:linear-gradient(99deg,#009170 29%,#3538CD 134%)}
-.mpr-btn.sec{background:#ecfdf3;color:#007460;border-color:#ecfdf3}
-@media(max-width:760px){.mpr-top img{width:120px;height:120px}}
+.mpr-tiles{display:flex;gap:16px;justify-content:center}
+.mpr-tile{width:130px;height:100px;box-sizing:border-box;padding:8px 18px 8px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--tile-blue) center/100% 100% no-repeat}
+.mpr-tile small{display:block;font-size:12px;line-height:16px;font-weight:700;color:#3730a3;white-space:nowrap}
+.mpr-tile b{display:block;font-size:24px;line-height:32px;font-weight:700;color:#4338ca;white-space:nowrap}
+.mpr-tile.green{background-image:var(--tile-green)}.mpr-tile.green small{color:#00393f}.mpr-tile.green b{color:#007460}
+.mpr-alert{width:100%;box-sizing:border-box;text-align:left;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.mpr-alert.d{background:#fef2f2;border-color:#ef4444}
+.mpr-al-h{display:flex;align-items:center;gap:12px}.mpr-al-h svg{flex:none}
+.mpr-al-h b{font-size:16px;line-height:22px;font-weight:500;color:#030712}
+.mpr-alert p{margin:0;padding-left:28px;font-size:14px;line-height:20px;color:#374151}
+.mpr-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mpr-btn{height:36px;padding:8px 16px;border-radius:999px;font:500 14px/20px 'DM Sans',sans-serif;cursor:pointer;border:1px solid transparent;box-sizing:border-box;white-space:nowrap}
+.mpr-btn.pri{color:#f9fafb;background:linear-gradient(99deg,#009170 29%,#3538CD 134%)}.mpr-btn.pri:hover{filter:brightness(1.06)}
+.mpr-btn.sec{background:#fff;color:#007460;border-color:#5fceb1}.mpr-btn.sec:hover{background:#e9fef9}
+.mpr-btn.md{height:40px;border-radius:8px;font-size:16px;line-height:22px}
+.mpr-card{background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:24px}
+.mpr-card h3{margin:0;font-size:18px;line-height:28px;font-weight:500;color:#030712}
+.mpr-card .d{margin:4px 0 0;font-size:14px;line-height:20px;color:#374151}
+.mpr-ld{display:flex;gap:24px;align-items:stretch}
+.mpr-pl{width:220px;flex:none;display:flex;flex-direction:column;gap:4px}
+.mpr-pi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;border:1px solid transparent;background:none;font:400 14px/20px 'DM Sans',sans-serif;color:#030712;cursor:pointer;text-align:left}
+.mpr-pi b{font-weight:700}.mpr-pi:hover{background:#f9fafb}
+.mpr-pi.on{background:#e9fef9;border-color:#5fceb1;color:#007460}
+.mpr-sep{width:1px;background:#e5e7eb;flex:none}
+.mpr-dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:40px}
+.mpr-dt[hidden]{display:none}
+.mpr-pr{display:flex;flex-direction:column;gap:24px}
+.mpr-ss{display:flex;flex-direction:column;gap:16px}
+.mpr-sc{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mpr-sc .v{display:inline-flex;align-items:center;gap:4px;font-size:30px;line-height:36px;font-weight:700;color:#374151}.mpr-sc .v svg{color:#6b7280}
+.mpr-badge{background:#f3f4f6;border-radius:999px;padding:4px 16px;font-size:14px;line-height:20px;font-weight:500;color:#374151;white-space:nowrap}
+.mpr-desc{margin:0;font-size:14px;line-height:20px;color:#6b7280}
+.mpr-h4{margin:0;font-size:16px;line-height:22px;font-weight:700;color:#374151}
+.mpr-subs{display:flex;flex-wrap:wrap;gap:12px}
+.mpr-sub{width:248px;box-sizing:border-box;background:#f9fafb;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.mpr-sub small{font-size:12px;line-height:16px;color:#6b7280}
+.mpr-sub .vr{display:flex;align-items:center;gap:8px}.mpr-sub .vr b{font-size:16px;line-height:22px;font-weight:700;color:#030712}.mpr-sub .vr i{font-style:normal;font-size:12px;line-height:16px;font-weight:500;color:#374151;background:#f3f4f6;border-radius:999px;padding:0 8px}
+.mpr-bar{height:6px;border-radius:999px;background:#f3f4f6;overflow:hidden}.mpr-bar>i{display:block;height:100%;background:#4f46e5;border-radius:999px}
+.mpr-qa{display:flex;flex-direction:column;gap:16px}
+.mpr-q{max-width:760px;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.mpr-q p{margin:0;font-size:14px;line-height:20px;color:#030712}.mpr-q p b{font-weight:500}
+.mpr-quote{background:#f9fafb;border-left:3px solid #9ca3af;border-radius:0 8px 8px 0;padding:12px 16px;font-size:14px;line-height:20px;color:#030712;white-space:pre-line}
+.mpr-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mpr-tips li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:#374151;max-width:760px}.mpr-tips svg{flex:none;margin-top:2px;color:#374151}
+.mpr-pcard{background:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:24px;min-height:700px;box-sizing:border-box}
+.mpr-ph{margin:0;font-size:18px;line-height:28px;font-weight:500;color:#030712}
+.mpr-es{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mpr-es.fill{flex:1;justify-content:center;gap:24px}
+.mpr-es img{width:357px;height:238px;object-fit:contain}
+.mpr-es h2{margin:0;font-size:18px;line-height:28px;font-weight:500;color:#030712}
+.mpr-es h3{margin:0;font-size:16px;line-height:22px;font-weight:500;color:#030712}
+.mpr-es p{margin:4px 0 0;max-width:512px;font-size:14px;line-height:20px;color:#6b7280}
+.mpr-es .es-c{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media(max-width:760px){.mpr-content{padding:48px 16px}.mpr-ld{flex-direction:column}.mpr-pl{width:auto}.mpr-sep{display:none}.mpr-sub{width:100%}.mpr-es img{width:260px;height:auto}}
 </style>
-<section class="scr" id="s-proc"><div class="mpr-proc"><img src="media/7968d3006f68.webp" alt=""><div class="mpr-spin" aria-hidden="true"></div><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes a few seconds.</p></div></section>
-<section class="scr" id="s-notready"><div class="mpr-proc"><img src="media/e16a1ab2729e.webp" alt=""><h2>Your result isn’t ready yet</h2><p>Hallo is still scoring your interview. Your score will show in Skills Center as soon as it’s ready.</p><div class="mpr-btns" style="margin-top:8px"><button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div></div></section>
+<section class="scr" id="s-proc"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard" style="align-items:center"><p class="mpr-ph" style="align-self:stretch" data-iv-name></p><div class="mpr-es"><img src="media/7968d3006f68.webp" alt=""><h2>Hang tight, we’re getting your result</h2><p>Hallo is scoring your interview. This usually takes under a minute, and your result will open automatically.</p></div></div></div></div></section>
+<section class="scr" id="s-notready"><div class="mpr"><div class="mpr-in"><div class="mpr-pcard"><p class="mpr-ph" data-iv-name></p><div class="mpr-es fill"><div class="es-c"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#f9fafb"/><path d="M34 50 60 39l26 11-26 11z" fill="#e4e7ec"/><path d="M34 50v27l26 12V61z" fill="#d0d5dd"/><path d="M86 50v27L60 89V61z" fill="#98a2b3"/><path d="M34 50 24 61l26 12 10-12z" fill="#f2f4f7" stroke="#d0d5dd"/><path d="M86 50l10 11-26 12-10-12z" fill="#f2f4f7" stroke="#d0d5dd"/></svg><div><h3>Your result isn’t ready yet</h3><p>Your interview is saved. Hallo is still scoring it, and your result will show in Skills Center as soon as it’s ready.</p></div></div><div><button class="mpr-btn sec md" type="button" data-back>Back to Skills Center</button></div></div></div></div></div></section>
 <section class="scr" id="s-result"><div class="mpr"><div class="mpr-in" id="mpr-body"></div></div></section>
 <div class="xm-bd" id="rt-m" onclick="if(event.target===this)this.classList.remove('on')"><div class="xm" role="dialog" aria-modal="true" aria-labelledby="rt-h">
   <button class="xm-x" type="button" aria-label="Close" onclick="document.getElementById('rt-m').classList.remove('on')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -938,35 +972,59 @@ body.mpv .topnav{display:flex !important}
     return r}
   const f1=x=>(Math.round(x*10)/10).toFixed(1);
   const cl=x=>Math.max(1,Math.min(10,x));
-  function renderEnded(){const canRetake=!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
-    $('mpr-body').innerHTML='<div class="mpr-bc">Skills Center <span>›</span> <b>'+esc(NAME)+'</b></div>'+
-     '<div class="mpr-top"><img src="media/3e27862797d8.webp" alt=""><div><p class="mpr-k">Your result</p><h1>Your interview ended early</h1><p class="sub">'+esc(NAME)+'</p>'+
-     '<div class="mpr-alert" style="border-color:#fecdca;background:#fef3f2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div><b>Not scored</b><p>Hallo ended this interview because of proctoring warnings (for example leaving full screen or switching tabs), so it wasn’t scored.'+(canRetake?' You can retake this interview once.':'')+'</p></div></div>'+
-     '<div class="mpr-btns">'+(canRetake?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>'+'</div></div>';
-    $('mpr-body').querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
+  const IC={
+    chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+    info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    shield:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#030712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+    bulb:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+    help:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'};
+  document.querySelectorAll('[data-iv-name]').forEach(e=>e.textContent=NAME);
+  const crumb=()=>'<nav class="mpr-bc" aria-label="Breadcrumb"><a href="#" data-back>Skills Center</a>'+IC.chev+'<span>'+esc(NAME)+'</span></nav>';
+  const alertBox=(d,title,desc)=>'<div class="mpr-alert'+(d?' d':'')+'" role="'+(d?'alert':'status')+'"><div class="mpr-al-h">'+(d?IC.shield:IC.info)+'<b>'+title+'</b></div><p>'+desc+'</p></div>';
+  const btns=rt=>'<div class="mpr-btns">'+(rt?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>';
+  const topBox=(img,h,inner,rt)=>'<div class="mpr-content"><div class="mpr-top"><p class="mpr-k">Your result</p><h1>'+h+'</h1><img src="'+img+'" alt="">'+inner+'</div>'+btns(rt)+'</div>';
+  function wire(){const b=$('mpr-body');
+    b.querySelectorAll('[data-back]').forEach(x=>x.onclick=e=>{e.preventDefault();backTo()});
     const rb=$('mpr-rt');if(rb)rb.onclick=()=>$('rt-m').classList.add('on');
+    b.querySelectorAll('.mpr-pi').forEach(p=>p.onclick=()=>{b.querySelectorAll('.mpr-pi').forEach(q=>{q.classList.toggle('on',q===p);q.setAttribute('aria-selected',q===p)});
+      b.querySelectorAll('.mpr-dt').forEach(d=>d.hidden=d.dataset.p!==p.dataset.p)});}
+  function renderEnded(){const canRetake=!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
+    $('mpr-body').innerHTML=crumb()+topBox('media/3e27862797d8.webp','Your interview ended early',
+      alertBox(true,'Not scored','Hallo ended this interview because of proctoring warnings (for example leaving full screen or switching tabs), so it wasn’t scored.'+(canRetake?' You can retake this interview once.':'')),canRetake);
+    wire();
   }
+  const cefrOf=x=>x>=8.5?'C1':x>=7?'B2':x>=5.5?'B1':'A2';
+  const cefrDesc={C1:'Advanced: talks about complex work topics fluently and precisely.',B2:'Upper intermediate: talks about work topics with some fluency.',B1:'Intermediate: handles familiar work topics with some hesitation.',A2:'Elementary: uses simple phrases on familiar topics.'};
+  const actfl={C1:'Superior',B2:'Advanced Low',B1:'Intermediate High',A2:'Intermediate Low'};
+  const qa=list=>'<div class="mpr-qa"><p class="mpr-h4">Your answers ('+list.length+')</p>'+list.map((x,i)=>'<div class="mpr-q"><p><b>Q'+(i+1)+'.</b> '+esc(x[0])+'</p><div class="mpr-quote">'+esc(x[1])+'</div></div>').join('')+'</div>';
   function render(){if(window.IV_ENDED)return renderEnded();const r=rec();const s=+r.score||0;
     const overall=r.cefr?r.cefr+' ('+f1(s)+')':f1(s)+'/10';
     const canRetake=r.rec==='nohire'&&!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
-    let parts='';
-    if(KIND==='lang'){const sp=cl(s+.3),wr=cl(s-.3),c=x=>x>=8.5?'C1':x>=7?'B2':x>=5.5?'B1':'A2';
-      const box=(t,v,l)=>'<div class="mpr-part"><div class="h">'+t+'<em>'+(isLang?c(v)+' ('+f1(v)+')':f1(v)+'/10')+'</em></div><ul>'+l.map((n,i)=>'<li><span>'+n+'</span><b>'+f1(cl(v+[.4,-.2,.1,-.4][i]))+'</b></li>').join('')+'</ul></div>';
-      parts=box('Speaking',sp,['Fluency','Pronunciation','Grammar','Vocabulary'])+box('Writing',wr,['Grammar','Vocabulary','Coherence','Task response'])}
-    else if(KIND==='ai'){parts=[['Problem Solving',.5],['Culture Fit',-.9],['Customer Experience Excellence',.2]].map(([n,d])=>{const v=cl(s+d);return '<div class="mpr-part"><div class="h">'+n+'<em>'+f1(v)+'/10</em></div></div>'}).join('')}
-    else{parts='<div class="mpr-part"><div class="h">Work Safety<em>'+(r.pts||48)+' / '+(r.max||60)+' pts</em></div><ul><li><span>Statements answered</span><b>12 of 12</b></li></ul></div>'}
+    let parts=[];
+    if(KIND==='lang'){const sp=cl(s+.1),wr=cl(s-.2);
+      const lp=(name,v,subs,tip,ans)=>({name,score:f1(v),body:(()=>{const c=cefrOf(v);
+        return '<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+f1(v)+'/10 '+IC.help+'</span><span class="mpr-badge">CEFR '+c+'</span><span class="mpr-badge">ACTFL: '+actfl[c]+'</span><span class="mpr-badge">Alt. CEFR: '+c+'.0 – '+c+'.1</span></div><p class="mpr-desc">'+cefrDesc[c]+'</p></div>'+
+        '<div class="mpr-ss"><p class="mpr-h4">Detailed skills</p><div class="mpr-subs">'+subs.map((n,i)=>{const x=cl(v+[-.2,.1,-.3,.3,0][i%5]);return '<div class="mpr-sub"><small>'+n+'</small><div class="vr"><b>'+f1(x)+'</b><i>'+cefrOf(x)+'</i></div><div class="mpr-bar"><i style="width:'+Math.round(x*10)+'%"></i></div></div>'}).join('')+'</div>'+
+        alertBox(false,'Tip from Hallo',tip).replace('mpr-al-h">'+IC.info,'mpr-al-h">'+IC.bulb)+'</div></div>'+qa(ans)})()});
+      parts=[lp('Speaking',sp,['Grammar','Vocabulary','Coherence','Fluency','Pronunciation'],'Vary sentence openings to sound more natural.',[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.'],['What do you usually do on weekends?','On weekends I spend time with family and read books.']]),
+             lp('Writing',wr,['Grammar','Vocabulary','Coherence','Task response'],'Use linking words to connect your ideas.',[['Write an email to a customer about a delayed order.','Dear customer,\nWe’re sorry your order is late. It will arrive on Friday, and we’ve refunded the delivery fee.\nBest regards']])]}
+    else if(KIND==='ai'){const rate=x=>x<=2.9?'Bad':x<=4.3?'Poor':x<=6.9?'Okay':x<=8.7?'Good':'Excellent';
+      parts=[['Problem Solving',.5,'The candidate breaks the billing issue into clear steps and checks the facts first.','Suggest short-term workarounds when a full fix isn’t possible.',['How would you handle a customer who was charged twice?','I’d confirm both charges, refund the duplicate and explain when it will show.']],
+             ['Culture Fit',-.9,'To improve culture fit, the candidate should be clearer about the parts of the work environment they like.','Name the specific parts of the work environment you like and why.',['Why do you want to work at TP?','I enjoy helping customers solve problems, and I’ve heard the training here is really good.']],
+             ['Customer Experience Excellence',.2,'The candidate keeps the customer informed but could describe each step in more detail.','Describe each investigation step and how you keep the customer updated.',['A customer says their order never arrived. What do you do?','I’d check the tracking, contact the courier and update the customer within the day.']]]
+        .map(([n,d,desc,tip,q])=>{const v=cl(s+d);return {name:n,score:f1(v),body:'<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+f1(v)+'/10</span><span class="mpr-badge">'+rate(v)+'</span></div><p class="mpr-desc">'+desc+'</p></div>'+alertBox(false,'Tip from Hallo',tip).replace('mpr-al-h">'+IC.info,'mpr-al-h">'+IC.bulb)+'</div>'+qa([q])}})}
+    else{parts=[{name:'Work Safety',score:(r.pts||48)+'/'+(r.max||60),body:'<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+(r.pts||48)+' / '+(r.max||60)+' pts</span><span class="mpr-badge">12 of 12 answered</span></div><p class="mpr-desc">Your answers to the safety statements, scored by Hallo.</p></div></div>'}]}
     const tips={lang:['Vary your sentence structure to make your answers more engaging.','Use linking words (however, therefore, for example) to connect your ideas.','Speak at a steady pace and pause between ideas.'],
       ai:['Problem solving: suggest short-term workarounds when a full fix isn’t possible.','Culture fit: name the specific parts of the work environment you like and why.','Customer experience: describe each investigation step and how you keep the customer updated.'],
       quiz:['Review the emergency process for your usual work area.','Report near misses so the team can prevent future incidents.']}[KIND];
-    $('mpr-body').innerHTML='<div class="mpr-bc">Skills Center <span>›</span> <b>'+esc(NAME)+'</b></div>'+
-     '<div class="mpr-top"><img src="media/df7ec5ff5870.svg" alt=""><div><p class="mpr-k">Your result</p><h1>Interview complete — here’s your result</h1><p class="sub">'+esc(NAME)+'</p>'+
-     '<div class="mpr-tiles">'+(r.time&&r.time!=='0:00'?'<div class="mpr-tile"><span>Completion Time</span><b>'+esc(r.time)+'</b></div>':'')+'<div class="mpr-tile g"><span>Overall Score</span><b>'+overall+'</b></div></div>'+
-     (canRetake?'<div class="mpr-alert" style="border-color:#e5e7eb;background:#f9fafb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>You can retake this interview once</b><p>Only your retake result will be recorded. This is your only retake.</p></div></div>':'')+
-     '<div class="mpr-btns">'+(canRetake?'<button class="mpr-btn sec" type="button" id="mpr-rt">Retake interview</button>':'')+'<button class="mpr-btn pri" type="button" data-back>Go back to Skills Center</button></div>'+'</div></div>'+
-     '<div class="mpr-card"><h3>Skills breakdown</h3><p class="d">How you did in each part of the interview.</p><div class="mpr-parts">'+parts+'</div></div>'+
-     '<div class="mpr-card"><h3>Feedback</h3><p class="d">Tips from Hallo to help you improve.</p><ul class="mpr-tips">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
-    $('mpr-body').querySelectorAll('[data-back]').forEach(b=>b.onclick=backTo);
-    const rb=$('mpr-rt');if(rb)rb.onclick=()=>$('rt-m').classList.add('on');
+    const tiles='<div class="mpr-tiles">'+(r.time&&r.time!=='0:00'?'<div class="mpr-tile"><small>Completion Time</small><b>'+esc(r.time)+'</b></div>':'')+'<div class="mpr-tile green"><small>Overall Score</small><b>'+overall+'</b></div></div>';
+    $('mpr-body').innerHTML=crumb()+
+      topBox('media/df7ec5ff5870.svg','Interview complete — here’s your result',tiles+(canRetake?alertBox(false,'You can retake this interview once','Only your retake result will be recorded. This is your only retake.'):''),canRetake)+
+      '<section class="mpr-card" aria-label="Skills breakdown"><h3>Skills breakdown</h3><div class="mpr-ld"><div class="mpr-pl" role="tablist">'+
+        parts.map((p,i)=>'<button type="button" role="tab" class="mpr-pi'+(i?'':' on')+'" aria-selected="'+(!i)+'" data-p="'+i+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></button>').join('')+
+      '</div><div class="mpr-sep"></div>'+parts.map((p,i)=>'<div class="mpr-dt" data-p="'+i+'"'+(i?' hidden':'')+'>'+p.body+'</div>').join('')+'</div></section>'+
+      '<section class="mpr-card" aria-label="Feedback"><div><h3>Feedback</h3><p class="d">Tips from Hallo to help you improve.</p></div><ul class="mpr-tips">'+tips.map(t=>'<li>'+IC.bulb+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section>';
+    wire();
   }
   $('rt-go').onclick=()=>{const u=new URL(location.href);u.searchParams.set('retake','1');u.hash='';location.href=u.toString()};
   /* chain on top of show(): auto-advance after Hallo finishes */
