@@ -272,6 +272,30 @@ body:has(#s-proc.on) .mpr-nav,body:has(#s-result.on) .mpr-nav,body:has(#s-notrea
 .mpr-nav a{font-size:16px;line-height:24px;color:#1f2937;text-decoration:none;padding:8px 16px;border-radius:8px}
 .mpr-nav a.on{background:#e9fef9;color:#007460}
 .mpr-es img{width:auto;height:auto;max-width:200px;max-height:134px;margin:52px 0}
+
+/* 4 Dec (Mai, open item 1/10): steps before full screen (Welcome, Give permission, Mic & camera check, Language)
+   show Hallo in a 720px framed box under our Exit test bar (Figma 5Q9Y States A2–A5). Instructions + interview go full screen. */
+body.hb{background:#F9FAFB}
+body.hb .xbar{max-width:720px;padding:24px 0 16px}
+body.hb .scr.on{max-width:720px;margin:0 auto 24px;background:#fff;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;min-height:calc(100vh - 116px);box-sizing:border-box;display:flex;flex-direction:column}
+body.hb .scr.on>.page{flex:1;display:flex;flex-direction:column;width:100%;max-width:none;padding:0 0 32px}
+body.hb .lrow{justify-content:flex-end;padding:16px 24px 0;height:auto}
+body.hb .card{border:0;border-radius:0;padding:24px 56px 8px;min-height:0;flex:1}
+.hb-hd{display:none}
+body.hb .hb-hd{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 24px;flex:none}
+body.hb .hb-hd svg.ao-logo{height:28px;width:auto;display:block;margin:0}
+body.hb #s-welcome .hero{height:376px}
+body.hb #s-welcome .hero-in{padding:0 24px}
+body.hb #s-welcome .hero-txt{width:330px;padding:24px 0}
+body.hb #s-welcome .hero h1{font-size:28px;line-height:34px}
+body.hb #s-welcome .hero .sub{font-size:14px;line-height:20px;margin:8px 0 16px}
+body.hb #s-welcome .w-body{max-width:none;padding:24px 0 40px;width:100%}
+body.hb #s-welcome .w-cards{gap:12px}
+body.hb #s-welcome .w-card{padding:16px}
+body.hb #s-welcome .w-row,body.hb #s-welcome .w-card ul{font-size:14px}
+body.hb #s-welcome .w-go .hbtn{width:340px}
+body.hb #s-check .chk{max-width:none}
+body.hb #s-check .msel{width:400px;max-width:100%}
 </style></head>
 <body>
 <div class="topnav"><div class="topnav-in"><span class="brand" aria-label="Agents Only Marketplace"><svg width="58" height="19" viewBox="0 0 58 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -304,6 +328,7 @@ body:has(#s-proc.on) .mpr-nav,body:has(#s-result.on) .mpr-nav,body:has(#s-notrea
   <h3 id="xm-h">Leave this test?</h3><p>Your answers won't be saved and you'll need to start again from the beginning.</p>
   <div class="xm-foot"><button class="xm-keep" type="button" onclick="xClose()">Keep going</button><button class="xm-leave" type="button" onclick="xLeave()">Leave test</button></div></div></div>
 <section class="scr" id="s-welcome">
+  <div class="hb-hd" id="hb-hd"></div>   <!-- 4 Dec: framed box header (Agents Only logo + EN), Figma A2 -->
   <!-- Hero (welcome header + name/email) restored 27 Nov: PO (Pia), Hallo can't hide it; agents type name + email every time -->
   <div class="hero"><img src="media/3b34e1a7a311.jpg" alt=""><div class="lang"><img src="data:image/png;base64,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" alt="language"><button class="cur" type="button" aria-haspopup="listbox"><span class="code">EN</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button><div class="lang-menu" role="listbox"></div></div>
     <div class="hero-in"><div class="hero-txt">
@@ -764,7 +789,7 @@ function xAsk(ctx){var p=document.querySelector('#xm p');if(p)p.textContent=ctx=
 function xClose(){document.getElementById('xm').classList.remove('on')}
 function xLeave(){location.href='skills-center-agent-v2.html#interviews'}
 addEventListener('keydown',e=>{if(e.key==='Escape')xClose()});
-(function(){const sh=window.show;if(typeof sh!=='function')return;window.show=function(id){if(id==='ended')recordIv({ended:true});/* Exit test only before the test starts (Mai 27 Nov): Hallo goes full screen during the test, so no Exit during test, Evaluating or Congratulations */document.body.classList.toggle('no-x',['welcome','perm','check','lang'].indexOf(id)<0);return sh.apply(this,arguments)}})();
+(function(){const sh=window.show;if(typeof sh!=='function')return;window.show=function(id){if(id==='ended')recordIv({ended:true});/* Exit test only before the test starts (Mai 27 Nov): Hallo goes full screen during the test, so no Exit during test, Evaluating or Congratulations */document.body.classList.toggle('no-x',['welcome','perm','check','lang'].indexOf(id)<0);document.body.classList.toggle('hb',['welcome','perm','check','lang'].indexOf(id)>=0);return sh.apply(this,arguments)}})();
 </script>
 <style id="kinds-css">
 /* ===== 27 Nov: three Hallo test types from Skills Center — ?kind=lang (Speaking & Writing, default) | ai (AI interview) | quiz (Likert) ===== */
@@ -1074,4 +1099,6 @@ body.mpv .topnav{display:flex !important}
   if(sec.classList.contains('on')) start();
 })();
 </script>
+<script>/* 4 Dec: framed box header for Welcome — Agents Only logo (copied from the end screen) + the hero's EN selector */
+(function(){const hd=document.getElementById('hb-hd');if(!hd)return;const lg=document.querySelector('#s-done .ao-logo');if(lg)hd.appendChild(lg.cloneNode(true));const ln=document.querySelector('#s-welcome .hero .lang');if(ln)hd.appendChild(ln);const on=document.querySelector('.scr.on');document.body.classList.toggle('hb',!!on&&['s-welcome','s-perm','s-check','s-lang'].indexOf(on.id)>=0);})();</script>
 </body></html>
