@@ -5323,7 +5323,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       {n:'Speaking',s:7.4,c:'B2',sub:[['Grammar',7.2,'B2'],['Vocabulary',7.5,'B2'],['Coherence',7.1,'B1'],['Fluency',7.8,'B2'],['Pronunciation',7.3,'B2']],extra:['ACTFL: Advanced Low','Alt. CEFR: B2.0 – B2.1'],qa:[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.',1],['What do you usually do on weekends?','On weekends I spend time with family and read books.',1]],tips:['Vary sentence openings to sound more natural.']},
       {n:'Writing',s:7.0,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',6.9,'B2'],['Organization',7.0,'B2'],['Typing speed',8.9,'C1']],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
       {n:'Reading',s:8.1,c:'B2'},{n:'Listening',s:7.8,c:'B2'},{n:'English typing',wpm:58}],
-      tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.'],
       integrity:{left:3,fs:1,shots:0,flagged:false}},
     'iv-cs':{overall:8.0,parts:[
       {n:'Hard skills',s:7.8,sub:[['Interpersonal',8.2],['Operational',7.4],['Competency',8.0],['Sales cycle',8.0]]},
@@ -5352,7 +5351,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       {n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']},
       {n:'Computer literacy',s:9.0,extra:['Correct: 9 of 10']},
       {n:'Resilience',s:8.1,sub:[['Resilience',8.4]]}],
-      tips:['Use more varied connectors when comparing two ideas.'],
       integrity:{left:3,fs:1,shots:1,flagged:false}},
     'iv-safety':{overall:8.0,parts:[{n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']}]}
   };
@@ -5361,13 +5359,11 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   const HR_ENG1={overall:4.2,cefr:'A2',parts:[
       {n:'Speaking',s:4.2,c:'A2',sub:[['Grammar',4.0,'A2'],['Vocabulary',4.3,'A2'],['Coherence',3.9,'A2'],['Fluency',4.6,'A2'],['Pronunciation',4.1,'A2']],tips:['Vary sentence openings to sound more natural.']},
       {n:'Writing',s:3.8,c:'A2',sub:[['Vocabulary',3.9,'A2'],['Grammar',3.6,'A2'],['Coherence',3.8,'A2'],['Organization',4.0,'A2'],['Typing speed',5.2,'B1']]},
-      {n:'Reading',s:4.9,c:'A2'},{n:'Listening',s:4.6,c:'A2'},{n:'English typing',wpm:58}],
-    tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.']};
+      {n:'Reading',s:4.9,c:'A2'},{n:'Listening',s:4.6,c:'A2'},{n:'English typing',wpm:58}]};
   const HR_ENG2={overall:7.4,cefr:'B2',parts:[
       {n:'Speaking',s:7.6,c:'B2',sub:[['Grammar',7.4,'B2'],['Vocabulary',7.7,'B2'],['Coherence',7.2,'B2'],['Fluency',7.9,'B2'],['Pronunciation',7.5,'B2']],tips:['Vary sentence openings to sound more natural.']},
       {n:'Writing',s:7.1,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',7.0,'B2'],['Organization',7.1,'B2'],['Typing speed',8.6,'C1']]},
-      {n:'Reading',s:7.8,c:'B2'},{n:'Listening',s:7.5,c:'B2'},{n:'English typing',wpm:62}],
-    tips:['Use more varied connectors when comparing two ideas.','Expand vocabulary for workplace negotiation scenarios.']};
+      {n:'Reading',s:7.8,c:'B2'},{n:'Listening',s:7.5,c:'B2'},{n:'English typing',wpm:62}]};
   Object.defineProperty(HR,'iv-eng',{get:function(){ const a=att('iv-eng'); return a[0]&&a[0].retake ? HR_ENG2 : HR_ENG1; }, enumerable:true});
   const canRetake=function(id,b){ const a=att(id); return !!(b && a.length===1 && (b.rec==='nohire' || b.ended) && !b.pending && !b.video); };   /* 3 Dec (Mai): one retake after Don’t hire OR Not scored (ended for cheating) */
   const hrOf=id=>HR[id]||null;
@@ -5384,10 +5380,10 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       (p.tips&&p.tips.length?'<div class="ivr-alert ivr-tipbox">'+lc('lightbulb',16)+'<div><b>'+(p.tips.length>1?'Tips from Hallo':'Tip from Hallo')+'</b>'+(p.tips.length>1?'<ul class="ivr-tiplist">'+p.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>'+esc(p.tips[0])+'</p>')+'</div></div>':'')+  /* Mai 1 Dec: multiple tips = bullets in ONE banner */
       (p.qa&&p.qa.length?'<div class="ivr-ans"><h4>Your answers ('+p.qa.length+')</h4><div class="ivr-qa">'+p.qa.map((q,qi)=>'<div'+(qi>1?' class="more"':'')+'><b>Q'+(qi+1)+'. '+esc(q[0])+'</b><p class="ivr-quote">'+esc(q[1])+'</p>'+(q[2]?'':'<small class="ivr-wc">'+String(q[1]).trim().split(/\s+/).length+' words</small>')+'</div>').join('')+'</div>'+(p.qa.length>2?'<button type="button" class="tbtn ivr-more" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show all '+p.qa.length+' answers</button>':'')+'</div>':'')+'</div>';
     let h='<section class="wcard ivr-card"><h3>Skills breakdown</h3><div class="ivr-md"><div class="ivr-list" role="list">'+parts.map(item).join('')+'</div>'+detail+'</div></section>';
-    const tips=[].concat(r.tips||[]);   /* part tips now live in the detail panel */
+    const tips=[]; parts.forEach(function(x){ (x.tips||[]).forEach(function(t){ tips.push([x.n,t]); }); });   /* 4 Dec (Mai): Feedback = every part's tips from Skills breakdown, labelled by part; no part tips → no Feedback section */
     const inf=null;   /* Mai 1 Dec: no Integrity check anywhere in the agent view (admin-only) */
     if(tips.length||inf){ h+='<div class="'+(inf?'ivr-two':'ivr-one')+'">';
-      if(tips.length) h+='<section class="wcard ivr-card"><h3>Feedback</h3><p class="ivr-sub">Tips from Hallo to help you improve.</p><ul class="ivr-tips">'+tips.map(t=>'<li>'+lc('lightbulb',16)+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section>';
+      if(tips.length) h+='<section class="wcard ivr-card"><h3>Feedback</h3><p class="ivr-sub">Tips from Hallo to help you improve.</p><ul class="ivr-tips">'+tips.map(t=>'<li>'+lc('lightbulb',16)+'<span><b>'+esc(t[0])+':</b> '+esc(t[1])+'</span></li>').join('')+'</ul></section>';
       if(inf){ const ch=[]; if(inf.left) ch.push(['Left the page '+inf.left+'×','w']); if(inf.fs) ch.push(['Exited full screen '+inf.fs+'×','w']); if(inf.shots) ch.push(['Screenshot attempts '+inf.shots+'×','w']); ch.push(inf.flagged?['Flagged','d']:['Not flagged','ok']);
         h+='<section class="wcard ivr-card"><h3>Integrity check</h3><p class="ivr-sub">What Hallo noticed while you took the test.</p><div class="ivr-chips">'+ch.map(c=>'<span class="ivr-chip '+c[1]+'">'+esc(c[0])+'</span>').join('')+'</div></section>'; }
       h+='</div>'; }
@@ -5879,6 +5875,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .ivr-tips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
 .ivr-tips li{display:flex;gap:12px;font-size:14px;color:#374151}
 .ivr-tips li svg{flex:none;margin-top:2px;color:#6B7280}
+.ivr-tips li b{font-weight:500;color:#030712}
 .ivr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .ivr-chip{font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;background:#F3F4F6;color:#374151}
 .ivr-chip.w{background:#FFFAEB;color:#B54708}
