@@ -5260,7 +5260,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 (function(){
   const KEY='aoIv', MODE_KEY='aoIvMode';
   const IMG_NOMATCH='media/6e5c29a06382.svg';   /* DS Empty state mascot (Figma 1a/2m search no results) */
-  const HALLO_CONTINUE='https://app.hallo.ai/tp-global-agents-only/ai-assessment/taQuestionnaire_speaking-en_writing-en_reading-en_listening-en_typing-en_personality_cognitive-ib_computerLiteracy_codingInterview?assessmentTypeId=eE9YdHA3c0o3VXVxcVUwdk5VemQ=';   /* 1 Dec: every Continue interview button opens Hallo in a new tab */
   /* kind (27 Nov, Mai): lang = Hallo Speaking & Writing (Score /10 + CEFR) · ai = AI interview conversation (Score /10 + Rating) · quiz = Likert questionnaire (Score /5 + Points) */
   const INTERVIEWS=[
     { id:'iv-cs', name:'Customer Service Interview', category:'Customer service', duration:15, kind:'ai', type:'Customer Support Specialist', lang:'English (US)',
@@ -5389,14 +5388,11 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       h+='</div>'; }
     return h; };
 
-  /* 30 Nov: "Evaluated criteria" (Hallo dashboard ⓘ). Grammar/Vocabulary/Coherence/Organization/Typing speed = Hallo's wording (confirm reuse); others drafted by us — confirm with Hallo. Not in the API. */
-  const CRIT={'Grammar':'Assesses the correctness and accuracy of the language structure, including sentence formation, verb conjugation, tense usage, and agreement.','Vocabulary':'Encompasses the range and richness of words and phrases a person can use accurately and appropriately.','Coherence':'Measures how well ideas are organized and connected. It includes logical sequencing of thoughts, cohesion, and clarity of expression.','Organization':'Evaluates the overall structure of the ideas and arguments presented, including flow, persuasiveness, and order.','Typing speed':'Represents the speed and fluidity with which you create your paragraphs and type your responses.','Fluency':'Measures how smoothly and naturally a person can speak in the language without frequent pauses or hesitations.','Pronunciation':'Evaluates the correctness of pronunciation and assesses the use of appropriate intonation, rhythm, and stress.','Interpersonal':'How you build rapport and handle people well.','Operational':'How well you follow processes and prioritize tasks.','Competency':'Your knowledge of the role and its tools.','Sales cycle':'How well you move a customer from interest to decision.','Openness to experience':'Curiosity and openness to new ideas.','Conscientiousness':'Being organized, careful and reliable.','Extraversion':'Energy and comfort in social situations.','Agreeableness':'Being cooperative, kind and easy to work with.','Emotional stability':'Staying calm under pressure.','Resilience':'Bouncing back from setbacks.','Clarity':'Getting your point across simply and clearly.','Empathy':'Showing you understand the other person’s feelings.','Solution quality':'How well your answer actually solves the problem.','Multitasking':'Handling several conversations or tasks at once.','Resolution time':'How quickly you reach a solution.','Versatility':'Adapting your style to different situations.','Call control':'Keeping the conversation on track.','Confidence':'Speaking with assurance.','Culture fit':'How well you match the team’s ways of working.','Communication':'How clearly you express yourself.','Problem solving':'How you break down and solve problems.','Teamwork':'How you work with others.','Leadership':'How you guide and motivate others.','Conceptual':'Understanding of the underlying ideas.','Experiential':'Relevant examples from past experience.','Practical':'Applying knowledge to real tasks.','Numerical':'Working with numbers and data.','Abstract':'Spotting patterns and rules.','Image':'Reasoning with pictures and shapes.','Attention':'Staying focused on details.','Working memory':'Holding and using information in your head.','Visual spatial':'Picturing and moving shapes in your mind.','Fluid reasoning':'Solving new problems logically.','Verbal reasoning':'Understanding and reasoning with words.'};
   /* 30 Nov: ⓘ next to the part CEFR → DS Info popover Type=CEFR scale (same as admin AI Interview file) */
   const IVR_CEFR_INFO='<span class="ivr-crit"><button type="button" class="ivr-info" aria-label="CEFR scale" aria-expanded="false" onclick="IV.toggleCrit(this,event)">'+lc('circle-help',16)+'</button><span class="ivr-pop ivr-pop-cefr" role="tooltip"><b>CEFR scale</b><span class="r h"><em>CEFR</em><em>Score</em></span>'+[['A1','0 – 2.6'],['A2','2.7 – 4.4'],['B1','4.5 – 7.1'],['B2','7.2 – 8.6'],['C1','8.7 – 9.3'],['C2','9.4 – 10']].map(r=>'<span class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></span>').join('')+'</span></span>';
-  const ivrCritHead=p=>{ const items=p.sub.filter(x=>CRIT[x[0]]); const intro=(p.c?'To evaluate '+p.n.toLowerCase()+' proficiency accurately, Hallo scores these '+items.length+' key criteria.':'Hallo scores '+p.n.toLowerCase()+' on these '+items.length+' criteria.');
-    return '<div class="ivr-dsk"><h4>Detailed skills</h4>'+''+'</div>'; };   /* 30 Nov (Mai): ⓘ opens a dialog like Hallo / admin AI Interview dialog Type=Evaluated criteria */
+  const ivrCritHead=()=>'<div class="ivr-dsk"><h4>Detailed skills</h4></div>';
 
-  /* ===== 1 Dec 2026 (Figma sync): search, A–Z, data states, My profile › AI interviews, In progress result ===== */
+  /* ===== 1 Dec 2026 (Figma sync): search, A–Z, data states, My profile › AI interviews ===== */
   const PF0=[   /* My profile › Skills › AI interviews rows (Figma). ref/hr = existing fixture used for the result page */
     { id:'pf-sales', name:'Sales Roleplay', ref:'iv-sales', state:'done', score:6.9, date:'12/01/2026', time:'19:40', type:'Standalone Interview (Sales)', lang:'English (US)', category:'Customer service', duration:20,
       desc:'Handle a realistic sales call with an AI customer: discovery, objections and closing.', part:'Roleplay', pct:30 },
@@ -5430,10 +5426,10 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       HR[r.id]=x; });
   })();
   const rowAsIv=function(r){
-    const iv={ id:r.hr||(HR[r.id]?r.id:null)||r.ref||r.id, name:r.name, desc:r.desc, duration:r.duration, kind:'ai', type:r.type, lang:r.lang, category:r.category, contId:r.id,
+    const iv={ id:r.hr||(HR[r.id]?r.id:null)||r.ref||r.id, name:r.name, desc:r.desc, duration:r.duration, kind:'ai', type:r.type, lang:r.lang, category:r.category,
       ovr: r.state==='done' ? {overall:r.score, cefr:r.cefr||null} : null };
-    const b={ date:r.date||r.started||'—', time:r.time, started:r.started, part:r.part, pct:r.pct, score:r.score||0, kind:'ai' };
-    if(r.state==='pending') b.pending=true; if(r.state==='ended') b.ended=true; if(r.state==='video') b.video=true; if(r.state==='progress') b.progress=true; if(r.state!=='video') b.noVid=true;
+    const b={ date:r.date||r.started||'—', time:r.time, score:r.score||0, kind:'ai' };
+    if(r.state==='pending') b.pending=true; if(r.state==='ended') b.ended=true; if(r.state==='video') b.video=true; if(r.state!=='video') b.noVid=true;
     return {iv:iv, b:b}; };
   const crumbOf=function(from,name){ return '<div class="crumb" style="margin-top:20px">'+(from==='profile'?'<a href="marketplace-home.html#profile-ai">Home</a>':'<a onclick="App.nav(\'skills\')">Skills Center</a>')+lc('chevron-right',14)+'<span>'+esc(name)+'</span></div>'; };
   const afterNav=function(from){ if(from==='profile') document.querySelectorAll('.topnav .nl').forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav')==='home'); }); };
@@ -5448,18 +5444,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
   function showResult(iv,b,from){
     const crumb=crumbOf(from,iv.name);
     if(IV.resErr){ $('rd-body').innerHTML=crumb+'<div class="wcard iv-errcard">'+errBlock('Couldn’t load your result','We couldn’t get this AI interview from Hallo. Please try again.','IV.retryRes()')+'</div>'; App.nav('result-detail'); afterNav(from); return; }
-    if(b.progress){   /* 1 Dec: In progress — started in Hallo but not finished */
-      /* Hallo gives the part the agent is on + how far along (no per-part list) */
-      const cur=b.part?'<div class="ivr-cur"><div class="hd"><span>Current part</span><b>'+esc(b.part)+'</b></div><div class="bar" role="progressbar" aria-label="'+esc(b.part)+' progress" aria-valuenow="'+(b.pct||0)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+(b.pct||0)+'%"></i></div></div>':'';
-      $('rd-body').innerHTML=crumb+'<div class="wcard rd rd-sim"><div class="rd-ill"><img src="'+IMG.balloon+'" alt=""></div><div>'+
-        '<h2 class="rd-h">'+esc(iv.name)+'</h2><p>'+esc(iv.desc)+'</p>'+
-        '<p class="ivr-prog-note">You haven’t finished this AI interview. You started it on '+esc(b.started)+' — pick up where you left off in Hallo to get your score.</p>'+
-        cur+
-        '<div class="tc-meta">'+
-          '<div>'+lc('alarm-clock',16)+' Estimated time: <b>'+iv.duration+' mins</b></div>'+metaOf(iv)+
-          '<div>'+lc('calendar',16)+' Started on: <b>'+esc(b.started)+'</b></div>'+
-        '</div><div class="ivr-act"><button type="button" class="btn next" onclick="IV.cont(\''+iv.contId+'\')">Continue interview</button></div></div></div>';
-      App.nav('result-detail'); afterNav(from); return; }
     IV._render(iv,b,from);
   }
   function applyReady(){ let ch=false;
@@ -5500,12 +5484,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     syncProto:function(){ [['iv-load-btn',IV.load==='loading'],['iv-err-btn',IV.load==='error'],['iv-rerr-btn',!!IV.resErr]].forEach(function(x){ const el=document.getElementById(x[0]); if(el) el.classList.toggle('on',x[1]); }); const b=document.getElementById('iv-tabs-btn'); if(b) b.classList.toggle('on', IV.mode==='tabs'); const c=document.getElementById('iv-cat-btn'); if(c) c.classList.toggle('on', !!IV.showCat); },
     cardHTML:function(iv){
       const b=best(iv.id);
-      if(iv.progress && !b){   /* 1 Dec: In progress tile — tile opens the In progress result page, CTA opens Hallo (new tab) */
-        const go='IV.cont(\''+iv.id+'\')';   /* 1 Dec (Mai): no in-progress page — whole tile reopens Hallo (new tab), Hallo resumes */
-        return '<div class="tcard" role="button" tabindex="0" aria-label="Continue interview: '+esc(iv.name)+'" onclick="'+go+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();'+go+';}"><div class="tc-top"><h3>'+esc(iv.name)+'</h3><span class="badge-prog"><i aria-hidden="true"></i>In progress</span></div><p class="tc-desc">'+esc(iv.desc)+'</p>'+
-          '<div class="tc-meta"><div>'+lc('calendar',16)+' Started on: <b>'+esc(iv.progress.started)+'</b></div>'+metaOf(iv)+'</div>'+
-          '<div class="tc-foot"><button type="button" class="tc-cta" onclick="event.stopPropagation();IV.cont(\''+iv.id+'\')">Continue interview '+lc('arrow-right',16)+'</button></div></div>';
-      }
       const top = b ? '<span class="tc-stat" title="Completed">'+lc('circle-check',16)+'</span>' : '<span class="badge-av">Available</span>';
       const first = b
         ? (b.ended ? '<div>'+lc('badge-check',16)+' Score: <b>Not scored</b></div>' : (isPend(b)||isVideo(iv,b)) ? '<div>'+lc('hourglass',16)+' Score: <b>Pending</b></div>' : '<div>'+lc('badge-check',16)+' Score: <b>'+scoreLine(iv,b)+'</b></div>')
@@ -5517,7 +5495,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
         '<div class="tc-foot">'+cta+'</div></div>';
     },
     start:function(id){ const iv=ivById(id); if(!iv) return;
-      if (iv.progress && !att(id).length) { IV.cont(id); return; }   /* in progress → back to Hallo (no in-progress page) */
       if (att(id).length) { IV.view(id); return; }   /* already has a result → no retake */
       location.href='ai-interview-hallo.html?iv='+encodeURIComponent(id)+'&ivn='+encodeURIComponent(iv.name)+'&kind='+iv.kind; },
     /* Retake (Figma 5b): confirm dialog → new Hallo session; the retake result replaces the first one */
@@ -5531,10 +5508,8 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     /* result page = same layout as other skills tests (illustration, Completion Time + Overall Score tiles, meta), no Passed badge, no pass mark (Mai 27 Nov) */
     view:function(id,from){ const iv=ivById(id); if(!iv) return; const b=best(id); if(!b){ IV.start(id); return; }
       IV.cur={k:'iv',id:id,from:from==='profile'?'profile':'skills'}; showResult(iv,b,IV.cur.from); },
-    viewRow:function(id){ const r=PF.find(function(x){ return x.id===id; }); if(!r) return; if(r.state==='progress'){ IV.cont(id); return; } IV.cur={k:'row',id:id,from:'profile'}; const o=rowAsIv(r); showResult(o.iv,o.b,'profile'); },
-    viewProg:function(id){ const iv=ivById(id); if(!iv||!iv.progress) return; if(att(id).length){ IV.view(id); return; } IV.cur={k:'prog',id:id,from:'skills'};
-      showResult(Object.assign({},iv,{contId:id}), {progress:true, started:iv.progress.started, part:iv.progress.part, pct:iv.progress.pct, kind:'ai'}, 'skills'); },
-    reopen:function(){ const c=IV.cur; if(!c) return; if(c.k==='row') IV.viewRow(c.id); else if(c.k==='prog') IV.viewProg(c.id); else IV.view(c.id,c.from); },
+    viewRow:function(id){ const r=PF.find(function(x){ return x.id===id; }); if(!r) return; IV.cur={k:'row',id:id,from:'profile'}; const o=rowAsIv(r); showResult(o.iv,o.b,'profile'); },
+    reopen:function(){ const c=IV.cur; if(!c) return; if(c.k==='row') IV.viewRow(c.id); else IV.view(c.id,c.from); },
     _render:function(iv,b,from){
       const crumb=crumbOf(from,iv.name);
       const vid=isVideo(iv,b); const pend=isPend(b)||vid; const tl=vid ? [] : (b.ended||isPend(b)) ? [['Completion Time',b.time||'—']] : tilesOf(iv,b); const R=hrOf(iv.id)||{};
@@ -5554,9 +5529,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       if(pend && window.lottie && window.AO_LOADING_ANIM){ try{ lottie.loadAnimation({container:document.getElementById('iv-pend-anim'), renderer:'svg', loop:true, autoplay:true, animationData:window.AO_LOADING_ANIM, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }catch(e){} }   /* loading mascot (paper plane) while Hallo scores */
     },
     selPart:function(id,k){ const iv=ivById(id)||{id:id}; const el=document.getElementById('ivr-secs'); if(iv&&el){ el.innerHTML=ivrSections(iv,k); } },
-    openCrit:function(btn){ const tpl=btn.parentNode.querySelector('.ivr-crit-tpl'); const ov=document.createElement('div'); ov.className='ivr-mdl-ov'; ov.innerHTML='<div class="ivr-mdl" role="dialog" aria-modal="true" aria-label="Evaluated criteria"><button type="button" class="x" aria-label="Close">'+lc('x',18)+'</button>'+tpl.innerHTML+'<button type="button" class="close">Close</button></div>';
-      const close=()=>{ ov.remove(); document.removeEventListener('keydown',esc_); btn.focus(); }; const esc_=e=>{ if(e.key==='Escape') close(); };
-      ov.addEventListener('click',e=>{ if(e.target===ov) close(); }); ov.querySelector('.x').onclick=close; ov.querySelector('.close').onclick=close; document.addEventListener('keydown',esc_); document.body.appendChild(ov); ov.querySelector('.close').focus(); },
     toggleCrit:function(btn,e){ if(e) e.stopPropagation(); const w=btn.parentNode, on=!w.classList.contains('open'); document.querySelectorAll('.ivr-crit.open').forEach(x=>x.classList.remove('open')); w.classList.toggle('open',on); btn.setAttribute('aria-expanded',on); },
     playRec:function(btn){   /* 30 Nov: DS Audio player states — Idle → Playing (filled button, pause icon, time + fill move) → Paused */
       const a=btn.parentNode, DUR=62, fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
@@ -5590,7 +5562,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     setResErr:function(v){ IV.resErr=!!v; IV.syncProto(); document.getElementById('iv-proto').classList.remove('open'); if(S.screen==='result-detail' && IV.cur) IV.reopen(); },
     retryList:function(){ IV.load='loading'; IV.syncProto(); App.renderSkills(); IV.renderProfile(); setTimeout(function(){ IV.load='ok'; IV.syncProto(); App.renderSkills(); IV.renderProfile(); }, 1000); },
     retryRes:function(){ IV.resErr=false; IV.syncProto(); IV.reopen(); },
-    cont:function(){ window.open(HALLO_CONTINUE,'_blank','noopener'); },   /* 1 Dec (Mai): Continue interview → Hallo in a new tab */
     openProfile:function(){ const m=document.getElementById('iv-proto'); if(m) m.classList.remove('open'); IV.backHome(); },
     backHome:function(){ App.nav('home'); if(typeof switchTab==='function') switchTab('skills'); IV.pfSub('interviews'); const el=document.getElementById('pf-sc'); if(el) setTimeout(function(){ window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90}); }, 0); },
     pfSub:function(t){ IV.pf.sub=t; document.querySelectorAll('.pf-tabs .sc-tab').forEach(function(b){ const on=b.getAttribute('data-pf')===t; b.classList.toggle('active',on); b.setAttribute('aria-selected',on); });
@@ -5621,7 +5592,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
         const key=function(r){ return dnum(r.date||r.started)||0; };   /* newest first: completed date, or start date while unfinished */
         rows=rows.sort(function(a,b){ return P.asc ? key(a)-key(b) : key(b)-key(a); });
         const st=function(a,b){ return '<div class="pf-st"><span>'+a+'</span>'+(b?'<small>'+b+'</small>':'')+'</div>'; };
-        const cell=function(r){ return r.state==='done' ? '<b class="pf-score">'+(sc(r.score)+'/10'+(r.cefr?' · '+r.cefr:''))+'</b>' : r.state==='progress' ? st('In progress','Started '+esc(r.started)) : r.state==='video' ? st('Video interview requested') : r.state==='pending' ? st('Score pending','Hallo is still scoring') : st('Not scored','Proctoring warnings'); };
+        const cell=function(r){ return r.state==='done' ? '<b class="pf-score">'+(sc(r.score)+'/10'+(r.cefr?' · '+r.cefr:''))+'</b>' : r.state==='video' ? st('Video interview requested') : r.state==='pending' ? st('Score pending','Hallo is still scoring') : st('Not scored','Proctoring warnings'); };
         if(!rows.length) body=q?'<div class="sc-empty is-search sm"><img src="'+IMG_NOMATCH+'" alt="">'+'<h4>No AI interviews match “'+esc(P.q.trim())+'”</h4><p>Check the spelling or try another assessment name.</p></div>':'<div class="sc-empty"><img src="'+IMG.emptysm+'" alt="">'+(q?'<h4>No AI interviews match “'+esc(P.q.trim())+'”</h4><p>Check the spelling or try another assessment name.</p>':'<h4>No AI interviews match these filters</h4><p>Try another type, or clear your selection.</p>')+'</div>';
         else body='<table class="stbl pf-tbl">'+head+'<tbody>'+rows.map(function(r){ const go='IV.viewRow(\''+r.id+'\')'; return '<tr class="pf-row" tabindex="0" aria-label="View '+esc(r.name)+'" onclick="'+go+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+go+';}"><td>'+esc(r.name)+'</td><td>'+cell(r)+'</td><td>'+(r.date?esc(r.date):'—')+'</td></tr>'; }).join('')+'</tbody></table>';
       }
@@ -5723,7 +5694,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 </script>
 
 <style id="dec1-css">
-/* 1 Dec 2026 — Figma sync: search row, skeletons, failed-to-load, In progress parts, My profile AI interviews */
+/* 1 Dec 2026 — Figma sync: search row, skeletons, failed-to-load, My profile AI interviews */
 .sc-search-row{margin:0 0 16px}
 .sc-search{display:flex;align-items:center;gap:8px;width:320px;max-width:100%;height:40px;padding:0 8px 0 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#6b7280;box-sizing:border-box}
 .sc-search:focus-within{border-color:#5fceb1;box-shadow:0 0 0 3px #c5fbed}
@@ -5759,14 +5730,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .pf-sort:hover{color:#111827}
 #pf-ivs .sc-empty,#pf-ivs .iv-err{padding-top:24px}
 #tp-skills.editing #pf-sc{display:none}   /* Skills Center section hidden in Skills Edit mode */
-.badge-prog{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 15px;border-radius:999px;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;background:#fff;border:1px solid #E5E7EB;color:#030712}   /* DS Badge Outline + status dot (Mai 1 Dec) */
-.badge-prog i{width:6px;height:6px;border-radius:50%;background:#00B081;flex:none}   /* DS Icon/Success/default (as published 1 Dec) */
-.ivr-prog-note{margin:16px 0 0;font-size:14px;line-height:20px;color:#4B5563}
-.ivr-cur{margin-top:16px;border:1px solid #e5e7eb;border-radius:8px;padding:12px 16px}
-.ivr-cur .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#4B5563;margin-bottom:10px}
-.ivr-cur .hd b{font-weight:500;color:#111827}
-.ivr-cur .bar{height:8px;border-radius:999px;background:#F3F4F6;overflow:hidden}
-.ivr-cur .bar i{display:block;height:100%;border-radius:999px;background:#5046E6}   /* 1 Dec: In progress tile status */
 </style>
 <style id="rd-figma-spacing">
 /* Result revisit card = Figma 5Q9YlY6741O5QH6laIsIlU 2942:3484 (27 Nov, Mai): card pad 24 / gap 40, 250px art,
@@ -5970,9 +5933,6 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .ivr-mdl-ov{position:fixed;inset:0;z-index:1000;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .ivr-mdl{position:relative;width:520px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 48px rgba(16,24,40,.24);padding:24px;display:flex;flex-direction:column;gap:12px}
 .ivr-mdl h3{margin:0;font-size:18px;line-height:28px;font-weight:600;color:#111827}
-.ivr-mdl .intro{margin:-8px 0 4px;font-size:14px;color:#4B5563}
-.ivr-mdl .it b{display:block;font-size:14px;color:#111827}
-.ivr-mdl .it p{margin:2px 0 0;font-size:14px;line-height:20px;color:#4B5563}
 .ivr-mdl .x{position:absolute;top:16px;right:16px;border:0;background:none;color:#6B7280;cursor:pointer;padding:4px;display:grid;place-items:center}
 .ivr-mdl .close{margin-top:12px;height:44px;border-radius:999px;border:1px solid #D0D5DD;background:#fff;font-family:inherit;font-size:16px;font-weight:500;color:#111827;cursor:pointer}
 .ivr-mdl .close:hover{background:#F9FAFB}
