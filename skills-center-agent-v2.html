@@ -5325,12 +5325,12 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       {n:'Reading',s:8.1,c:'B2'},{n:'Listening',s:7.8,c:'B2'},{n:'English typing',wpm:58}],
       integrity:{left:3,fs:1,shots:0,flagged:false}},
     'iv-cs':{overall:8.0,parts:[
-      {n:'Hard skills',s:7.8,sub:[['Interpersonal',8.2],['Operational',7.4],['Competency',8.0],['Sales cycle',8.0]]},
+      {n:'Hard skills',s:7.8,groups:[['Interpersonal & Emotional',8.4,[['Empathy & Compassion',9.0],['Conflict Resolution',8.0],['Communication Skills',8.5],['Customer Focus',8.5],['Patience & Composure',8.0]]],['Operational & Cognitive',7.2,[['Problem-Solving',8.0],['Product Knowledge',7.0],['Multitasking & Prioritization',6.5],['Policy Adherence',7.5],['Decision-Making & Judgment',7.0]]]],extra:['Skill: Customer service']},
       {n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]]},
       {n:'Resilience',s:8.1,sub:[['Resilience',8.4]]}]},
     'iv-dl':{overall:7.5,report:true,parts:[
-      {n:'Hard skills',s:7.6,sub:[['Interpersonal',7.2],['Operational',7.9],['Competency',7.7]],extra:['Correct: 16.5/20'],tips:['Double-check edge cases against the guideline before you label.']},
-      {n:'Interview',s:7.4,c:'B2',sub:[['Culture fit',7.8],['Communication',7.6],['Problem solving',7.2],['Teamwork',7.4],['Leadership',7.0]],qa:[['How would you label an image that fits two categories?','I would check the guideline priority order and pick the higher-priority label, then flag it.',1]],tips:['Provide more structured answers with a clear beginning and end.']}],
+      {n:'Hard skills',s:7.6,sub:[['Interpersonal',7.2],['Operational',7.9],['Competency',7.7]],tips:['Double-check edge cases against the guideline before you label.']},
+      {n:'Interview',s:7.4,sub:[['Culture fit',7.8],['Communication',7.6],['Problem solving',7.2],['Teamwork',7.4],['Leadership',7.0]],qa:[['How would you label an image that fits two categories?','I would check the guideline priority order and pick the higher-priority label, then flag it.',1]],tips:['Provide more structured answers with a clear beginning and end.']}],
       integrity:{left:1,fs:0,shots:0,flagged:false}},
     'iv-code':{video:true},
     'iv-full':{overall:7.3,cefr:'B2',parts:[
@@ -5338,16 +5338,16 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
       {n:'Writing',s:7.0,c:'B2',sub:[['Vocabulary',7.2,'B2'],['Grammar',7.0,'B2'],['Coherence',6.9,'B2'],['Organization',7.0,'B2'],['Typing speed',8.9,'C1']],extra:['ACTFL: Advanced Low'],qa:[['Write an email requesting a meeting with your manager.','Dear Manager, I would like to schedule a short meeting to discuss my current project priorities.',0]],tips:['Use clearer paragraph transitions.']},
       {n:'English writing',s:7.5,c:'B2',sub:[['Vocabulary',7.6,'B2'],['Grammar',7.4,'B2'],['Coherence',7.3,'B2'],['Organization',7.2,'B2'],['Typing speed',8.6,'C1']],qa:[['Write a short message confirming a meeting time.','Hi team, I confirm our meeting for Tuesday at 10:00 AM.',0]]},
       {n:'Reading',s:8.1,c:'B2',extra:['ACTFL: Advanced Mid']},{n:'Listening',s:7.8,c:'B2',extra:['ACTFL: Advanced Low']},
-      {n:'Chat',s:7.5,c:'B2',sub:[['Clarity',7.5],['Empathy',7.8],['Solution quality',7.2],['Multitasking',7.0],['Resolution time',8.0]],tips:['Acknowledge the issue before asking for the order number.','Use a warmer apology at the start of the conversation.']},
-      {n:'Roleplay',s:7.5,c:'B2',sub:[['Clarity',7.6],['Fluency',7.4],['Versatility',7.2],['Call control',7.5],['Empathy',8.0],['Confidence',7.3],['Resilience',7.7]],tips:['Confirm the refund timeline explicitly.']},
-      {n:'Interview',s:7.6,c:'B2',sub:[['Culture fit',7.8],['Communication',7.8],['Problem solving',7.4],['Teamwork',7.4],['Leadership',7.4]],qa:[['Tell me about a time you handled a difficult customer.','I listened carefully, apologized, and offered a concrete solution within company policy.',1]],tips:['Provide more structured answers with a clear beginning and end.']},
+      {n:'Chat',s:7.5,c:'B2',sub:[['Clarity',7.5],['Empathy',7.8],['Solution quality',7.2],['Multitasking',7.0],['Resolution time',8.0]]},
+      {n:'Roleplay',s:7.5,c:'B2',sub:[['Clarity',7.6],['Fluency',7.4],['Versatility',7.2],['Call control',7.5],['Empathy',8.0],['Confidence',7.3],['Resilience',7.7]]},
+      {n:'Interview',s:7.6,sub:[['Culture fit',7.8],['Communication',7.8],['Problem solving',7.4],['Teamwork',7.4],['Leadership',7.4]],qa:[['Tell me about a time you handled a difficult customer.','I listened carefully, apologized, and offered a concrete solution within company policy.',1]],tips:['Provide more structured answers with a clear beginning and end.']},
       {n:'Targeted interview',s:7.8,sub:[['Conceptual',7.8],['Experiential',7.9],['Practical',7.6]],qa:[['Describe a project where you improved a process.','I redesigned our ticket triage workflow and reduced response time by 18%.',1]],tips:['Add more metrics when describing past results.']},
       {n:'Coding interview',s:7.2,sub:[['Conceptual',7.0],['Practical',7.4]],qa:[['Design a rate limiter for an API.','I would use a token bucket per client with Redis for shared state.',1]],tips:['Walk through edge cases before finalizing the solution.']},
       {n:'Typing',wpm:52},{n:'English typing',wpm:58},
       {n:'Cognitive',s:7.8,sub:[['Numerical',8.0],['Abstract',7.5]],extra:['Correct: 22/28']},
-      {n:'Image reasoning',s:7.8,sub:[['Image',8.0]],extra:['Correct: 22/28']},
+      {n:'Image reasoning',s:7.8,extra:['Correct: 22/28']},
       {n:'Cognitive battery',s:7.8,sub:[['Attention',8.0],['Working memory',8.0],['Visual spatial',8.0],['Fluid reasoning',8.0],['Verbal reasoning',8.0]]},
-      {n:'Hard skills',s:7.8,sub:[['Interpersonal',8.2],['Operational',7.4],['Competency',8.0],['Sales cycle',8.0]],extra:['Correct: 16.5/20','Skill: Sales'],tips:['Strong customer service judgment, with room to improve operational prioritization.']},
+      {n:'Hard skills',s:7.8,groups:[['Interpersonal & Emotional',8.4,[['Empathy & Compassion',9.0],['Conflict Resolution',8.0],['Communication Skills',8.5],['Customer Focus',8.5],['Patience & Composure',8.0]]],['Operational & Cognitive',7.2,[['Problem-Solving',8.0],['Product Knowledge',7.0],['Multitasking & Prioritization',6.5],['Policy Adherence',7.5],['Decision-Making & Judgment',7.0]]]],extra:['Skill: Customer service'],tips:['Strong customer service judgment, with room to improve operational prioritization.']},
       {n:'Personality',s:8.0,sub:[['Openness to experience',7.8],['Conscientiousness',8.6],['Extraversion',7.1],['Agreeableness',8.2],['Emotional stability',7.5]],extra:['Correct: 82/100'],tips:['Balanced profile with high conscientiousness and agreeableness.']},
       {n:'Computer literacy',s:9.0,extra:['Correct: 9 of 10']},
       {n:'Resilience',s:8.1,sub:[['Resilience',8.4]]}],
@@ -5376,7 +5376,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     const val=x=>x.wpm!=null?x.wpm+' WPM':sc(x.s);
     const item=(x,k)=>'<button type="button" class="ivr-item'+(k===i?' sel':'')+'" aria-pressed="'+(k===i)+'" onclick="IV.selPart(\''+iv.id+'\','+k+')"><span>'+esc(x.n)+'</span><b>'+val(x)+'</b></button>';
     const detail='<div class="ivr-detail"><div class="ivr-big"><span class="ivr-sc"><b>'+(p.wpm!=null?p.wpm+' WPM':sc(p.s)+'/10')+'</b>'+(p.c?IVR_CEFR_INFO:'')+'</span>'+(p.c?'<i class="ivr-cefr">CEFR '+p.c+'</i>':'')+(p.extra||[]).map(t=>'<i class="ivr-cefr">'+esc(t)+'</i>').join('')+'</div>'+(p.c&&CEFRM[p.c]?'<p class="ivr-sub">'+CEFRM[p.c]+'</p>':p.wpm!=null?'<p class="ivr-sub">Words per minute.</p>':'')+
-      (p.sub&&p.sub.length?ivrCritHead(p)+'<div class="ivr-subs">'+p.sub.map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><span class="v"><b>'+sc(s[1])+'</b>'+(s[2]?'<i class="ivr-cefr">'+s[2]+'</i>':'')+'</span><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>':'')+
+      (p.groups?'<div class="ivr-dsk"><h4>Detailed skills</h4></div>'+p.groups.map(g=>'<div class="ivr-grp"><b>'+esc(g[0])+'</b><span>'+sc(g[1])+'/10</span></div><div class="ivr-subs">'+g[2].map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><span class="v"><b>'+sc(s[1])+'</b></span><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>').join(''):p.sub&&p.sub.length?ivrCritHead(p)+'<div class="ivr-subs">'+p.sub.map(s=>'<div class="ivr-st"><small>'+esc(s[0])+'</small><span class="v"><b>'+sc(s[1])+'</b>'+(s[2]?'<i class="ivr-cefr">'+s[2]+'</i>':'')+'</span><div class="trk"><i style="width:'+pct(s[1])+'%"></i></div></div>').join('')+'</div>':'')+   /* 7 Dec (Yuki): Hard skills criteria come in categories, each with its own score */
       (p.tips&&p.tips.length?'<div class="ivr-alert ivr-tipbox">'+lc('lightbulb',16)+'<div><b>'+(p.tips.length>1?'Tips from Hallo':'Tip from Hallo')+'</b>'+(p.tips.length>1?'<ul class="ivr-tiplist">'+p.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>'+esc(p.tips[0])+'</p>')+'</div></div>':'')+  /* Mai 1 Dec: multiple tips = bullets in ONE banner */
       (p.qa&&p.qa.length?'<div class="ivr-ans"><h4>Your answers ('+p.qa.length+')</h4><div class="ivr-qa">'+p.qa.map((q,qi)=>'<div'+(qi>1?' class="more"':'')+'><b>Q'+(qi+1)+'. '+esc(q[0])+'</b><p class="ivr-quote">'+esc(q[1])+'</p>'+(q[2]?'':'<small class="ivr-wc">'+String(q[1]).trim().split(/\s+/).length+' words</small>')+'</div>').join('')+'</div>'+(p.qa.length>2?'<button type="button" class="tbtn ivr-more" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show all '+p.qa.length+' answers</button>':'')+'</div>':'')+'</div>';
     let h='<section class="wcard ivr-card"><h3>Skills breakdown</h3><div class="ivr-md"><div class="ivr-list" role="list">'+parts.map(item).join('')+'</div>'+detail+'</div></section>';
@@ -5949,6 +5949,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
 .ivr-dsk{display:flex;align-items:center;gap:6px;margin-top:24px}
 .ivr-dsk h4{margin:0;font-size:14px;font-weight:700;color:#111827}
 .ivr-detail .ivr-dsk + .ivr-subs{margin-top:12px}
+.ivr-detail .ivr-grp{display:flex;gap:8px;margin-top:16px;font-size:14px;line-height:20px;color:#374151}.ivr-detail .ivr-dsk + .ivr-grp{margin-top:12px}.ivr-grp b{font-weight:500;color:#111827}.ivr-detail .ivr-grp + .ivr-subs{margin-top:8px}
 .ivr-crit{position:relative;display:inline-flex}
 .ivr-info{border:0;background:none;padding:2px;color:#6B7280;cursor:pointer;display:grid;place-items:center;border-radius:99px}
 .ivr-info:hover,.ivr-crit.open .ivr-info{color:#111827}
