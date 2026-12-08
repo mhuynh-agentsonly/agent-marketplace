@@ -1035,7 +1035,7 @@ jmpShowView({});
       (sel.length?'<div class="sc-cat-foot"><button type="button" onclick="'+fns.clr+'(event)">Clear selection</button></div>':'')+'</div></div></div>';
   }
   function drawOpts(listId,opts,sel,q,allLbl,fns,noneLbl){ var box=$(listId); if(!box) return; var qq=(q||'').trim().toLowerCase(); var list=opts.filter(function(o){ return !qq || o.toLowerCase().indexOf(qq)>-1; });
-    var all=qq?'':'<div class="sc-cat-opt'+(sel.length?'':' sel')+'" role="option" aria-selected="'+!sel.length+'" onclick="'+fns.clr+'(event)"><span class="cb">'+(sel.length?'':ic('check',16))+'</span>'+allLbl+'</div>';
+    var all='';   /* no "All" item in multi-select menus (8 Dec); the field shows allLbl when nothing is picked */
     box.innerHTML = list.length ? all+list.map(function(o){ var on=sel.indexOf(o)>-1; return '<div class="sc-cat-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="'+fns.tog+'(\''+jsq(o)+'\',event)"><span class="cb">'+(on?ic('check',16):'')+'</span>'+esc(o)+'</div>'; }).join('') : '<div class="sc-lang-none">'+noneLbl+'</div>';  fitDD(); }
   function closeDD(except){ ['pf-cat-dd','pf-type-dd'].forEach(function(id){ if(id!==except){ var d=$(id); if(d) d.classList.remove('open'); } }); fitDD(); }
   /* the profile card clips overflow: grow the Skills Center section while a filter popover is open */
@@ -1213,7 +1213,7 @@ jmpShowView({});
 /* ===================== Platform performance tab (8 Dec 2026) =====================
    States: 'data' (on the AO platform, with data), 'empty' (on the platform, no activity yet), 'none' (no AO platform account → tab hidden).
    Projects: newest first, 10 per page (pagination only when there are more than 10). Search by project name + Status multi-select
-   (All statuses first, then A–Z; only statuses this agent has; chips, "+N more" after 2; Clear selection). */
+   (A–Z, no "All" item; field shows All statuses when nothing is picked; only statuses this agent has; chips, "+N more" after 2; Clear selection). */
 (function(){
   var NOMATCH = 'media/6e5c29a06382.svg', EMPTY = 'media/fe7d7c5e7a8c.svg';
   var PROJ = [
@@ -1291,8 +1291,8 @@ jmpShowView({});
     box.className = 'pp-ms' + (PP.open ? ' open' : '');
     box.innerHTML = '<div class="pp-mt" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="' + PP.open + '" aria-label="Status filter" onclick="event.stopPropagation();PP.toggleOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();PP.toggleOpen()}"><span class="pp-mv">' + vals + '</span>' + CHEV + '</div>' +
       (PP.open ? '<div class="pp-dd" role="listbox" aria-multiselectable="true" aria-label="Status" onclick="event.stopPropagation()">' +
-        ['All statuses'].concat(PP.statuses()).map(function(s, i){ var on = i === 0 ? false : sel.indexOf(s) > -1;
-          return '<button type="button" role="option" class="pp-o" aria-selected="' + on + '" onclick="' + (i === 0 ? 'PP.clear()' : 'PP.toggle(\'' + s + '\')') + '"><span>' + s + '</span>' + (on ? CHK : '') + '</button>'; }).join('') +
+        PP.statuses().map(function(s){ var on = sel.indexOf(s) > -1;   /* no "All" item in multi-select menus (8 Dec) */
+          return '<button type="button" role="option" class="pp-o" aria-selected="' + on + '" onclick="PP.toggle(\'' + s + '\')"><span>' + s + '</span>' + (on ? CHK : '') + '</button>'; }).join('') +
         (sel.length ? '<div class="pp-df"><button type="button" onclick="PP.clear()">Clear selection</button></div>' : '') + '</div>' : '');
 
     PP.fit();
@@ -1304,7 +1304,7 @@ jmpShowView({});
     if (!c || c === document.body) return; var over = dd.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom + 24; if (over > 0) bx.style.marginBottom = over + 'px'; };
   PP.toggleOpen = function(){ PP.open = !PP.open; PP.renderFilter(); };
   PP.toggle = function(s){ var i = PP.sel.indexOf(s); if (i > -1) PP.sel.splice(i, 1); else PP.sel.push(s); PP.page = 1; PP.renderFilter(); PP.renderRows(); };
-  PP.clear = function(){ PP.sel = []; PP.page = 1; PP.renderFilter(); PP.renderRows(); };   /* "All statuses" also clears the picks */
+  PP.clear = function(){ PP.sel = []; PP.page = 1; PP.renderFilter(); PP.renderRows(); };   /* Clear selection resets to All statuses */
   PP.setQ = function(v){ PP.q = v; PP.page = 1; var x = document.getElementById('pp-qx'); if (x) x.hidden = !v; PP.renderRows(); };
   PP.sortBy = function(){ PP.sort = PP.sort === 'desc' ? 'asc' : 'desc'; PP.page = 1; PP.renderRows(); };
   PP.go = function(p){ PP.page = p; PP.renderRows(); };

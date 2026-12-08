@@ -5468,7 +5468,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     clearTypes:function(e){ if(e) e.stopPropagation(); IV.types=[]; S.page=1; App.renderSkills(true); },
     searchType:function(q){ IV.typeQ=q; IV.drawTypes(); },
     drawTypes:function(){ const box=document.getElementById('sc-type-list'); if(!box) return; const q=IV.typeQ.trim().toLowerCase(); const list=TYPES.filter(function(t){ return !q || t.toLowerCase().indexOf(q)>-1; });
-      const allT=q?'':'<div class="sc-cat-opt'+(IV.types.length?'':' sel')+'" role="option" onclick="IV.clearTypes(event)"><span class="cb">'+(IV.types.length?'':lc('check',16))+'</span>All types</div>';
+      const allT='';   /* no \"All\" item in multi-select menus (8 Dec) */
       box.innerHTML = list.length ? allT+list.map(function(t){ const on=IV.types.indexOf(t)>-1; return '<div class="sc-cat-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="IV.toggleType(\''+t+'\',event)"><span class="cb">'+(on?lc('check',12):'')+'</span>'+esc(t)+'</div>'; }).join('') : '<div class="sc-lang-none">No types found</div>'; },   /* Language filter (AI interviews tab): single-select with search (Mai 27 Nov) */
     toggleLang:function(e){ if(e) e.stopPropagation(); const c=document.getElementById('sc-cat-dd'); if(c) c.classList.remove('open'); const ty=document.getElementById('sc-type-dd'); if(ty) ty.classList.remove('open'); const d=document.getElementById('sc-lang-dd'); if(!d) return; const open=!d.classList.contains('open'); d.classList.toggle('open',open); if(open){ IV.langQ=''; IV.drawLang(); const i=d.querySelector('input'); if(i){ i.value=''; i.focus(); } } },
     setLang:function(v,e){ if(e) e.stopPropagation(); IV.lang=v; S.page=1; App.renderSkills(); },
@@ -5555,7 +5555,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     search:function(v){ IV.q[(IV.mode==='tabs'?IV.tab==='interviews':IV.fmt==='interviews')?'interviews':'tests']=v; S.page=1; App.renderSkills(); refocus('sc-q'); },
     searchCat:function(q){ IV.catQ=q; IV.drawCats(); },
     drawCats:function(){ const box=document.getElementById('sc-cat-list'); if(!box) return; const q=(IV.catQ||'').trim().toLowerCase(); const list=catList().filter(function(c){ return !q || c.toLowerCase().indexOf(q)>-1; });
-      const allC=q?'':'<div class="sc-cat-opt'+(S.cats.length?'':' sel')+'" role="option" aria-selected="'+!S.cats.length+'" onclick="App.clearCats(event)"><span class="cb">'+(S.cats.length?'':lc('check',16))+'</span>All categories</div>';
+      const allC='';   /* no \"All\" item in multi-select menus (8 Dec) */
       box.innerHTML = list.length ? allC+list.map(function(c){ const on=S.cats.indexOf(c)>-1; return '<div class="sc-cat-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="App.toggleCat(\''+c+'\',event)"><span class="cb">'+(on?lc('check',12):'')+'</span>'+esc(c)+'</div>'; }).join('') : '<div class="sc-lang-none">No categories found</div>'; },
     /* Prototype menu (applies silently, no toasts) */
     setLoad:function(v){ IV.load=v; IV.syncProto(); document.getElementById('iv-proto').classList.remove('open'); App.renderSkills(); IV.renderProfile(); },
@@ -5573,7 +5573,7 @@ if(typeof LUCIDE!=='undefined' && !LUCIDE['tag']) LUCIDE['tag']='<path d="M12.58
     pfClearTypes:function(e){ if(e) e.stopPropagation(); IV.pf.types=[]; IV.renderProfile(true); },
     pfSearchType:function(q){ IV.pf.typeQ=q; IV.pfDrawTypes(); },
     pfDrawTypes:function(){ const box=document.getElementById('pf-type-list'); if(!box) return; const P=IV.pf, q=(P.typeQ||'').trim().toLowerCase(); const list=pfTypes().filter(function(t){ return !q || t.toLowerCase().indexOf(q)>-1; });
-      const allT=q?'':'<div class="sc-cat-opt'+(P.types.length?'':' sel')+'" role="option" onclick="IV.pfClearTypes(event)"><span class="cb">'+(P.types.length?'':lc('check',16))+'</span>All types</div>';
+      const allT='';   /* no \"All\" item in multi-select menus (8 Dec) */
       box.innerHTML = list.length ? allT+list.map(function(t){ const on=P.types.indexOf(t)>-1; return '<div class="sc-cat-opt'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" onclick="IV.pfToggleType(\''+t+'\',event)"><span class="cb">'+(on?lc('check',12):'')+'</span>'+esc(t)+'</div>'; }).join('') : '<div class="sc-lang-none">No types found</div>'; },
     renderProfile:function(keepOpen){ const box=document.getElementById('pf-ivs'); if(!box) return; const P=IV.pf;
       if(IV.load==='error'){ box.innerHTML=errBlock('Couldn’t load AI interviews','We couldn’t get your AI interviews from Hallo. Please try again.','IV.retryList()'); return; }
