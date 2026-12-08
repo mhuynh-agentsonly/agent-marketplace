@@ -1126,4 +1126,253 @@ jmpShowView({});
   addEventListener('hashchange',route);
   addEventListener('pageshow',function(e){ if(e.persisted) route(); });
 })();
+</script><style id="pp-css">
+/* 8 Dec 2026 — Agent profile › Platform performance tab (TRX "✏️ Platform performance - 2026 Dec", KQF "My profile › Platform performance").
+   Data from the Agents Only platform, read-only. Shared by the admin (Talent Pool) and agent (My profile) prototypes. */
+.pp{font-family:inherit;color:#030712}
+.pp *{box-sizing:border-box}
+.pp-ttl{margin:0 0 4px;font-size:16px;font-weight:600;color:#030712}
+.pp-sub{margin:0 0 24px;font-size:14px;color:#6B7280}
+.pp-sh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-weight:600;color:#030712}
+.pp-sh svg{flex:none}
+.pp-hr{border:0;border-top:1px solid #E5E7EB;margin:28px 0}
+/* KPIs: groups side by side from a 1024px KPI area; stacked below with a 3-column grid; 2 then 1 per row under 600px */
+.pp-perf{container-type:inline-size}
+.pp-kpis{display:grid;grid-template-columns:1fr;gap:16px}
+@container (min-width:1024px){.pp-kpis{grid-template-columns:3fr 2fr}.pp-kpis .pp-g.life .pp-tiles{grid-template-columns:repeat(2,minmax(180px,320px))}}
+.pp-g{background:#F9FAFB;border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.pp-g .pp-tiles{flex:1}   /* tiles in a row share the tallest tile height */
+.pp-gl{font-size:12px;line-height:16px;color:#6B7280;margin:0 0 8px}
+.pp-tiles{display:grid;grid-template-columns:repeat(3,minmax(180px,320px));gap:12px}
+@container (max-width:599px){.pp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:379px){.pp-tiles{grid-template-columns:1fr}}
+.pp-t{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.06);min-width:0}
+.pp-fi{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pp-fi svg{width:20px;height:20px}
+.pp-v{font-size:20px;line-height:40px;font-weight:700;color:#030712;white-space:nowrap}
+.pp-l{font-size:12px;line-height:16px;color:#6B7280}
+.pp-hb{position:absolute;top:-10px;right:12px;background:#F97316;color:#F9FAFB;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+/* Projects table */
+.pp-box{border:1px solid #E5E7EB;border-radius:8px;background:#fff}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px}
+.pp-q{display:flex;align-items:center;gap:8px;width:280px;max-width:100%;height:36px;padding:0 8px 0 12px;border:1px solid #D1D5DB;border-radius:8px;background:#fff;color:#6B7280}
+.pp-q:focus-within{border-color:#5FCEB1;box-shadow:0 0 0 3px #C5FBED}
+.pp-q input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#030712;box-shadow:none;padding:0;height:auto}
+.pp-q input::placeholder{color:#6B7280}
+.pp-qx{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:none;border-radius:6px;color:#6B7280;cursor:pointer;padding:0;flex:none}
+.pp-qx:hover{background:#F3F4F6;color:#111827}
+.pp-qx[hidden]{display:none}
+.pp-ms{position:relative}
+.pp-mt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:220px;max-width:420px;min-height:36px;padding:4px 10px 4px 12px;border:1px solid #D1D5DB;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;color:#030712}
+.pp-mt:hover{border-color:#9CA3AF}
+.pp-ms.open .pp-mt{border-color:#5FCEB1;box-shadow:0 0 0 3px #C5FBED}
+.pp-mt:focus-visible{outline:2px solid #00B081;outline-offset:2px}
+.pp-mv{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.pp-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;background:#F3F4F6;border-radius:999px;padding:2px 6px 2px 10px;font-size:12px;font-weight:500;color:#374151;white-space:nowrap}
+.pp-chip.more{padding:2px 10px}
+.pp-chip button{display:inline-flex;border:0;background:none;padding:1px;cursor:pointer;color:#6B7280;border-radius:999px}
+.pp-chip button:hover{background:#E5E7EB;color:#111827}
+.pp-chev{flex:none;transition:transform .15s}
+.pp-ms.open .pp-chev{transform:rotate(180deg)}
+.pp-dd{position:absolute;right:0;top:calc(100% + 6px);width:240px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;box-shadow:0 12px 28px rgba(16,24,40,.14);z-index:40;padding:4px}
+.pp-o{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border:0;background:none;border-radius:6px;font:inherit;font-size:14px;color:#030712;cursor:pointer;text-align:left}
+.pp-o:hover{background:#F3F4F6}
+.pp-o svg{margin-left:auto;color:#007460;flex:none}
+.pp-df{border-top:1px solid #F3F4F6;margin:4px 0 0;padding:4px 0 0}
+.pp-df button{width:100%;border:0;background:none;color:#007460;font:inherit;font-size:14px;font-weight:500;padding:8px;border-radius:6px;cursor:pointer}
+.pp-df button:hover{background:#E9FEF9}
+.pp-tb{width:100%;border-collapse:collapse;font-size:14px}
+.pp-tb th{background:#F9FAFB;text-align:left;font-weight:500;font-size:14px;color:#6B7280;padding:10px 16px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.pp-tb td{padding:14px 16px;border-bottom:1px solid #E5E7EB;color:#030712;vertical-align:middle}
+.pp-tb tr:last-child td{border-bottom:0}
+.pp-tb th:nth-child(2),.pp-tb td:nth-child(2){width:160px}
+.pp-tb th:nth-child(3),.pp-tb td:nth-child(3){width:150px;white-space:nowrap}
+.pp-sort{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.pp-sort:hover{color:#111827}
+.pp-sort span{display:inline-flex;flex-direction:column;gap:1px}
+.pp-b{display:inline-flex;align-items:center;height:22px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pp-b.Pending{background:#F3F4F6;color:#374151}.pp-b.Training{background:#EEF2FF;color:#4F46E5}.pp-b.Approved{background:#E9FEF9;color:#007460}.pp-b.Removed{background:#FEF2F2;color:#EF4444}
+.pp-pg{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #E5E7EB;flex-wrap:wrap}
+.pp-pb{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 6px;border-radius:8px;border:1px solid transparent;background:none;font:inherit;font-size:14px;font-weight:500;color:#374151;cursor:pointer}
+.pp-pb.nav{border-color:#E5E7EB}
+.pp-pb:hover:not([disabled]){background:#F3F4F6}
+.pp-pb.on{background:#E9FEF9;color:#007460}
+.pp-pb[disabled]{color:#D1D5DB;cursor:not-allowed}
+.pp-pg select{height:32px;border:1px solid #E5E7EB;border-radius:8px;padding:0 28px 0 10px;font:inherit;font-size:14px;color:#030712;background:#fff;margin-left:8px;width:auto}
+.pp-st{text-align:center;padding:32px 16px 36px}
+.pp-st img{display:block;margin:0 auto 12px;width:120px;height:auto}
+.pp-st h3{margin:0 0 4px;font-size:16px;font-weight:500;color:#030712}
+.pp-st p{margin:0 auto;max-width:440px;font-size:14px;line-height:20px;color:#6B7280}
+.pp-st .pp-go{margin-top:16px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid #00B081;border-radius:8px;background:#fff;color:#007460;font-size:14px;font-weight:500;text-decoration:none}
+.pp-st .pp-go:hover{background:#E9FEF9}
+.pp-empty{padding:24px 0}
+.pp-empty img{width:150px}
+@media(max-width:640px){.pp-q,.pp-ms,.pp-mt{width:100%;max-width:none}.pp-tbw{overflow-x:auto}}
+</style>
+<script id="pp-js">
+/* ===================== Platform performance tab (8 Dec 2026) =====================
+   States: 'data' (on the AO platform, with data), 'empty' (on the platform, no activity yet), 'none' (no AO platform account → tab hidden).
+   Projects: newest first, 10 per page (pagination only when there are more than 10). Search by project name + Status multi-select
+   (All statuses first, then A–Z; only statuses this agent has; chips, "+N more" after 2; Clear selection). */
+(function(){
+  var NOMATCH = 'media/6e5c29a06382.svg', EMPTY = 'media/fe7d7c5e7a8c.svg';
+  var PROJ = [
+    ['Fintech Voice Support (EN)','Pending','11/24/2026'], ['Travel Email Support (EN)','Training','11/02/2026'],
+    ['Healthcare Chat Support (EN)','Training','10/15/2026'], ['Insurance Claims Voice (EN)','Approved','09/28/2026'],
+    ['E-commerce Returns Chat (EN)','Approved','08/19/2026'], ['Telco Billing Voice (EN)','Approved','07/07/2026'],
+    ['Banking Fraud Alerts (EN)','Removed','06/12/2026'], ['Gaming Player Support (EN)','Approved','05/03/2026'],
+    ['Retail Chat Support (EN)','Approved','03/12/2026'], ['Telecom Chat Support (EN)','Removed','01/20/2026'],
+    ['Utilities Outage Line (EN)','Approved','12/08/2025'], ['Streaming Billing Chat (EN)','Approved','10/21/2025'],
+    ['Airline Rebooking Voice (EN)','Removed','08/30/2025'], ['Grocery Delivery Chat (EN)','Approved','07/14/2025']
+  ];
+  var IC = {
+    cc:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    cx:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m14 14-4 4M10 14l4 4"/>',
+    gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+  };
+  var TONE = { g:['#E6FBF5','#00AC87'], p:['#F3EEFF','#7C3AED'], b:['#E0F2FE','#0284C7'], y:['#FEF3C7','#F59E0B'], i:['#E0E7FF','#4F46E5'] };
+  var KPI = {
+    prev:[['92%','Schedule adherence','cc','g',true], ['3%','Cancellation rate','cx','p'], ['45 min','Surge minutes delivered','gauge','b']],
+    life:[['4.3/5','Overall star rating','star','y'], ['12,480','Productivity minutes','clock','i']]
+  };
+  var SH_PERF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path opacity="0.4" d="M20 20V13M12 20V10M4 20V16" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.4 5.03l5.18 1.94M10.8 5.4L5.2 9.6M21.06 6.44a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12zM5.06 8.94a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12zM13.06 2.94a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12z" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SH_PROJ = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path opacity="0.4" d="M13 7l-1.12-2.23c-.32-.64-.48-.96-.72-1.2a2 2 0 0 0-.75-.46C10.1 3 9.74 3 9.02 3H5.2c-1.12 0-1.68 0-2.11.22a2 2 0 0 0-.87.87C2 4.52 2 5.08 2 6.2V7" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 7h15.2c1.68 0 2.52 0 3.16.33a3 3 0 0 1 1.31 1.31c.33.64.33 1.48.33 3.16v4.4c0 1.68 0 2.52-.33 3.16a3 3 0 0 1-1.31 1.31c-.64.33-1.48.33-3.16.33H6.8c-1.68 0-2.52 0-3.16-.33a3 3 0 0 1-1.31-1.31C2 18.72 2 17.88 2 16.2V7z" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SRCH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+  var X16 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var X12 = X16.replace(/16/g, '12');
+  var CHK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var CHEV = '<svg class="pp-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function ts(d){ var p = d.split('/'); return new Date(+p[2], +p[0] - 1, +p[1]).getTime(); }
+
+  var PP = window.PP = { mode:'admin', state:'data', q:'', sel:[], sort:'desc', page:1, per:10, open:false, root:null };
+  PP.reset = function(){ PP.q = ''; PP.sel = []; PP.sort = 'desc'; PP.page = 1; PP.per = 10; PP.open = false; };
+  PP.statuses = function(){ var s = {}; PROJ.forEach(function(p){ s[p[1]] = 1; }); return Object.keys(s).sort(); };
+
+  PP.mount = function(el, mode){ PP.root = el; PP.mode = mode || PP.mode; PP.render(); };
+  PP.render = function(){
+    var el = PP.root; if (!el) return;
+    var admin = PP.mode === 'admin';
+    var head = admin ? '<h3 class="pp-ttl">Platform performance</h3><p class="pp-sub">From the Agents Only platform</p>' : '';
+    if (PP.state === 'empty'){
+      el.innerHTML = '<div class="pp">' + head + '<div class="pp-st pp-empty"><img src="' + EMPTY + '" alt=""><h3>No performance data yet</h3>' +
+        (admin ? '<p>This agent is already on the Agents Only platform but hasn’t started working there yet. Their performance and projects will show here once they sign in and start on a project.</p>'
+               : '<p>You’re already on the Agents Only platform. Sign in there and start on a project, and your performance and projects will show here.</p><a class="pp-go" href="https://agentsonly.com" target="_blank" rel="noopener">Go to Agents Only platform' + ARR + '</a>') +
+        '</div></div>';
+      return;
+    }
+    el.innerHTML = '<div class="pp">' + head +
+      '<div class="pp-sh">' + SH_PERF + 'Performance</div>' +
+      '<div class="pp-perf"><div class="pp-kpis">' + group('Previous week', KPI.prev, 'prev') + group('Lifetime', KPI.life, 'life') + '</div></div>' +
+      '<hr class="pp-hr">' +
+      '<div class="pp-sh">' + SH_PROJ + 'Projects</div>' +
+      '<div class="pp-box"><div class="pp-bar">' +
+        '<label class="pp-q">' + SRCH + '<input type="text" id="pp-q" placeholder="Search by project name" aria-label="Search by project name" value="' + esc(PP.q) + '" oninput="PP.setQ(this.value)">' +
+        '<button type="button" class="pp-qx" id="pp-qx" aria-label="Clear search"' + (PP.q ? '' : ' hidden') + ' onclick="PP.setQ(\'\');var i=document.getElementById(\'pp-q\');i.value=\'\';i.focus()">' + X16 + '</button></label>' +
+        '<div class="pp-ms" id="pp-ms"></div></div>' +
+      '<div id="pp-body"></div></div></div>';
+    PP.renderFilter(); PP.renderRows();
+  };
+  function group(label, tiles, cls){
+    return '<div class="pp-g ' + cls + '"><div class="pp-gl">' + label + '</div><div class="pp-tiles">' + tiles.map(function(t){
+      var tn = TONE[t[3]];
+      return '<div class="pp-t">' + (t[4] ? '<span class="pp-hb">On target</span>' : '') +
+        '<span class="pp-fi" style="background:' + tn[0] + ';color:' + tn[1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[t[2]] + '</svg></span>' +
+        '<div style="min-width:0"><div class="pp-v">' + t[0] + '</div><div class="pp-l">' + t[1] + '</div></div></div>';
+    }).join('') + '</div></div>';
+  }
+  PP.renderFilter = function(){
+    var box = document.getElementById('pp-ms'); if (!box) return;
+    var sel = PP.sel, extra = sel.length - 2;
+    var vals = sel.length ? sel.slice(0, 2).map(function(v){ return '<span class="pp-chip">' + esc(v) + '<button type="button" aria-label="Remove ' + esc(v) + '" onclick="event.stopPropagation();PP.toggle(\'' + v + '\')">' + X12 + '</button></span>'; }).join('') + (extra > 0 ? '<span class="pp-chip more">+' + extra + ' more</span>' : '') : '<span>All statuses</span>';
+    box.className = 'pp-ms' + (PP.open ? ' open' : '');
+    box.innerHTML = '<div class="pp-mt" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="' + PP.open + '" aria-label="Status filter" onclick="event.stopPropagation();PP.toggleOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();PP.toggleOpen()}"><span class="pp-mv">' + vals + '</span>' + CHEV + '</div>' +
+      (PP.open ? '<div class="pp-dd" role="listbox" aria-multiselectable="true" aria-label="Status" onclick="event.stopPropagation()">' +
+        ['All statuses'].concat(PP.statuses()).map(function(s, i){ var on = i === 0 ? false : sel.indexOf(s) > -1;
+          return '<button type="button" role="option" class="pp-o" aria-selected="' + on + '" onclick="' + (i === 0 ? 'PP.clear()' : 'PP.toggle(\'' + s + '\')') + '"><span>' + s + '</span>' + (on ? CHK : '') + '</button>'; }).join('') +
+        (sel.length ? '<div class="pp-df"><button type="button" onclick="PP.clear()">Clear selection</button></div>' : '') + '</div>' : '');
+
+    PP.fit();
+  };
+  /* Keep the open Status menu (incl. Clear selection) inside the profile card, which clips overflow */
+  PP.fit = function(){ var bx = PP.root && PP.root.querySelector('.pp-box'); if (!bx) return; bx.style.marginBottom = '';
+    var dd = bx.querySelector('.pp-dd'); if (!dd) return; var c = bx.parentNode;
+    while (c && c !== document.body && getComputedStyle(c).overflow === 'visible') c = c.parentNode;
+    if (!c || c === document.body) return; var over = dd.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom + 24; if (over > 0) bx.style.marginBottom = over + 'px'; };
+  PP.toggleOpen = function(){ PP.open = !PP.open; PP.renderFilter(); };
+  PP.toggle = function(s){ var i = PP.sel.indexOf(s); if (i > -1) PP.sel.splice(i, 1); else PP.sel.push(s); PP.page = 1; PP.renderFilter(); PP.renderRows(); };
+  PP.clear = function(){ PP.sel = []; PP.page = 1; PP.renderFilter(); PP.renderRows(); };   /* "All statuses" also clears the picks */
+  PP.setQ = function(v){ PP.q = v; PP.page = 1; var x = document.getElementById('pp-qx'); if (x) x.hidden = !v; PP.renderRows(); };
+  PP.sortBy = function(){ PP.sort = PP.sort === 'desc' ? 'asc' : 'desc'; PP.page = 1; PP.renderRows(); };
+  PP.go = function(p){ PP.page = p; PP.renderRows(); };
+  PP.setPer = function(n){ PP.per = n; PP.page = 1; PP.renderRows(); };
+  PP.renderRows = function(){
+    var body = document.getElementById('pp-body'); if (!body) return;
+    var q = PP.q.trim().toLowerCase(), up = PP.sort === 'asc';
+    var rows = PROJ.filter(function(p){ return (!q || p[0].toLowerCase().indexOf(q) > -1) && (!PP.sel.length || PP.sel.indexOf(p[1]) > -1); })
+      .sort(function(a, b){ var d = ts(a[2]) - ts(b[2]); return up ? d : -d; });
+    if (!rows.length){
+      var msg = q ? '<h3>No projects match “' + esc(PP.q.trim()) + '”</h3><p>Check the spelling or try another project name.</p>' : '<h3>No projects with this status</h3><p>Try another status or clear the filter.</p>';
+      body.innerHTML = '<div class="pp-st" style="border-top:1px solid #E5E7EB"><img src="' + NOMATCH + '" alt="">' + msg + '</div>';
+      PP.fit(); return;
+    }
+    var pages = Math.ceil(rows.length / PP.per); if (PP.page > pages) PP.page = pages;
+    var shown = rows.slice((PP.page - 1) * PP.per, PP.page * PP.per);
+    var sortIc = '<span aria-hidden="true"><svg width="8" height="5" viewBox="0 0 8 5"><path d="M4 0L7.5 5H.5z" fill="' + (up ? '#374151' : '#D1D5DB') + '"/></svg><svg width="8" height="5" viewBox="0 0 8 5"><path d="M4 5L.5 0h7z" fill="' + (up ? '#D1D5DB' : '#374151') + '"/></svg></span>';
+    var html = '<div class="pp-tbw"><table class="pp-tb"><thead><tr><th>Project</th><th>Status</th><th aria-sort="' + (up ? 'ascending' : 'descending') + '"><button type="button" class="pp-sort" onclick="PP.sortBy()">Joined' + sortIc + '</button></th></tr></thead><tbody>' +
+      shown.map(function(p){ return '<tr><td>' + esc(p[0]) + '</td><td><span class="pp-b ' + p[1] + '">' + p[1] + '</span></td><td>' + p[2] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (rows.length > 10){   /* pagination only with more than 10 projects */
+      var nums = ''; for (var i = 1; i <= pages; i++) nums += '<button type="button" class="pp-pb' + (i === PP.page ? ' on' : '') + '" aria-label="Page ' + i + '"' + (i === PP.page ? ' aria-current="page"' : '') + ' onclick="PP.go(' + i + ')">' + i + '</button>';
+      html += '<div class="pp-pg"><button type="button" class="pp-pb nav" aria-label="Previous page"' + (PP.page === 1 ? ' disabled' : '') + ' onclick="PP.go(' + (PP.page - 1) + ')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>' + nums +
+        '<button type="button" class="pp-pb nav" aria-label="Next page"' + (PP.page === pages ? ' disabled' : '') + ' onclick="PP.go(' + (PP.page + 1) + ')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>' +
+        '<select aria-label="Rows per page" onchange="PP.setPer(parseInt(this.value))">' + [10, 20, 50].map(function(n){ return '<option value="' + n + '"' + (n === PP.per ? ' selected' : '') + '>' + n + '/page</option>'; }).join('') + '</select></div>';
+    }
+    body.innerHTML = html; PP.fit();
+  };
+  document.addEventListener('click', function(e){ if (PP.open && !e.target.closest('#pp-ms')){ PP.open = false; PP.renderFilter(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && PP.open){ PP.open = false; PP.renderFilter(); } });
+})();
 </script>
+<style id="pp-agent-css">
+/* Prototype menu (same look as the admin prototype's) — prototype-only control, applies silently */
+#pp-proto{position:fixed;right:16px;bottom:16px;z-index:260;font-family:inherit}
+#pp-proto .pbtn{display:inline-flex;align-items:center;gap:6px;background:#111827;color:#fff;border:none;border-radius:999px;padding:7px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.2)}
+#pp-proto .menu{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:290px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px}
+#pp-proto.open .menu{display:block}
+#pp-proto .h{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9CA3AF;padding:8px 10px 4px}
+#pp-proto .menu button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:none;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;color:#111827;cursor:pointer;text-align:left}
+#pp-proto .menu button:hover{background:#F3F4F6}
+#pp-proto .tg{margin-left:auto;width:28px;height:16px;border-radius:99px;background:#D1D5DB;position:relative;flex:none}
+#pp-proto .tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:99px;background:#fff;transition:left .15s}
+#pp-proto .on .tg{background:#007460}
+#pp-proto .on .tg::after{left:14px}
+</style>
+<script id="pp-agent-js">
+/* Agent Home › My profile › Platform performance (KQF "My profile › Platform performance (Dec 2026)").
+   Read-only: no Edit button. The tab shows only when the agent has an AO platform account. #profile-platform opens it. */
+(function(){
+  var tabs = document.querySelector('.profile-card .tabs'), body = document.querySelector('.profile-card .tabbody');
+  if (!tabs || !body) return;
+  tabs.insertAdjacentHTML('beforeend', '<button class="tab" data-t="platform" id="tab-platform" onclick="switchTab(\'platform\')">Platform performance</button>');
+  body.insertAdjacentHTML('beforeend', '<div class="tabpanel" id="tp-platform" hidden><div class="ro-head"><h3>Platform performance</h3></div><div id="pp-root"></div></div>');
+  PP.mount(document.getElementById('pp-root'), 'agent');
+  document.body.insertAdjacentHTML('beforeend', '<div id="pp-proto"><div class="menu" role="menu"><div class="h">Platform performance tab</div>' +
+    '<button type="button" role="menuitem" id="pp-p-empty" onclick="event.stopPropagation();ppProto(\'empty\')">No activity yet (empty)<span class="tg"></span></button>' +
+    '<button type="button" role="menuitem" id="pp-p-none" onclick="event.stopPropagation();ppProto(\'none\')">No platform account (tab hidden)<span class="tg"></span></button></div>' +
+    '<button type="button" class="pbtn" onclick="event.stopPropagation();document.getElementById(\'pp-proto\').classList.toggle(\'open\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Prototype</button></div>');
+  document.addEventListener('click', function(e){ if (!e.target.closest('#pp-proto')) document.getElementById('pp-proto').classList.remove('open'); });
+  window.ppProto = function(s){
+    PP.state = PP.state === s ? 'data' : s; PP.reset(); PP.render();
+    document.getElementById('tab-platform').hidden = PP.state === 'none';
+    switchTab(PP.state === 'none' ? 'personal' : 'platform');
+    ['empty','none'].forEach(function(k){ document.getElementById('pp-p-' + k).classList.toggle('on', PP.state === k); });
+  };
+  function route(){ if ((location.hash || '').slice(1) !== 'profile-platform') return; switchTab('platform');
+    var el = document.querySelector('.myp-title'); if (el) setTimeout(function(){ window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 90}); }, 0); }
+  route(); addEventListener('hashchange', route);
+})();
+</script>
+
