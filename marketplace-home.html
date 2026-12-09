@@ -1151,7 +1151,6 @@ jmpShowView({});
 .pp-fi svg{width:20px;height:20px}
 .pp-v{font-size:20px;line-height:40px;font-weight:700;color:#030712;white-space:nowrap}
 .pp-l{font-size:12px;line-height:16px;color:#6B7280}
-.pp-hb{position:absolute;top:-10px;right:12px;background:#F97316;color:#F9FAFB;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
 /* Projects table */
 .pp-box{border:1px solid #E5E7EB;border-radius:8px;background:#fff}
 .pp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px}
@@ -1185,11 +1184,7 @@ jmpShowView({});
 .pp-tb th{background:#F9FAFB;text-align:left;font-weight:500;font-size:14px;color:#6B7280;padding:10px 16px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;white-space:nowrap}
 .pp-tb td{padding:14px 16px;border-bottom:1px solid #E5E7EB;color:#030712;vertical-align:middle}
 .pp-tb tr:last-child td{border-bottom:0}
-.pp-tb th:nth-child(2),.pp-tb td:nth-child(2){width:160px}
-.pp-tb th:nth-child(3),.pp-tb td:nth-child(3){width:150px;white-space:nowrap}
-.pp-sort{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
-.pp-sort:hover{color:#111827}
-.pp-sort span{display:inline-flex;flex-direction:column;gap:1px}
+.pp-tb th:nth-child(2),.pp-tb td:nth-child(2){width:200px}
 .pp-b{display:inline-flex;align-items:center;height:22px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
 .pp-b.Pending{background:#F3F4F6;color:#374151}.pp-b.Training{background:#EEF2FF;color:#4F46E5}.pp-b.Approved{background:#E9FEF9;color:#007460}.pp-b.Removed{background:#FEF2F2;color:#EF4444}
 .pp-pg{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #E5E7EB;flex-wrap:wrap}
@@ -1234,7 +1229,7 @@ jmpShowView({});
   };
   var TONE = { g:['#E6FBF5','#00AC87'], p:['#F3EEFF','#7C3AED'], b:['#E0F2FE','#0284C7'], y:['#FEF3C7','#F59E0B'], i:['#E0E7FF','#4F46E5'] };
   var KPI = {
-    prev:[['92%','Schedule adherence','cc','g',true], ['3%','Cancellation rate','cx','p'], ['45 min','Surge minutes delivered','gauge','b']],
+    prev:[['92%','Schedule adherence','cc','g'], ['3%','Cancellation rate','cx','p'], ['45 min','Surge minutes delivered','gauge','b']],
     life:[['4.3/5','Overall star rating','star','y'], ['12,480','Productivity minutes','clock','i']]
   };
   var SH_PERF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path opacity="0.4" d="M20 20V13M12 20V10M4 20V16" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.4 5.03l5.18 1.94M10.8 5.4L5.2 9.6M21.06 6.44a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12zM5.06 8.94a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12zM13.06 2.94a1.5 1.5 0 1 1-2.12 2.12 1.5 1.5 0 0 1 2.12-2.12z" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1246,10 +1241,9 @@ jmpShowView({});
   var CHEV = '<svg class="pp-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function ts(d){ var p = d.split('/'); return new Date(+p[2], +p[0] - 1, +p[1]).getTime(); }
 
-  var PP = window.PP = { mode:'admin', state:'data', q:'', sel:[], sort:'desc', page:1, per:10, open:false, root:null };
-  PP.reset = function(){ PP.q = ''; PP.sel = []; PP.sort = 'desc'; PP.page = 1; PP.per = 10; PP.open = false; };
+  var PP = window.PP = { mode:'admin', state:'data', q:'', sel:[], page:1, per:10, open:false, root:null };
+  PP.reset = function(){ PP.q = ''; PP.sel = []; PP.page = 1; PP.per = 10; PP.open = false; };
   PP.statuses = function(){ var s = {}; PROJ.forEach(function(p){ s[p[1]] = 1; }); return Object.keys(s).sort(); };
 
   PP.mount = function(el, mode){ PP.root = el; PP.mode = mode || PP.mode; PP.render(); };
@@ -1279,7 +1273,7 @@ jmpShowView({});
   function group(label, tiles, cls){
     return '<div class="pp-g ' + cls + '"><div class="pp-gl">' + label + '</div><div class="pp-tiles">' + tiles.map(function(t){
       var tn = TONE[t[3]];
-      return '<div class="pp-t">' + (t[4] ? '<span class="pp-hb">On target</span>' : '') +
+      return '<div class="pp-t">' +   /* no target badge: targets are per project (Pia, 9 Dec) */
         '<span class="pp-fi" style="background:' + tn[0] + ';color:' + tn[1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[t[2]] + '</svg></span>' +
         '<div style="min-width:0"><div class="pp-v">' + t[0] + '</div><div class="pp-l">' + t[1] + '</div></div></div>';
     }).join('') + '</div></div>';
@@ -1306,14 +1300,13 @@ jmpShowView({});
   PP.toggle = function(s){ var i = PP.sel.indexOf(s); if (i > -1) PP.sel.splice(i, 1); else PP.sel.push(s); PP.page = 1; PP.renderFilter(); PP.renderRows(); };
   PP.clear = function(){ PP.sel = []; PP.page = 1; PP.renderFilter(); PP.renderRows(); };   /* Clear selection resets to All statuses */
   PP.setQ = function(v){ PP.q = v; PP.page = 1; var x = document.getElementById('pp-qx'); if (x) x.hidden = !v; PP.renderRows(); };
-  PP.sortBy = function(){ PP.sort = PP.sort === 'desc' ? 'asc' : 'desc'; PP.page = 1; PP.renderRows(); };
   PP.go = function(p){ PP.page = p; PP.renderRows(); };
   PP.setPer = function(n){ PP.per = n; PP.page = 1; PP.renderRows(); };
   PP.renderRows = function(){
     var body = document.getElementById('pp-body'); if (!body) return;
-    var q = PP.q.trim().toLowerCase(), up = PP.sort === 'asc';
+    var q = PP.q.trim().toLowerCase();
     var rows = PROJ.filter(function(p){ return (!q || p[0].toLowerCase().indexOf(q) > -1) && (!PP.sel.length || PP.sel.indexOf(p[1]) > -1); })
-      .sort(function(a, b){ var d = ts(a[2]) - ts(b[2]); return up ? d : -d; });
+      .sort(function(a, b){ return a[0].localeCompare(b[0]); });   /* A–Z by project name; no Joined column (Pia, 8 Dec) */
     if (!rows.length){
       var msg = q ? '<h3>No projects match “' + esc(PP.q.trim()) + '”</h3><p>Check the spelling or try another project name.</p>' : '<h3>No projects with this status</h3><p>Try another status or clear the filter.</p>';
       body.innerHTML = '<div class="pp-st" style="border-top:1px solid #E5E7EB"><img src="' + NOMATCH + '" alt="">' + msg + '</div>';
@@ -1321,9 +1314,8 @@ jmpShowView({});
     }
     var pages = Math.ceil(rows.length / PP.per); if (PP.page > pages) PP.page = pages;
     var shown = rows.slice((PP.page - 1) * PP.per, PP.page * PP.per);
-    var sortIc = '<span aria-hidden="true"><svg width="8" height="5" viewBox="0 0 8 5"><path d="M4 0L7.5 5H.5z" fill="' + (up ? '#374151' : '#D1D5DB') + '"/></svg><svg width="8" height="5" viewBox="0 0 8 5"><path d="M4 5L.5 0h7z" fill="' + (up ? '#D1D5DB' : '#374151') + '"/></svg></span>';
-    var html = '<div class="pp-tbw"><table class="pp-tb"><thead><tr><th>Project</th><th>Status</th><th aria-sort="' + (up ? 'ascending' : 'descending') + '"><button type="button" class="pp-sort" onclick="PP.sortBy()">Joined' + sortIc + '</button></th></tr></thead><tbody>' +
-      shown.map(function(p){ return '<tr><td>' + esc(p[0]) + '</td><td><span class="pp-b ' + p[1] + '">' + p[1] + '</span></td><td>' + p[2] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var html = '<div class="pp-tbw"><table class="pp-tb"><thead><tr><th>Project</th><th>Status</th></tr></thead><tbody>' +
+      shown.map(function(p){ return '<tr><td>' + esc(p[0]) + '</td><td><span class="pp-b ' + p[1] + '">' + p[1] + '</span></td></tr>'; }).join('') + '</tbody></table></div>';
     if (rows.length > 10){   /* pagination only with more than 10 projects */
       var nums = ''; for (var i = 1; i <= pages; i++) nums += '<button type="button" class="pp-pb' + (i === PP.page ? ' on' : '') + '" aria-label="Page ' + i + '"' + (i === PP.page ? ' aria-current="page"' : '') + ' onclick="PP.go(' + i + ')">' + i + '</button>';
       html += '<div class="pp-pg"><button type="button" class="pp-pb nav" aria-label="Previous page"' + (PP.page === 1 ? ' disabled' : '') + ' onclick="PP.go(' + (PP.page - 1) + ')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>' + nums +
