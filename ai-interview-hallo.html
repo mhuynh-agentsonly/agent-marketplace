@@ -1047,30 +1047,29 @@ body.mpv .topnav{display:flex !important}
   const actfl={C1:'Superior',B2:'Advanced Low',B1:'Intermediate High',A2:'Intermediate Low'};
   const qa=list=>'<div class="mpr-qa"><p class="mpr-h4">Your answers ('+list.length+')</p>'+list.map((x,i)=>'<div class="mpr-q"><p><b>Q'+(i+1)+'.</b> '+esc(x[0])+'</p><div class="mpr-quote">'+esc(x[1])+'</div></div>').join('')+'</div>';
   function render(){if(window.IV_ENDED)return renderEnded();const r=rec();const s=+r.score||0;
-    const overall=f1(s)+'/10'+(r.cefr?' · '+r.cefr:'');
+    const overall=(s>10?String(Math.round(s)):f1(s)+'/10')+(r.cefr?' · '+r.cefr:'');
     const canRetake=r.rec==='nohire'&&!(IVQ&&IVQ.retake)&&!/retake=1/.test(location.search);
     let parts=[];
     if(KIND==='lang'){const sp=cl(s+.1),wr=cl(s-.2);
       const lp=(name,v,subs,tip,ans)=>({name,tip,score:f1(v),body:(()=>{const c=cefrOf(v);
         return '<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+f1(v)+'/10 '+IC.help+'</span><span class="mpr-badge">CEFR '+c+'</span><span class="mpr-badge">ACTFL: '+actfl[c]+'</span><span class="mpr-badge">Alt. CEFR: '+c+'.0 – '+c+'.1</span></div><p class="mpr-desc">'+cefrDesc[c]+'</p></div>'+
-        '<div class="mpr-ss"><p class="mpr-h4">Detailed skills</p><div class="mpr-subs">'+subs.map((n,i)=>{const x=cl(v+[-.2,.1,-.3,.3,0][i%5]);return '<div class="mpr-sub"><small>'+n+'</small><div class="vr"><b>'+f1(x)+'</b><i>'+cefrOf(x)+'</i></div><div class="mpr-bar"><i style="width:'+Math.round(x*10)+'%"></i></div></div>'}).join('')+'</div>'+
-        alertBox(false,'Tip from Hallo',tip).replace('mpr-al-h">'+IC.info,'mpr-al-h">'+IC.bulb)+'</div></div>'+qa(ans)})()});
+        '<div class="mpr-ss"><p class="mpr-h4">Detailed skills</p><div class="mpr-subs">'+subs.map((n,i)=>{const x=cl(v+[-.2,.1,-.3,.3,0][i%5]);return '<div class="mpr-sub"><small>'+n+'</small><div class="vr"><b>'+f1(x)+'</b><i>'+cefrOf(x)+'</i></div><div class="mpr-bar"><i style="width:'+Math.round(x*10)+'%"></i></div></div>'}).join('')+'</div>'+'</div></div>'+qa(ans)})()});
       parts=[lp('Speaking',sp,['Grammar','Vocabulary','Coherence','Fluency','Pronunciation'],'Vary sentence openings to sound more natural.',[['Describe your favorite hobby and why you enjoy it.','I enjoy hiking because it helps me relax and stay active.'],['What do you usually do on weekends?','On weekends I spend time with family and read books.']]),
              lp('Writing',wr,['Grammar','Vocabulary','Coherence','Task response'],'Use linking words to connect your ideas.',[['Write an email to a customer about a delayed order.','Dear customer,\nWe’re sorry your order is late. It will arrive on Friday, and we’ve refunded the delivery fee.\nBest regards']])]}
     else if(KIND==='ai'){const rate=x=>x<=2.9?'Bad':x<=4.3?'Poor':x<=6.9?'Okay':x<=8.7?'Good':'Excellent';
       parts=[['Problem Solving',.5,'The candidate breaks the billing issue into clear steps and checks the facts first.','Suggest short-term workarounds when a full fix isn’t possible.',['How would you handle a customer who was charged twice?','I’d confirm both charges, refund the duplicate and explain when it will show.']],
              ['Culture Fit',-.9,'To improve culture fit, the candidate should be clearer about the parts of the work environment they like.','Name the specific parts of the work environment you like and why.',['Why do you want to work at TP?','I enjoy helping customers solve problems, and I’ve heard the training here is really good.']],
              ['Customer Experience Excellence',.2,'The candidate keeps the customer informed but could describe each step in more detail.','Describe each investigation step and how you keep the customer updated.',['A customer says their order never arrived. What do you do?','I’d check the tracking, contact the courier and update the customer within the day.']]]
-        .map(([n,d,desc,tip,q])=>{const v=cl(s+d);return {name:n,tip:tip,score:f1(v),body:'<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+f1(v)+'/10</span><span class="mpr-badge">'+rate(v)+'</span></div><p class="mpr-desc">'+desc+'</p></div>'+alertBox(false,'Tip from Hallo',tip).replace('mpr-al-h">'+IC.info,'mpr-al-h">'+IC.bulb)+'</div>'+qa([q])}})}
+        .map(([n,d,desc,tip,q])=>{const v=cl(s+d);return {name:n,tip:tip,score:f1(v),body:'<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+f1(v)+'/10</span><span class="mpr-badge">'+rate(v)+'</span></div><p class="mpr-desc">'+desc+'</p></div></div>'+qa([q])}})}
     else{parts=[{name:'Work Safety',score:(r.pts||48)+'/'+(r.max||60),body:'<div class="mpr-pr"><div class="mpr-ss"><div class="mpr-sc"><span class="v">'+(r.pts||48)+' / '+(r.max||60)+' pts</span><span class="mpr-badge">12 of 12 answered</span></div><p class="mpr-desc">Your answers to the safety statements, scored by Hallo.</p></div></div>'}]}
-    const tips=parts.filter(p=>p.tip);   /* 4 Dec (Mai): Feedback = every part's tip from Skills breakdown, labelled by part; no part tips → no Feedback section */
+    const tips=[...new Set(parts.filter(p=>p.tip).map(p=>p.tip))];   /* 10 Dec (Pia, AOP-9950): no per-part tips; Feedback = Hallo's Personalized Feedback (overall improvements) as a plain list; none → no Feedback card. Sample text reuses the old tips. */
     const tiles='<div class="mpr-tiles">'+(r.time&&r.time!=='0:00'?'<div class="mpr-tile"><small>Completion Time</small><b>'+esc(r.time)+'</b></div>':'')+'<div class="mpr-tile green"><small>Overall Score</small><b>'+overall+'</b></div></div>';
     $('mpr-body').innerHTML=crumb()+
       topBox('media/df7ec5ff5870.svg','Interview complete — here’s your result',tiles+(canRetake?alertBox(false,'You can retake this interview once','Only your retake result will be recorded. This is your only retake.'):''),canRetake)+
       '<section class="mpr-card" aria-label="Skills breakdown"><h3>Skills breakdown</h3><div class="mpr-ld"><div class="mpr-pl" role="tablist">'+
         parts.map((p,i)=>'<button type="button" role="tab" class="mpr-pi'+(i?'':' on')+'" aria-selected="'+(!i)+'" data-p="'+i+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b></button>').join('')+
       '</div><div class="mpr-sep"></div>'+parts.map((p,i)=>'<div class="mpr-dt" data-p="'+i+'"'+(i?' hidden':'')+'>'+p.body+'</div>').join('')+'</div></section>'+
-      (tips.length?'<section class="mpr-card" aria-label="Feedback"><div><h3>Feedback</h3><p class="d">Tips from Hallo to help you improve.</p></div><ul class="mpr-tips">'+tips.map(p=>'<li>'+IC.bulb+'<span><b>'+esc(p.name)+':</b> '+esc(p.tip)+'</span></li>').join('')+'</ul></section>':'');
+      (tips.length?'<section class="mpr-card" aria-label="Feedback"><div><h3>Feedback</h3><p class="d">Personalized feedback from Hallo to help you improve.</p></div><ul class="mpr-tips">'+tips.map(t=>'<li>'+IC.bulb+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section>':'');
     wire();
   }
   $('rt-go').onclick=()=>{const u=new URL(location.href);u.searchParams.set('retake','1');u.hash='';location.href=u.toString()};
