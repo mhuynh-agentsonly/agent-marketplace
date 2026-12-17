@@ -2356,7 +2356,7 @@ const CHECKS = [
 const IDLE_TXT = { mic:'Read the phrase out loud', screen:'Your entire screen, not a window or tab', face:'Your whole face is in frame', light:'Your room is bright enough', camera:'Picture is sharp', steady:'Set your device on a desk or table', speaker:'Play the sample and confirm you can hear it' };
 const MIC_PHRASE = 'I am ready to begin my assessment';
 const NEEDED = ['mic','screen','camera','face'];   // gate for Continue; lighting + steadiness are advisory
-/* Audio and Audio & Image simulations add a required "Working speakers" tile; quizzes and Image-only sims don't. */
+/* Audio and Audio & image simulations add a required "Working speakers" tile; quizzes and Image-only sims don't. */
 function pqNeedsSpeaker(){ const t=S.current && S.current.test; return !!(t && t.engine==='sim' && t.simMode!=='image'); }
 function pqChecks(){ return pqNeedsSpeaker() ? [CHECKS[0], {k:'speaker', label:'Working speakers', req:true}].concat(CHECKS.slice(1)) : CHECKS; }
 function pqNeeded(){ return pqNeedsSpeaker() ? NEEDED.concat(['speaker']) : NEEDED; }
@@ -3612,8 +3612,8 @@ document.addEventListener('click', function(e){ if(!e.target.closest('#tf-proto'
    - Audio: completion time + keyword score, full-call playback (customer audio + the agent's own recordings), transcript
      thread (script with keywords → what was said, keyword score per response). No coaching tips (graded test).
    - Image: correct / missed / terminal actions summary + Screen Flow Review (only screens reached).
-   - Audio & Image: same + AI feedback, and per screen a playback bar and Hotspot Results | Transcript tabs. No keyword score.
-   Image and Audio & Image sims aren't takeable on the agent side yet, so they ship as seeded past attempts (admin data). */
+   - Audio & image: same + AI feedback, and per screen a playback bar and Hotspot Results | Transcript tabs. No keyword score.
+   Image and Audio & image sims aren't takeable on the agent side yet, so they ship as seeded past attempts (admin data). */
 const RV_AUDIO = {"a2": "media/975aa811dbb8.mp3", "a4": "media/7a696e0f9f0b.mp3", "a6": "media/c13bc3e7ad4e.mp3", "a8": "media/077078fc2aa4.mp3", "a11": "media/228087a5e68d.mp3", "a13": "media/977f5376d849.mp3", "s1": "media/0d5097df8f3b.mp3", "s2": "media/4916363fe0fa.mp3", "s3": "media/83b84fdfb9fd.mp3", "s4": "media/929464a19676.mp3", "s5": "media/0ffae0c2e98a.mp3", "s6": "media/a156d1131e0c.mp3"};      // agent voice for the seeded A&I attempt (s1–s6) + stand-in for demo-mode audio responses (a2…a13)
 const RV_DUR = {"a2": 6.23, "a4": 6.14, "a6": 2.85, "a8": 4.76, "a11": 4.16, "a13": 7.45, "s1": 4.07, "s2": 5.46, "s3": 2.65, "s4": 2.43, "s5": 4.29, "s6": 10.35, "check": 4.63, "c1": 6.78, "c3": 2.29, "c5": 5.27, "c7": 5.29, "c9": 1.26, "c10": 3.35, "c12": 5.72};          // seconds, for every embedded clip
 const RV_IMGS = ["media/faa88e76512d.jpg", "media/920601d54532.jpg", "media/d74fdad4a85c.jpg", "media/6ec35fad2fa2.jpg", "media/fbf9192f40cf.jpg", "media/403975ccbfba.jpg"];        // Hotel Training screens (from the admin prototype), 640px
@@ -3631,9 +3631,9 @@ Object.assign(LUCIDE, {
   SIM_TEST.keywords.forEach(function(k){ k.ph=ph[k.k]||k.k; }); })();
 const RV_CUST = {}; SIM_TEST.script.forEach(function(l){ if(l.r==='c') RV_CUST[l.t]=l.a; });
 
-/* ---------- seeded past attempts (Image + Audio & Image), adapted from the admin Talent Pool review data ---------- */
+/* ---------- seeded past attempts (Image + Audio & image), adapted from the admin Talent Pool review data ---------- */
 const RV_TESTS = [
-  { id:'hotel-training', name:'Hotel Training', category:'Customer service', proctored:true, duration:15, threshold:80, engine:'sim', simMode:'audio_image', format:'Audio & Image simulation', qs:[], seeded:true,
+  { id:'hotel-training', name:'Hotel Training', category:'Customer service', proctored:true, duration:15, threshold:80, engine:'sim', simMode:'audio_image', format:'Audio & image simulation', qs:[], seeded:true,
     desc:'Take a booking call while working through the hotel booking site, screen by screen.' },
   { id:'hotel-booking-annotation', name:'Hotel Booking Annotation', category:'Data labeling', proctored:false, duration:10, threshold:80, engine:'sim', simMode:'image', format:'Image simulation', qs:[], seeded:true,
     desc:'Complete a hotel booking on the booking site by filling and clicking the right fields.' }
@@ -4621,7 +4621,7 @@ RV.reviewCard = function(t, r, rv, back){
   .sc-cat-vals .sc-tag{flex:none}
 </style>
 <style id="av-css">
-  /* ===================== Audio & Image simulation: call overlay on top of the screen ===================== */
+  /* ===================== Audio & image simulation: call overlay on top of the screen ===================== */
   .av-ov{position:absolute;left:44px;right:44px;bottom:44px;z-index:15;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
   .av-cust{display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s}
   .av-cust.show{opacity:1;transform:none}
@@ -4641,8 +4641,8 @@ RV.reviewCard = function(t, r, rv, back){
   .av-agent.paused .sm-mic::after{animation:none;opacity:0}
   @media(max-width:760px){ .av-ov{left:24px;right:24px;bottom:30px;flex-direction:column;align-items:stretch} .av-agent{max-width:100%} }
 </style>
-<script>/* ===================== Audio & Image simulation (agent side) =====================
-   Test built in Admin › Add skills test › Simulation › Audio & Image: the Image step screens + hotspots, the Script & Audio
+<script>/* ===================== Audio & image simulation (agent side) =====================
+   Test built in Admin › Add skills test › Simulation › Audio & image: the Image step screens + hotspots, the Script & Audio
    step script, and the Mapping step (AI default: S1 lines 1–2, S2 3–4, S3 5–8, S4 9, S5 10–11, S6 12–13).
    - Same screen + hotspot engine as the Image sim (ISIM): hotspots are invisible until clicked, no enforced order,
      only click hotspots move to another screen.
@@ -4656,7 +4656,7 @@ const AV_MAP = [[0,1],[2,3],[4,5,6,7],[8],[9,10],[11,12]];
   const t=testById('hotel-training'); if(!t) return;
   delete t.seeded; delete RV_SEED['hotel-training'];
   if (S.results[t.id] && S.results[t.id].seeded){ delete S.results[t.id]; App.renderProfileTests(); }
-  Object.assign(t, { screens:IMG_SCREENS, script:SIM_TEST.script, lineMap:AV_MAP, duration:15, format:'Audio & Image simulation',
+  Object.assign(t, { screens:IMG_SCREENS, script:SIM_TEST.script, lineMap:AV_MAP, duration:15, format:'Audio & image simulation',
     desc:'Take a booking call while working through the hotel booking site, screen by screen.',
     overview:'A customer, Claire, calls to book a hotel room. Listen to her, respond out loud using your script, and work through the hotel booking site at the same time — search, choose the hotel and room options, enter the guest details and complete the booking.',
     instructions:'In this simulation, you will handle a live booking call while working in the booking tool. Listen to each customer line, respond out loud using your script, and use the details the customer gives you to fill in each screen. Your result combines how accurately you work through the screens with how clearly you handle the call.' });
@@ -4797,7 +4797,7 @@ const AV = {
   };
   ISIM.header=function(run){
     const t=ISIM.st.t; if(!AV.on(t)) return header(run);
-    return '<div class="qz-hd sm-hd"><div>'+(run?'':'<div class="sm-kicker">'+'Audio & Image simulation</div>')+'<h1>'+esc(t.name)+(run?'<span class="im-scr" id="im-scr"></span>':'')+'</h1></div>'+
+    return '<div class="qz-hd sm-hd"><div>'+(run?'':'<div class="sm-kicker">'+'Audio & image simulation</div>')+'<h1>'+esc(t.name)+(run?'<span class="im-scr" id="im-scr"></span>':'')+'</h1></div>'+
       '<div class="qz-hr">'+(run?'<span class="qz-timer" title="Time remaining">'+lc('timer',14)+'<span class="im-tt">'+QZ.fmt(t.duration*60000)+' left</span></span>':'')+'</div></div>';
   };
   ISIM.renderIntro=function(){
@@ -4805,7 +4805,7 @@ const AV = {
     $('im-intro').innerHTML = ISIM.header(false)+
       '<div class="qz-intro">'+
       '<h3 class="qz-sub">Overview</h3><p>'+esc(t.overview)+'</p>'+
-      '<div class="sm-facts"><div>Time limit<b>'+t.duration+' mins</b></div><div>Passing score<b>'+t.threshold+'%</b></div><div>Format<b>Audio & Image</b></div></div>'+
+      '<div class="sm-facts"><div>Time limit<b>'+t.duration+' mins</b></div><div>Passing score<b>'+t.threshold+'%</b></div><div>Format<b>Audio & image</b></div></div>'+
       '<h3 class="qz-sub">Instructions</h3><p>'+esc(t.instructions)+'</p><ol>'+
         '<li><b>Listen and respond.</b> The customer speaks while you work. When it’s your turn, your script appears at the bottom right and recording starts — press the <span class="sm-inline-mic">'+lc('mic',12)+'</span> button when you finish.</li>'+
         '<li><b>Work on each screen.</b> Click where you would in the real tool — fields and buttons only appear when you click the right spot. You can do them in any order, even while the customer is talking.</li>'+
@@ -4828,14 +4828,14 @@ const AV = {
   /* one top-left back button style: outline button (same as "Back to Skills Center") */
   .qz-exit,.ps-back{display:inline-flex;align-items:center;gap:8px;height:36px;border:1px solid #e5e7eb;border-radius:8px;padding:0 14px;background:#fff;font-family:inherit;font-size:14px;font-weight:500;color:#111827;cursor:pointer}
   .qz-exit:hover,.ps-back:hover{background:#f9fafb;color:#111827}
-  /* Audio & Image: the call sits below the screen, not on top of it */
+  /* Audio & image: the call sits below the screen, not on top of it */
   .av-ov{position:static;flex:none;margin-top:16px;min-height:124px;padding:0;z-index:auto;align-items:flex-end}
   .av-script{max-height:96px}
   .av-agent{max-width:min(620px,64%)}
   @media(max-width:760px){ .av-ov{min-height:150px} }
 </style>
 <style id="r22-css">
-  /* Audio & Image: the call sits outside the screen card, on the page background (Coaching Figma 10103:100624) */
+  /* Audio & image: the call sits outside the screen card, on the page background (Coaching Figma 10103:100624) */
   #im.is-run .av-ov{position:static;flex:none;margin:16px 0 0;min-height:150px;padding:0 4px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none}
   .av-agent{align-items:flex-end;gap:10px}
   .av-rec{display:flex;align-items:center;gap:10px}
@@ -5119,7 +5119,7 @@ LUCIDE['image-off']='<line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a
   .toast{bottom:32px}
 </style>
 <style id="r33-css">
-  /* result transcripts (Audio + Audio & Image): Background/muted + dense dot grid, same as Figma (tile at 30%) */
+  /* result transcripts (Audio + Audio & image): Background/muted + dense dot grid, same as Figma (tile at 30%) */
   .rv-thread{background-color:#F9FAFB;background-image:radial-gradient(circle, rgba(152,162,179,.35) .7px, transparent .9px);background-size:8.4px 8.4px}
   .rv-thread.rv-mini{border-radius:12px}
 </style>
@@ -5154,8 +5154,8 @@ LUCIDE['image-off']='<line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a
   if (App.renderSkills) try{ App.renderSkills(); }catch(e){}
 })();
 </script>
-<script id="r37-js">/* Mai, 28 Oct: AAS ships without proctoring, so BOTH Audio and Audio & Image intros need the "Check your audio"
-   card (speakers + mic). Audio already has it; this adds the same card + gating to the Audio & Image intro by reusing
+<script id="r37-js">/* Mai, 28 Oct: AAS ships without proctoring, so BOTH Audio and Audio & image intros need the "Check your audio"
+   card (speakers + mic). Audio already has it; this adds the same card + gating to the Audio & image intro by reusing
    SIM's check UI (SIM.checkHTML / playCheck / testMic) with a temporary SIM.st for the intro only. */
 (function(){
   const rIntro=ISIM.renderIntro, iBegin=ISIM.begin, refresh=SIM.refreshCheck;
